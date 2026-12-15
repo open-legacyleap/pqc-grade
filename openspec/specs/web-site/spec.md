@@ -172,12 +172,13 @@ when it is violated.
   filesystem/process API
 - **THEN** the build fails on the boundary check
 
-### Requirement: Carbon visual language with reserved status color
+### Requirement: Neutral visual language with reserved status color
 
-The site SHALL be styled with the Carbon design system under a theme
-override that does not present it as an IBM product. Color SHALL be reserved
-for status semantics — verdicts and Red/Yellow severities — with all other
-content rendered neutrally.
+The site SHALL use a neutral visual language owned by PQC Grade and SHALL NOT
+present itself as an IBM-branded product. Color SHALL be reserved for status
+semantics — verdicts and Red/Yellow severities — with all other content
+rendered neutrally. Status indications SHALL carry a text label, not rely on
+color alone, and SHALL meet readable contrast between text and background.
 
 #### Scenario: Status color carries meaning
 
@@ -185,7 +186,13 @@ content rendered neutrally.
 - **THEN** its color communicates the status and no other content on the
   page uses status color
 
+#### Scenario: Status is legible without relying on color alone
+
+- **WHEN** a visitor views a verdict or finding severity
+- **THEN** the status is shown as a labelled element, not color-only text,
+  and its text meets readable contrast against its background
+
 #### Scenario: Theme is not IBM-branded
 
 - **WHEN** the site renders
-- **THEN** its accent and identity reflect PQC Grade, not IBM
+- **THEN** its accent, typography, and identity reflect PQC Grade, not IBM

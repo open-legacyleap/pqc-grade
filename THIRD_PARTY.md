@@ -42,3 +42,12 @@ Confirmed with the user on 2026-12-15 (task 1.4):
 | leapscore (apps/scanner/src/scan/snapshots.ts, resolution semantics) | Apache-2.0 | apps/cli/src/lib/libraries/snapshot.ts | cmpVersion, lookupPqc and resolvePqc semantics ported unchanged (no entry → unknown; no minimum → none; no version → unknown; at/above minimum → ready; below → upgrade-required); the snapshot data itself is re-derived from primary release notes, not copied. |
 | leapscore (apps/scanner/src/scan/__tests__/fixtures/crypto) | Apache-2.0 | apps/cli/test/fixtures/crypto/{js,py,go,java,csharp,rust,config} | Test fixture corpus ported as the behavioral spec for the extraction engine; ruby and php fixtures not copied (deferred languages). |
 | leapscore (apps/scanner/src/scan/__tests__/fixtures/crypto/keys) | Apache-2.0 | apps/cli/test/fixtures/crypto/keys | Certificate fixtures regenerated with PQC Grade subjects (CN=pqcgrade-fixture) instead of porting upstream-branded certificates; rsa-1024-public.pem is a bare 1024-bit public key regenerated with the same bit strength. |
+
+## Bundled third-party assets
+
+The public website (`apps/site`) self-hosts the Geist Sans and Geist Mono
+variable fonts via the `geist` package (v1.10.0), licensed under the SIL Open
+Font License 1.1. The fonts are bundled into the static export under
+`_next/static/media/`. The Carbon and IBM Plex assets previously bundled by
+the site were removed in change `restyle-site-tailwind` and are no longer
+shipped.

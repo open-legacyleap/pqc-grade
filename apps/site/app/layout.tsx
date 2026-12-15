@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 
-import "@carbon/styles/css/styles.css";
-import "@ibm/plex/css/ibm-plex.css";
 import "./globals.css";
 
 import { SITE_BASE } from "@/lib/base-path";
@@ -17,7 +17,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -1,225 +1,157 @@
-/* SPDX-License-Identifier: Apache-2.0
- *
- * PQC Grade theme override (change pqcgrade-web-site, design D4).
- *
- * Carbon's published CSS resolves component tokens with hardcoded IBM-blue
- * fallbacks (e.g. `var(--cds-button-primary, #0f62fe)`), so overriding only
- * the base --cds-interactive token does nothing: every component token that
- * defaults to IBM blue must be set explicitly. This layer does that with the
- * PQC Grade quantum-violet ramp. The support tokens (error/warning/success/
- * info/caution) are deliberately NOT overridden: they are the reserved
- * status semantics (verdicts, Red/Yellow severities) owned by lib/status.ts;
- * everything else on the site is neutral.
- *
- * Ramp: base #6425d0, hover #531ab3, active #451694.
- */
-
-:root {
-  /* Core interactive and brand surfaces. */
-  --cds-interactive: #6425d0;
-  --cds-border-interactive: #6425d0;
-  --cds-icon-interactive: #6425d0;
-  --cds-background-brand: #6425d0;
-  --cds-highlight: #6425d0;
-  --cds-focus: #6425d0;
-
-  /* Links. */
-  --cds-link-primary: #6425d0;
-  --cds-link-primary-hover: #531ab3;
-  --cds-link-secondary: #531ab3;
-  --cds-link-visited: #451694;
-
-  /* Primary buttons. */
-  --cds-button-primary: #6425d0;
-  --cds-button-primary-hover: #531ab3;
-  --cds-button-primary-active: #451694;
-
-  /* Tertiary buttons. */
-  --cds-button-tertiary: #6425d0;
-  --cds-button-tertiary-hover: #531ab3;
-  --cds-button-tertiary-active: #451694;
-
-  /* Chat components. */
-  --cds-chat-button: #6425d0;
-  --cds-chat-button-text-hover: #531ab3;
-}
+@import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
- * Site layout (neutral by design: color is reserved for status semantics).
+ * PQC Grade design tokens (change restyle-site-tailwind, design D3).
+ *
+ * Color is reserved for status semantics: the neutral ink scale and the PQC
+ * violet accent carry the site identity, and the status triples below are
+ * applied only to verdicts and severities through lib/status.ts.
  * ------------------------------------------------------------------------- */
 
-body {
-  margin: 0;
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
-  color: #161616;
-  background: #ffffff;
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Neutral ink scale. */
+  --color-ink-50: #f7f7f8;
+  --color-ink-100: #efeff1;
+  --color-ink-200: #e2e2e6;
+  --color-ink-300: #c7c7ce;
+  --color-ink-400: #9a9aa5;
+  --color-ink-500: #6f6f7c;
+  --color-ink-600: #555562;
+  --color-ink-700: #3f3f4a;
+  --color-ink-800: #2a2a33;
+  --color-ink-900: #1c1c22;
+  --color-ink-950: #111116;
+
+  /* PQC violet accent ramp (base #6425d0). */
+  --color-accent-50: #f5f0ff;
+  --color-accent-100: #ece3ff;
+  --color-accent-200: #d9c8ff;
+  --color-accent-400: #8f5ae8;
+  --color-accent-500: #7a42dd;
+  --color-accent-600: #6425d0;
+  --color-accent-700: #531ab3;
+  --color-accent-800: #451694;
+
+  /* Layout measures. */
+  --container-prose: 42rem;
+  --container-report: 76rem;
+
+  --radius-card: 0.5rem;
 }
 
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 2rem;
-  border-bottom: 1px solid #e0e0e0;
+/*
+ * Status palette pairs. Declared in plain :root (not @theme) so Tailwind's
+ * theme-variable pruning can never drop the variables referenced dynamically
+ * from lib/status.ts and globals.css data-status rules.
+ *
+ * Foreground/background pairs meet WCAG AA text contrast (>= 4.5:1);
+ * warning is dark amber on pale amber, never yellow text on white.
+ */
+:root {
+  --color-status-success: #0f5132;
+  --color-status-success-bg: #e7f5ec;
+  --color-status-success-border: #a7d7b8;
+
+  --color-status-warning: #7a4a00;
+  --color-status-warning-bg: #fff4d6;
+  --color-status-warning-border: #e6c15a;
+
+  --color-status-error: #9b1c1c;
+  --color-status-error-bg: #fdecec;
+  --color-status-error-border: #f0b0b0;
+
+  --color-status-info: #1d4e89;
+  --color-status-info-bg: #eaf2fb;
+  --color-status-info-border: #a9c7e8;
 }
 
-.site-wordmark {
-  font-weight: 600;
-  font-size: 1.125rem;
-  text-decoration: none;
-  color: #161616;
+@layer components {
+  .status-chip {
+    color: var(--color-ink-700);
+    background-color: var(--color-ink-100);
+    border-color: var(--color-ink-200);
+  }
+
+  .status-chip[data-status="success"] {
+    color: var(--color-status-success);
+    background-color: var(--color-status-success-bg);
+    border-color: var(--color-status-success-border);
+  }
+
+  .status-chip[data-status="warning"] {
+    color: var(--color-status-warning);
+    background-color: var(--color-status-warning-bg);
+    border-color: var(--color-status-warning-border);
+  }
+
+  .status-chip[data-status="error"] {
+    color: var(--color-status-error);
+    background-color: var(--color-status-error-bg);
+    border-color: var(--color-status-error-border);
+  }
+
+  .status-chip[data-status="info"] {
+    color: var(--color-status-info);
+    background-color: var(--color-status-info-bg);
+    border-color: var(--color-status-info-border);
+  }
 }
 
-.site-header nav {
-  display: flex;
-  gap: 1.5rem;
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
 
-.site-header nav a {
-  color: #525252;
-  text-decoration: none;
-}
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink-800);
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-main {
-  max-width: 60rem;
-  margin: 0 auto;
-  padding: 2rem;
-}
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink-950);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
 
-.hero {
-  padding: 2rem 0 3rem;
-}
+  h1 {
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1.05;
+    font-weight: 600;
+  }
 
-.hero h1 {
-  font-size: 2.625rem;
-  line-height: 1.2;
-  margin: 0 0 1rem;
-}
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 600;
+  }
 
-.hero-lede {
-  font-size: 1.25rem;
-  color: #525252;
-  max-width: 46rem;
-}
+  h3 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
 
-.hero-command {
-  background: #262626;
-  color: #f4f4f4;
-  padding: 1rem 1.25rem;
-  border-radius: 4px;
-  overflow-x: auto;
-  font-family: "IBM Plex Mono", monospace;
-}
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
 
-.hero-requirements {
-  color: #525252;
-  font-size: 0.875rem;
-}
+  table {
+    font-variant-numeric: tabular-nums;
+  }
 
-.hero-assurances {
-  list-style: none;
-  padding: 0;
-  margin: 1.5rem 0;
-  display: grid;
-  gap: 0.75rem;
-  max-width: 46rem;
-}
-
-.features {
-  border-top: 1px solid #e0e0e0;
-  padding: 2rem 0;
-}
-
-.features ul {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.site-footer {
-  border-top: 1px solid #e0e0e0;
-  padding: 1.5rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  color: #525252;
-  font-size: 0.875rem;
-}
-
-.site-footer nav {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.site-footer a {
-  color: #525252;
-}
-
-.sample-gallery {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 1.5rem;
-}
-
-.sample-row {
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-  padding: 1.25rem;
-}
-
-.sample-row h2 {
-  margin: 0.5rem 0;
-  font-size: 1.25rem;
-}
-
-.sample-row-summary {
-  color: #525252;
-}
-
-.illustrative-stamp {
-  background: #fdf6e7;
-  border-left: 3px solid #f1c21b;
-  padding: 0.75rem 1rem;
-  font-size: 0.875rem;
-  margin: 0 0 0.75rem;
-}
-
-.teaser {
-  border-top: 1px solid #e0e0e0;
-  padding: 2rem 0;
-}
-
-.grades {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.25rem 1rem;
-}
-
-.grades dt {
-  font-weight: 600;
-}
-
-.grades dd {
-  margin: 0;
-}
-
-main table {
-  border-collapse: collapse;
-  width: 100%;
-  margin: 0.5rem 0;
-}
-
-main th,
-main td {
-  border: 1px solid #e0e0e0;
-  padding: 0.35rem 0.5rem;
-  text-align: left;
-  font-size: 0.9rem;
-}
-
-main th {
-  background: #f4f4f4;
+  :focus-visible {
+    outline: 2px solid var(--color-accent-600);
+    outline-offset: 2px;
+  }
 }

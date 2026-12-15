@@ -41,8 +41,8 @@ describe("marketing route", () => {
   test("the report teaser links to the sample gallery labelled illustrative", () => {
     const { container } = render(<Home />);
     const hero = container.querySelector(".hero");
-    // The Carbon Button renders a raw anchor whose href carries the
-    // deployment base path; match the gallery path suffix either way.
+    // The link is a raw anchor whose href carries the deployment base
+    // path; match the gallery path suffix either way.
     const link = hero?.querySelector('a[href$="/samples/"]');
     expect(link).toBeTruthy();
     expect(link?.textContent).toContain("illustrative");

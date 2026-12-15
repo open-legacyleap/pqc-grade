@@ -11,10 +11,11 @@ import { gzipSync } from "node:zlib";
 const siteRoot = fileURLToPath(new URL("..", import.meta.url));
 const outDir = join(siteRoot, "out");
 
-// Agreed budget: 450 KB gzipped first-load JS (baseline measured at ~387 KB
-// with Next 16 + Carbon 11). Raise deliberately, with a reason, never
-// silently.
-const BUDGET_KB = 450;
+// Budget: 200 KB gzipped first-load JS. Measured baseline after
+// restyle-site-tailwind (previous design system removed, Tailwind v4 added)
+// is ~176 KB, down from ~387 KB; 200 KB keeps ~14% headroom. Raise
+// deliberately, with a reason, never silently.
+const BUDGET_KB = 200;
 
 if (!existsSync(join(outDir, "index.html"))) {
   console.error("check-bundle: out/index.html missing — run `npm run build` first");

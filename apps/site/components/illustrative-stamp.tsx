@@ -10,11 +10,14 @@ import type { SealedSample } from "@/lib/envelope";
 // scan). It renders sealed values verbatim.
 export function IllustrativeStamp({ envelope }: { envelope: SealedSample }) {
   return (
-    <p className="illustrative-stamp" data-testid="illustrative-stamp">
-      <strong>Illustrative sample.</strong> Sealed from a real scan of{" "}
-      {envelope.target} at {envelope.scanTime} by {envelope.tool.name}{" "}
-      {envelope.tool.version}. It is not a verdict on the project and not a
-      customer scan.
+    <p
+      className="illustrative-stamp rounded-card border border-ink-200 border-l-4 border-l-ink-400 bg-ink-50 px-4 py-3 text-sm leading-relaxed break-words text-ink-700"
+      data-testid="illustrative-stamp"
+    >
+      <strong className="font-semibold text-ink-900">Illustrative sample.</strong>{" "}
+      Sealed from a real scan of {envelope.target} at {envelope.scanTime} by{" "}
+      {envelope.tool.name} {envelope.tool.version}. It is not a verdict on the
+      project and not a customer scan.
     </p>
   );
 }

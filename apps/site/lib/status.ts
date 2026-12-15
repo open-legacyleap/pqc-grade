@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // The single owner of status semantics (change pqcgrade-web-site, design
-// D4). Color is reserved for status: verdicts and finding severities map to
-// Carbon support tokens here, and no component may hardcode status colors.
+// D4; restyle-site-tailwind, design D4). Color is reserved for status:
+// verdicts and finding severities map to status tokens here, and no
+// component may hardcode status colors.
 //
 // The vocabulary mirrors the CLI contract (apps/cli/src/types.ts and
 // schemas/result.schema.json); lib/status.test.ts asserts the two stay in
@@ -56,9 +57,9 @@ export function severityStatus(severity: Severity): StatusToken {
  * This is the only place status color is expressed.
  */
 export const STATUS_CSS_VAR: Record<StatusToken, string | undefined> = {
-  error: "var(--cds-support-error)",
-  warning: "var(--cds-support-warning)",
-  success: "var(--cds-support-success)",
-  info: "var(--cds-support-info)",
+  error: "var(--color-status-error)",
+  warning: "var(--color-status-warning)",
+  success: "var(--color-status-success)",
+  info: "var(--color-status-info)",
   neutral: undefined,
 };

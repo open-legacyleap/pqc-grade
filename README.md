@@ -39,9 +39,9 @@ npm run build -w pqcgrade
 ## Website (apps/site)
 
 The public website is a Next.js App Router app statically exported (no
-server runtime) and styled with the Carbon design system. It carries
-committed documents and sealed sample reports only — there is no live scan
-surface.
+server runtime) and styled with Tailwind CSS and the in-repo PQC Grade
+design tokens. It carries committed documents and sealed sample reports
+only — there is no live scan surface.
 
 ```sh
 npm run build -w site          # static export to apps/site/out (+ assertions)

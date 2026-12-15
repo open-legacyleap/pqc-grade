@@ -62,7 +62,7 @@ describe("verdict and severity status mapping", () => {
     expect(STATUS_CSS_VAR.neutral).toBeUndefined();
     for (const token of ALLOWED_TOKENS) {
       if (token !== "neutral") {
-        expect(STATUS_CSS_VAR[token]).toMatch(/^var\(--cds-support-/);
+        expect(STATUS_CSS_VAR[token]).toMatch(/^var\(--color-status-/);
       }
     }
   });
@@ -130,13 +130,13 @@ describe("no component hardcodes status colors", () => {
     expect(sources.length).toBeGreaterThan(0);
   });
 
-  test("no component references a support token directly", () => {
+  test("no component references a status token directly", () => {
     const offenders: string[] = [];
     for (const file of sources) {
       const text = readFileSync(file, "utf8");
-      if (text.includes("--cds-support-")) offenders.push(file);
+      if (text.includes("--color-status-")) offenders.push(file);
     }
-    expect(offenders, `support tokens must come from lib/status.ts: ${offenders.join(", ")}`).toEqual([]);
+    expect(offenders, `status tokens must come from lib/status.ts: ${offenders.join(", ")}`).toEqual([]);
   });
 
   test("no component hardcodes a hex color", () => {
