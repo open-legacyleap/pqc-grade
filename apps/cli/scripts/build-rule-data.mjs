@@ -58,7 +58,7 @@ const CNSA = {
 };
 const PROJECT = {
   document: "PQC Grade specification: pqc-readiness-verdict",
-  section: "SEC-13 agility and readiness grade",
+  section: "Crypto agility and readiness grade",
   edition: "pqcgrade-v1",
   retrieved: "2026-12-15",
 };
@@ -350,7 +350,7 @@ writeFileSync(
   JSON.stringify(
     {
       description:
-        "Inventory-only rules: strong primitives the pack does not grade. A match feeds the inventory and the CBOM; it never enters a SEC-11/12/13 count, grade, status, suppression or evidence ordering.",
+        "Inventory-only rules: strong primitives the pack does not grade. A match feeds the inventory and the CBOM; it never enters an exposure, strength or agility count, grade, status, suppression or evidence ordering.",
       rules: inventory,
     },
     null,

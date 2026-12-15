@@ -3,7 +3,7 @@
     "name": "pqcgrade",
     "version": "0.1.0"
   },
-  "scanTime": "2026-12-15T18:37:22.315Z",
+  "scanTime": "2026-12-15T18:58:15.939Z",
   "target": "/private/var/folders/2_/djxr4wzj2kdd8kgy3st9cw5c0000gn/T/opencode/pyjwt-clone",
   "profile": "nist",
   "standards": {
@@ -2535,13 +2535,13 @@
     "cbomFiles": []
   },
   "grades": {
-    "sec11Exposure": 0,
-    "sec12Strength": {
+    "exposure": 0,
+    "strength": {
       "red": 0,
       "yellow": 0,
       "grade": null
     },
-    "sec13Agility": 1
+    "agility": 1
   },
   "verdict": {
     "verdict": "not-started",

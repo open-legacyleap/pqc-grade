@@ -3,8 +3,8 @@
     "name": "pqcgrade",
     "version": "0.1.0"
   },
-  "scanTime": "2026-12-15T16:28:51.563Z",
-  "target": "/Users/achalaggarwal/Code/element5/pqcgrade/apps/cli/test/fixtures/scan-target",
+  "scanTime": "2026-12-15T19:40:17.025Z",
+  "target": "/tmp/pqcgrade-samples/terraform-aws-modules-kms",
   "profile": "nist",
   "standards": {
     "version": "2026-12-15",
@@ -116,17 +116,12 @@
     }
   },
   "coverage": {
-    "filesTotal": 5,
-    "filesScanned": 5,
+    "filesTotal": 19,
+    "filesScanned": 19,
     "skipped": [],
     "scopeLimited": false,
     "unreadCandidates": 0,
-    "detectedLanguages": [
-      {
-        "language": "js",
-        "fileCount": 3
-      }
-    ],
+    "detectedLanguages": [],
     "uncoveredLanguages": [],
     "notExamined": [
       "runtime TLS negotiation",
@@ -140,63 +135,16 @@
   },
   "findings": [
     {
-      "id": "js-keypair|src/auth/jwt.ts|4|RSA",
-      "rule": "js-keypair",
-      "kind": "call-site",
-      "algorithm": "RSA",
+      "id": "iac-key-spec|examples/complete/main.tf|131|ECDSA",
+      "rule": "iac-key-spec",
+      "kind": "iac-key-spec",
+      "algorithm": "ECDSA",
       "use": "unclassified",
       "family": "classical-asymmetric",
-      "file": "src/auth/jwt.ts",
-      "line": 4,
+      "file": "examples/complete/main.tf",
+      "line": 131,
       "pathClass": {
-        "value": "core",
-        "basis": "estimated"
-      },
-      "basis": "estimated",
-      "citation": {
-        "document": "NIST IR 8547",
-        "edition": "October 2026",
-        "retrieved": "2026-12-15",
-        "url": "https://doi.org/10.6028/NIST.IR.8547",
-        "section": "Table 2 and Table 4"
-      }
-    },
-    {
-      "id": "tls-pqc|deploy/nginx/site.conf|3|X25519MLKEM768",
-      "rule": "tls-pqc",
-      "kind": "pqc-use",
-      "algorithm": "X25519MLKEM768",
-      "paramSet": "ML-KEM-768",
-      "token": "X25519MLKEM768",
-      "stdClass": "fips",
-      "use": "unclassified",
-      "family": "hybrid",
-      "file": "deploy/nginx/site.conf",
-      "line": 3,
-      "pathClass": {
-        "value": "non-core",
-        "basis": "estimated"
-      },
-      "basis": "estimated",
-      "citation": {
-        "document": "NIST IR 8547",
-        "edition": "October 2026",
-        "retrieved": "2026-12-15",
-        "url": "https://doi.org/10.6028/NIST.IR.8547",
-        "section": "Section 4.1.2"
-      }
-    },
-    {
-      "id": "js-keypair|tests/jwt.test.ts|3|EC",
-      "rule": "js-keypair",
-      "kind": "call-site",
-      "algorithm": "EC",
-      "use": "unclassified",
-      "family": "classical-asymmetric",
-      "file": "tests/jwt.test.ts",
-      "line": 3,
-      "pathClass": {
-        "value": "test",
+        "value": "example",
         "basis": "estimated"
       },
       "basis": "estimated",
@@ -210,33 +158,32 @@
     }
   ],
   "suppressed": {
-    "total": 1,
-    "matches": [
-      {
-        "rule": "js-md5",
-        "file": "src/cache/etag.ts",
-        "line": 4,
-        "reason": "non-security context (e.g. cache key, checksum, fingerprint)",
-        "source": "context"
-      }
-    ]
+    "total": 0,
+    "matches": []
   },
-  "hybridCredits": [
-    {
-      "id": "hybrid-line|deploy/nginx/site.conf|3|ECDH",
-      "file": "deploy/nginx/site.conf",
-      "line": 3,
-      "hybrid": "X25519MLKEM768",
-      "classicalComponent": "ECDH",
-      "surface": "tls-config",
-      "inNonTransportConfig": false,
-      "basis": "estimated",
-      "reason": "line names the hybrid construction X25519MLKEM768; the classical ECDH component is credited, not counted"
-    }
-  ],
+  "hybridCredits": [],
   "inventory": [
     {
-      "algorithm": "EC",
+      "algorithm": "P-256",
+      "family": "classical-asymmetric",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 6
+      },
+      "countsByPathClass": {
+        "core": 0,
+        "non-core": 4,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 2
+      },
+      "quantumVulnerable": true,
+      "statusNote": "no status recorded for this algorithm under the profile"
+    },
+    {
+      "algorithm": "ECDSA",
       "family": "classical-asymmetric",
       "countsByUse": {
         "key-exchange": 0,
@@ -246,136 +193,47 @@
       "countsByPathClass": {
         "core": 0,
         "non-core": 0,
-        "test": 1,
-        "fixture": 0,
-        "vendored": 0,
-        "example": 0
-      },
-      "quantumVulnerable": true,
-      "status": {
-        "status": "Elliptic-curve use without a specific curve named; treated as quantum-vulnerable (see the ECDSA and ECDH rows).",
-        "citation": {
-          "document": "NIST IR 8547",
-          "section": "Table 2 and Table 4",
-          "edition": "October 2026",
-          "retrieved": "2026-12-15",
-          "url": "https://doi.org/10.6028/NIST.IR.8547"
-        }
-      },
-      "standardClass": "FIPS 186 / SP 800-56A"
-    },
-    {
-      "algorithm": "RSA",
-      "family": "classical-asymmetric",
-      "countsByUse": {
-        "key-exchange": 0,
-        "signature": 0,
-        "unclassified": 1
-      },
-      "countsByPathClass": {
-        "core": 1,
-        "non-core": 0,
         "test": 0,
         "fixture": 0,
         "vendored": 0,
-        "example": 0
+        "example": 1
       },
       "quantumVulnerable": true,
       "status": {
         "status": "Quantum-vulnerable. Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
         "citation": {
           "document": "NIST IR 8547",
-          "section": "Table 2 and Table 4",
+          "section": "Table 2",
           "edition": "October 2026",
           "retrieved": "2026-12-15",
           "url": "https://doi.org/10.6028/NIST.IR.8547"
         }
       },
       "standardClass": "FIPS 186"
-    },
-    {
-      "algorithm": "X25519MLKEM768",
-      "family": "hybrid",
-      "paramSet": "ML-KEM-768",
-      "countsByUse": {
-        "key-exchange": 0,
-        "signature": 0,
-        "unclassified": 1
-      },
-      "countsByPathClass": {
-        "core": 0,
-        "non-core": 1,
-        "test": 0,
-        "fixture": 0,
-        "vendored": 0,
-        "example": 0
-      },
-      "quantumVulnerable": false,
-      "status": {
-        "status": "A composite (hybrid) key-establishment technique can be FIPS 140-validated when at least one of its inputs comes from an approved scheme, even if other inputs are disallowed.",
-        "citation": {
-          "document": "NIST IR 8547",
-          "section": "Section 4.1.2",
-          "edition": "October 2026",
-          "retrieved": "2026-12-15",
-          "url": "https://doi.org/10.6028/NIST.IR.8547"
-        }
-      },
-      "standardClass": "IR 8547 hybrid guidance"
     }
   ],
-  "libraries": [
-    {
-      "ecosystem": "npm",
-      "name": "node",
-      "version": "20",
-      "crypto": true,
-      "kind": "runtime",
-      "pqcPath": "upgrade-required",
-      "snapshotMinVersion": "24.7.0",
-      "snapshotSourceUrl": "https://nodejs.org/en/blog/release/v24.7.0"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "tweetnacl",
-      "version": "1.0.3",
-      "crypto": true,
-      "kind": "library",
-      "pqcPath": "none",
-      "snapshotSourceUrl": "https://github.com/dchest/tweetnacl-js"
-    }
-  ],
+  "libraries": [],
   "agility": {
-    "callSiteFiles": 3,
-    "coreCallSiteFiles": 1,
+    "callSiteFiles": 0,
+    "coreCallSiteFiles": 0,
     "configSelectedAlgorithms": false,
     "configEvidence": [],
-    "libraryPaths": [
-      {
-        "name": "node",
-        "pqcPath": "upgrade-required"
-      },
-      {
-        "name": "tweetnacl",
-        "pqcPath": "none"
-      }
-    ],
+    "libraryPaths": [],
     "cbomPresent": false,
     "cbomFiles": []
   },
   "grades": {
-    "sec11Exposure": 1,
-    "sec12Strength": {
+    "exposure": 2,
+    "strength": {
       "red": 0,
       "yellow": 0,
       "grade": null
     },
-    "sec13Agility": 1
+    "agility": 1
   },
   "verdict": {
-    "verdict": "in-transition",
+    "verdict": "migration-owed",
     "ranked": true,
-    "reason": "classical-remains",
     "confidence": "medium",
     "basis": "estimated"
   }

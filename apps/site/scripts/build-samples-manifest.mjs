@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 // Builds lib/generated/samples.ts from the committed sealed envelopes
-// under apps/site/samples/ and their optional provenance sidecars
+// under apps/site/samples/ and their required provenance sidecars
 // (<slug>.meta.json) (change pqcgrade-web-site, design D5;
-// expand-site-reference-and-samples, design D5). Build tooling: filesystem
+// expand-site-reference-and-samples, design D5;
+// expand-real-sample-gallery, design D2). Build tooling: filesystem
 // access and ajv validation are allowed here — the served graph never sees
 // this module (site-boundary check).
 //
 // Every envelope is validated against apps/cli/schemas/result.schema.json
-// before it is embedded; an invalid envelope or sidecar fails the build.
+// before it is embedded; a missing or invalid envelope or sidecar fails the
+// build.
 
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -69,20 +71,25 @@ for (const fileName of fileNames) {
     process.exit(1);
   }
   const slug = slugFromFileName(fileName);
-  const metaPath = join(samplesDir, metaFileNameForSlug(slug));
-  let meta;
-  if (existsSync(metaPath)) {
-    try {
-      meta = validateSampleMeta(
-        JSON.parse(readFileSync(metaPath, "utf8")),
-        metaFileNameForSlug(slug),
-      );
-    } catch (error) {
-      console.error(`build-samples-manifest: ${error.message}`);
-      process.exit(1);
-    }
+  const metaFileName = metaFileNameForSlug(slug);
+  const metaPath = join(samplesDir, metaFileName);
+  if (!existsSync(metaPath)) {
+    console.error(
+      `build-samples-manifest: ${fileName} is missing its provenance sidecar ${metaFileName}`,
+    );
+    process.exit(1);
   }
-  entries.push({ slug, fileName, envelope, ...(meta ? { meta } : {}) });
+  let meta;
+  try {
+    meta = validateSampleMeta(
+      JSON.parse(readFileSync(metaPath, "utf8")),
+      metaFileName,
+    );
+  } catch (error) {
+    console.error(`build-samples-manifest: ${error.message}`);
+    process.exit(1);
+  }
+  entries.push({ slug, fileName, envelope, meta });
 }
 
 // Deterministic order: sealed scan time descending, then slug. The site

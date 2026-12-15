@@ -5,7 +5,7 @@
 **Confidence:** low · **Basis:** estimated
 **Score:** 33/100 (estimated)
 
-Scan time: 2026-12-15T15:44:03.197Z · Target: /Users/achalaggarwal/Code/element5/pqcgrade/test/fixtures/e2e-target
+Scan time: 2026-12-15T19:00:25.484Z · Target: /Users/achalaggarwal/Code/element5/pqcgrade/apps/cli/test/fixtures/e2e-target
 Standards data: 2026-12-15 · PQC snapshot: pqcgrade-pqc-2026.12-2 (2026-12-15)
 
 ## Coverage

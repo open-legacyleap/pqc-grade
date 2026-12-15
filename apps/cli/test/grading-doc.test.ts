@@ -115,7 +115,7 @@ function evaluate(
   });
 }
 
-// --- SEC-11 examples -------------------------------------------------------
+// --- Exposure examples -----------------------------------------------------
 
 test("E1: core RSA keygen, no PQC anywhere → exposure 0", () => {
   assert.equal(exposureGrade({ findings: [rsa()], scopeLimited: false, filesScanned: 5, filesTotal: 5 }), 0);
@@ -141,7 +141,7 @@ test("E4: no classical use but a counted file went unread → exposure 2, never 
   assert.notEqual(grade, 3);
 });
 
-// --- SEC-12 examples --------------------------------------------------------
+// --- Strength examples ------------------------------------------------------
 
 test("E7: core AES-128 — nist: no yellow and no grade; cnsa2: yellow and grade 1", () => {
   const aes = finding({
@@ -186,7 +186,7 @@ test("E8: MD5 hashing a password is Red under both profiles; a cache-key MD5 is 
   assert.equal(suppressed.suppressed.length, 1);
 });
 
-// --- SEC-13 examples --------------------------------------------------------
+// --- Agility examples -------------------------------------------------------
 
 test("E13: 2 call-site files, configuration-selected, every library ready → agility 3", () => {
   const grade = agilityGrade({

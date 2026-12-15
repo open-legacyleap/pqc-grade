@@ -418,10 +418,10 @@
     "grades": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["sec11Exposure", "sec12Strength", "sec13Agility"],
+      "required": ["exposure", "strength", "agility"],
       "properties": {
-        "sec11Exposure": { "type": ["integer", "null"], "minimum": 0, "maximum": 3 },
-        "sec12Strength": {
+        "exposure": { "type": ["integer", "null"], "minimum": 0, "maximum": 3 },
+        "strength": {
           "type": "object",
           "additionalProperties": false,
           "required": ["red", "yellow", "grade"],
@@ -431,7 +431,7 @@
             "grade": { "type": ["integer", "null"], "minimum": 0, "maximum": 3 }
           }
         },
-        "sec13Agility": { "type": ["integer", "null"], "minimum": 0, "maximum": 3 }
+        "agility": { "type": ["integer", "null"], "minimum": 0, "maximum": 3 }
       }
     },
     "verdict": {

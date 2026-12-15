@@ -17,9 +17,9 @@ const COMMAND = "npx pqcgrade scan . --out-dir pqcgrade-out";
 // Marketing route (change pqcgrade-web-site, task 2.5; restyle-site-tailwind,
 // design D6): the local install-and-scan command is the primary call to
 // action; the coverage statement and the privacy/no-network guarantee sit in
-// the hero with it. The report teaser is the sample gallery, labelled
-// illustrative. No repository input and no scan surface exist on the site
-// (web-site spec).
+// the hero with it. The report teaser is the sample gallery, with its
+// per-sample illustrative stamp. No repository input and no scan surface
+// exist on the site (web-site spec).
 export default function Home() {
   const samples = getSamples();
   const teaser = samples[0];
@@ -72,7 +72,7 @@ export default function Home() {
                   variant="secondary"
                   size="sm"
                 >
-                  See illustrative sample reports
+                  See sample reports
                 </ButtonLink>
               </div>
             </div>
@@ -90,8 +90,9 @@ export default function Home() {
               <strong className="font-semibold text-ink-900">
                 Coverage is part of the claim.
               </strong>{" "}
-              Source cryptography is inventoried and graded SEC-11, SEC-12
-              and SEC-13. Runtime TLS negotiation, compiled binaries, and
+              Source cryptography is inventoried and graded for quantum
+              exposure, primitive strength and crypto agility. Runtime TLS
+              negotiation, compiled binaries, and
               transitive dependency code are not examined — and every report
               discloses exactly that.
             </li>
@@ -104,7 +105,7 @@ export default function Home() {
             aria-labelledby="teaser-heading"
           >
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 id="teaser-heading">Illustrative sample</h2>
+              <h2 id="teaser-heading">Sample report</h2>
               <Link
                 href="/samples/"
                 className="text-sm font-medium text-accent-700 hover:underline"
@@ -122,8 +123,8 @@ export default function Home() {
                   {teaser.envelope.coverage.filesScanned}/
                   {teaser.envelope.coverage.filesTotal} files scanned
                   {" · "}
-                  {teaser.envelope.grades.sec12Strength.red} red /{" "}
-                  {teaser.envelope.grades.sec12Strength.yellow} yellow ·{" "}
+                  {teaser.envelope.grades.strength.red} red /{" "}
+                  {teaser.envelope.grades.strength.yellow} yellow ·{" "}
                   {teaser.envelope.libraries.length} libraries ·{" "}
                   {teaser.envelope.coverage.detectedLanguages.length} languages
                 </p>
@@ -138,29 +139,29 @@ export default function Home() {
               </VerdictCard>
               <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-3">
                 <GradeTile
-                  label="SEC-11 exposure"
+                  label="Quantum exposure"
                   value={
-                    teaser.envelope.grades.sec11Exposure === null
+                    teaser.envelope.grades.exposure === null
                       ? "not graded"
-                      : `${teaser.envelope.grades.sec11Exposure}/3`
+                      : `${teaser.envelope.grades.exposure}/3`
                   }
                   caption="Quantum-vulnerable asymmetric crypto"
                 />
                 <GradeTile
-                  label="SEC-12 strength"
-                  value={`red ${teaser.envelope.grades.sec12Strength.red} · yellow ${teaser.envelope.grades.sec12Strength.yellow}`}
+                  label="Primitive strength"
+                  value={`red ${teaser.envelope.grades.strength.red} · yellow ${teaser.envelope.grades.strength.yellow}`}
                   caption={
-                    teaser.envelope.grades.sec12Strength.grade === null
+                    teaser.envelope.grades.strength.grade === null
                       ? "grade not raised"
-                      : `grade ${teaser.envelope.grades.sec12Strength.grade}/3`
+                      : `grade ${teaser.envelope.grades.strength.grade}/3`
                   }
                 />
                 <GradeTile
-                  label="SEC-13 agility"
+                  label="Crypto agility"
                   value={
-                    teaser.envelope.grades.sec13Agility === null
+                    teaser.envelope.grades.agility === null
                       ? "not graded"
-                      : `${teaser.envelope.grades.sec13Agility}/3`
+                      : `${teaser.envelope.grades.agility}/3`
                   }
                   caption="Crypto agility and PQC readiness"
                 />
@@ -174,7 +175,7 @@ export default function Home() {
           <ul className="mt-5 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3">
             <li className="rounded-card border border-ink-200 p-5">
               <span className="font-mono text-xs font-semibold uppercase tracking-wide text-ink-500">
-                SEC-11
+                Quantum exposure
               </span>
               <p className="mt-2 text-sm leading-relaxed text-ink-600">
                 Quantum-vulnerable asymmetric crypto, with exposure grade and
@@ -183,7 +184,7 @@ export default function Home() {
             </li>
             <li className="rounded-card border border-ink-200 p-5">
               <span className="font-mono text-xs font-semibold uppercase tracking-wide text-ink-500">
-                SEC-12
+                Primitive strength
               </span>
               <p className="mt-2 text-sm leading-relaxed text-ink-600">
                 Weak and legacy primitives, red and yellow under the selected
@@ -192,7 +193,7 @@ export default function Home() {
             </li>
             <li className="rounded-card border border-ink-200 p-5">
               <span className="font-mono text-xs font-semibold uppercase tracking-wide text-ink-500">
-                SEC-13
+                Crypto agility
               </span>
               <p className="mt-2 text-sm leading-relaxed text-ink-600">
                 Crypto agility and PQC readiness: centralization,

@@ -126,9 +126,9 @@ function representativeResult(): ScanResult {
       cbomFiles: [],
     },
     grades: {
-      sec11Exposure: 0,
-      sec12Strength: { red: 0, yellow: 0, grade: null },
-      sec13Agility: 2,
+      exposure: 0,
+      strength: { red: 0, yellow: 0, grade: null },
+      agility: 2,
     },
     verdict: {
       verdict: "migration-owed",

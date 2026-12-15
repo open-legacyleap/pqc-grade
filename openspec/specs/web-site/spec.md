@@ -72,13 +72,15 @@ surface and is permitted.
 ### Requirement: Sample gallery
 
 The site SHALL provide a gallery route listing every committed sealed sample
-envelope. Each row SHALL carry the illustrative label before any score or
-verdict, and SHALL show the sealed verdict or withheld-verdict reason with
-coverage, including red/yellow tallies and detected languages. Where a sample
-has committed provenance metadata, the row SHALL show its repository and
-commit provenance. The set of samples SHALL grow by adding a committed
-envelope file; no sample list SHALL be hand-maintained separately from the
-committed files.
+envelope. Every committed sample SHALL be a sealed scan of a real public
+repository at the recorded commit; synthetic fixture corpora SHALL NOT be
+committed as samples. Each row SHALL carry the illustrative label before any
+score or verdict, and SHALL show the sealed verdict or withheld-verdict
+reason with coverage, including red/yellow tallies and detected languages.
+Each sample SHALL carry committed provenance metadata and the row SHALL show
+its repository and commit provenance. The set of samples SHALL grow by adding
+a committed envelope and provenance sidecar; no sample list SHALL be
+hand-maintained separately from the committed files.
 
 #### Scenario: Gallery lists committed samples
 
@@ -88,28 +90,34 @@ committed files.
 
 #### Scenario: Adding a sample requires only the envelope file
 
-- **WHEN** a new sealed envelope file is committed under the site's sample
-  directory
+- **WHEN** a new sealed envelope file and its required provenance sidecar
+  are committed under the site's sample directory
 - **THEN** the next build includes it in the gallery without any manifest
   being edited by hand
 
 #### Scenario: Sample provenance is shown when committed
 
-- **WHEN** a sample has committed provenance metadata naming a repository
-  and commit
-- **THEN** its gallery row displays that provenance alongside the sealed
-  illustrative values
+- **WHEN** a committed sample is rendered in the gallery
+- **THEN** its row displays the repository and commit provenance from its
+  sidecar alongside the sealed illustrative values
+
+#### Scenario: Only real-repository samples are committed
+
+- **WHEN** the committed sample set is inspected
+- **THEN** every envelope is a real scan of the public repository named in
+  its sidecar at the recorded commit, and no synthetic fixture corpus is
+  committed as a sample
 
 ### Requirement: Sample detail route
 
 The site SHALL provide one pre-rendered detail route per committed sample,
-rendering the full sealed result: verdict with profile and reason,
-SEC-11/SEC-12/SEC-13 grades, cryptographic inventory, findings, libraries,
-suppressed matches, hybrid credits, agility details, coverage including
-skipped and unread counts, standards provenance, optional estimated score,
-and provenance. Findings and inventory entries SHALL link to matching
-reference entries where the reference routes define them. An unknown slug
-SHALL render the site's not-found document.
+rendering the full sealed result: verdict with profile and reason, the
+exposure, strength and agility grades, cryptographic inventory, findings,
+libraries, suppressed matches, hybrid credits, agility details, coverage
+including skipped and unread counts, standards provenance, optional
+estimated score, and provenance. Findings and inventory entries SHALL link
+to matching reference entries where the reference routes define them. An
+unknown slug SHALL render the site's not-found document.
 
 #### Scenario: Sealed sample renders its full report
 
@@ -153,7 +161,10 @@ of the shipped scanner and committed to the repository.
 
 Every view that presents a sample — gallery row, detail page, and any
 teaser — SHALL state that the sample is illustrative and is not a verdict on
-the scanned project or a customer scan.
+the scanned project or a customer scan. The illustrative statement SHALL be
+carried once per presented sample within that view and SHALL NOT be repeated
+in page chrome or metadata such as headings, eyebrows, intro copy, or page
+titles.
 
 #### Scenario: Label precedes the score
 
@@ -161,15 +172,24 @@ the scanned project or a customer scan.
 - **THEN** the illustrative label is visible on the same view, before the
   score
 
+#### Scenario: The illustrative qualifier is not repeated in page chrome
+
+- **WHEN** a visitor loads the gallery, a sample detail page, or the home
+  teaser
+- **THEN** the required illustrative statement appears on the sample view,
+  while headings, eyebrows, intro copy, and page titles use neutral sample
+  wording without repeating the illustrative qualifier
+
 ### Requirement: Method route
 
 The site SHALL provide a method route explaining the grading model: the
 profiles and their verdict dependencies, the standards the profiles cite,
-the SEC-11/SEC-12/SEC-13 grade tables, verdict derivation order and
-withholding rules, scoring conventions including weights, the exposure-zero
-cap and high-readiness threshold, worked examples, the measured-versus-
-estimated distinction, and the not-examined surfaces. It SHALL disclose the
-unverified CNSA 2.0 advisory pin and link to the Rules and Standards routes.
+the exposure, strength and agility grade tables, verdict derivation order
+and withholding rules, scoring conventions including weights, the
+exposure-zero cap and high-readiness threshold, worked examples, the
+measured-versus-estimated distinction, and the not-examined surfaces. It
+SHALL disclose the unverified CNSA 2.0 advisory pin and link to the Rules
+and Standards routes.
 
 #### Scenario: Visitor reads the method
 
@@ -258,7 +278,7 @@ language support and coverage matrix from the committed language-gate data.
 
 The site SHALL provide a standards route listing the pinned standards
 editions with edition date, URL, and verification state; the algorithm
-status tables per profile with per-row citations; the SEC-12 red/yellow
+status tables per profile with per-row citations; the Red and Yellow
 strength rules; and the PQC snapshot version, date, and staleness state.
 Unverified pins SHALL be labelled as unverified.
 
@@ -309,11 +329,10 @@ a GitHub link once a canonical repository URL is configured.
 
 ### Requirement: Sample provenance metadata
 
-The site SHALL allow a committed sample metadata sidecar to supply
-repository, commit, URL, and display label for a sealed envelope. The
-envelope SHALL remain unmodified scanner output. When no sidecar exists, the
-sample SHALL still appear using a stable display label and SHALL NOT expose
-an absolute local filesystem path.
+Every committed sample SHALL have a metadata sidecar supplying repository,
+commit, URL, and display label for its sealed envelope. The envelope SHALL
+remain unmodified scanner output. The site SHALL NOT expose an absolute
+local filesystem path for any sample.
 
 #### Scenario: Provenance sidecar enriches a sample
 
@@ -325,5 +344,20 @@ an absolute local filesystem path.
 #### Scenario: Absolute local path is not displayed
 
 - **WHEN** a sample envelope's sealed target is an absolute local filesystem
-  path and no sidecar overrides the display label
-- **THEN** the site displays a stable label rather than the absolute path
+  path
+- **THEN** the site displays the sidecar's stable label rather than the
+  absolute path
+
+### Requirement: Grade indicators named by concept
+
+The site SHALL label the three grade indicators as Quantum exposure, Primitive strength and Crypto agility on the home teaser, the method route and the sample detail views, and SHALL NOT display SEC-11, SEC-12 or SEC-13 labels anywhere.
+
+#### Scenario: Home and sample tiles use concept labels
+
+- **WHEN** a visitor views the home teaser or any sample view
+- **THEN** the three grade tiles are labelled Quantum exposure, Primitive strength and Crypto agility
+
+#### Scenario: Reference routes carry no rubric IDs
+
+- **WHEN** a visitor loads the method or standards route
+- **THEN** the rendered text names exposure, strength and agility by concept and contains no SEC-11, SEC-12 or SEC-13 identifier

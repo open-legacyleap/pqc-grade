@@ -379,7 +379,7 @@ export const RULES_DATA =
       "description": "direct crypto primitive call",
       "citation": {
         "document": "PQC Grade specification: pqc-readiness-verdict",
-        "section": "SEC-13 agility and readiness grade",
+        "section": "Crypto agility and readiness grade",
         "edition": "pqcgrade-v1",
         "retrieved": "2026-12-15"
       }
@@ -523,7 +523,7 @@ export const RULES_DATA =
       "description": "direct crypto primitive call",
       "citation": {
         "document": "PQC Grade specification: pqc-readiness-verdict",
-        "section": "SEC-13 agility and readiness grade",
+        "section": "Crypto agility and readiness grade",
         "edition": "pqcgrade-v1",
         "retrieved": "2026-12-15"
       }
@@ -769,7 +769,7 @@ export const RULES_DATA =
       "description": "direct JCA primitive call",
       "citation": {
         "document": "PQC Grade specification: pqc-readiness-verdict",
-        "section": "SEC-13 agility and readiness grade",
+        "section": "Crypto agility and readiness grade",
         "edition": "pqcgrade-v1",
         "retrieved": "2026-12-15"
       }
@@ -970,7 +970,7 @@ export const RULES_DATA =
       "description": "direct crypto primitive call",
       "citation": {
         "document": "PQC Grade specification: pqc-readiness-verdict",
-        "section": "SEC-13 agility and readiness grade",
+        "section": "Crypto agility and readiness grade",
         "edition": "pqcgrade-v1",
         "retrieved": "2026-12-15"
       }
@@ -1173,7 +1173,7 @@ export const RULES_DATA =
       "description": "direct crypto primitive call",
       "citation": {
         "document": "PQC Grade specification: pqc-readiness-verdict",
-        "section": "SEC-13 agility and readiness grade",
+        "section": "Crypto agility and readiness grade",
         "edition": "pqcgrade-v1",
         "retrieved": "2026-12-15"
       }
@@ -1318,7 +1318,7 @@ export const RULES_DATA =
       "description": "direct crypto primitive call",
       "citation": {
         "document": "PQC Grade specification: pqc-readiness-verdict",
-        "section": "SEC-13 agility and readiness grade",
+        "section": "Crypto agility and readiness grade",
         "edition": "pqcgrade-v1",
         "retrieved": "2026-12-15"
       }
@@ -1464,7 +1464,7 @@ export const RULES_DATA =
       "description": "inventory-only: scrypt",
       "citation": {
         "document": "PQC Grade specification: pqc-readiness-verdict",
-        "section": "SEC-13 agility and readiness grade",
+        "section": "Crypto agility and readiness grade",
         "edition": "pqcgrade-v1",
         "retrieved": "2026-12-15"
       }
@@ -1476,7 +1476,7 @@ export const RULES_DATA =
       "description": "inventory-only: bcrypt",
       "citation": {
         "document": "PQC Grade specification: pqc-readiness-verdict",
-        "section": "SEC-13 agility and readiness grade",
+        "section": "Crypto agility and readiness grade",
         "edition": "pqcgrade-v1",
         "retrieved": "2026-12-15"
       }

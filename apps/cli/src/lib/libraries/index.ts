@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Library surface (task 5.1-5.4; design D8; SEC-13 agility inputs).
+// Library surface (task 5.1-5.4; design D8; agility inputs).
 //
 // Detects crypto libraries from manifests and lockfiles across the four
 // covered ecosystems (npm, PyPI, Maven/Gradle, Go modules), resolves each

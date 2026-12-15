@@ -13,7 +13,7 @@
 
 import type { Use } from "../types.js";
 
-/** Normalize a Java/JS/… algorithm token to the SEC-11 vocabulary. */
+/** Normalize a Java/JS/… algorithm token to the exposure vocabulary. */
 export function asymAlg(token: string): string {
   const t = token.toLowerCase().replace(/[^a-z0-9]/g, "");
   if (t === "rs" || t === "ps") return "RSA"; // JWT RS*/PS* prefixes

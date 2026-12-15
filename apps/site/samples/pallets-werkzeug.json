@@ -1,0 +1,997 @@
+{
+  "tool": {
+    "name": "pqcgrade",
+    "version": "0.1.0"
+  },
+  "scanTime": "2026-12-15T19:40:16.206Z",
+  "target": "/tmp/pqcgrade-samples/pallets-werkzeug",
+  "profile": "nist",
+  "standards": {
+    "version": "2026-12-15",
+    "editions": [
+      {
+        "id": "ir-8547",
+        "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",
+        "edition": "October 2026",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "note": "Final; approved by the NIST Editorial Review Board on 2026-10-21. PDF retrieved and checked on 2026-12-15. Resolves the proposal open question: IR 8547 is final and the upstream '2026-10' cite is correct."
+      },
+      {
+        "id": "fips-186-5",
+        "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+        "edition": "February 3, 2023",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.186-5",
+        "note": "Final; supersedes FIPS 186-4. Covers DSA, ECDSA, RSA and EdDSA. Does not cover ML-DSA or SLH-DSA (those are FIPS 204 and FIPS 205). PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "fips-203",
+        "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)",
+        "edition": "August 13, 2024",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.203",
+        "note": "Final. PDF cover checked on 2026-12-15."
+      },
+      {
+        "id": "fips-204",
+        "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)",
+        "edition": "August 13, 2024",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.204",
+        "note": "Final. PDF cover checked on 2026-12-15."
+      },
+      {
+        "id": "fips-205",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+        "edition": "August 13, 2024",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.205",
+        "note": "Final. PDF cover checked on 2026-12-15."
+      },
+      {
+        "id": "sp-800-208",
+        "title": "NIST SP 800-208: Recommendation for Stateful Hash-Based Signature Schemes",
+        "edition": "October 2020",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-208",
+        "note": "Final. Covers LMS/HSS and XMSS/XMSS-MT. PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "sp-800-131a-r2",
+        "title": "NIST SP 800-131A Rev. 2: Transitions, Recommendation for Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+        "edition": "March 2019",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "note": "Final. Table 1 (symmetric approval status), Table 2 (digital signature key lengths), SHA-1 provisions. PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "sp-800-38a",
+        "title": "NIST SP 800-38A: Recommendation for Block Cipher Modes of Operation",
+        "edition": "December 2001",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "note": "Section 6.1 (ECB should not be used where the fixed-block property is undesirable), Section 6.2 (CBC IV must be unpredictable), Section 6.5 (CTR counters must be distinct). PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "rfc-6151",
+        "title": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
+        "edition": "March 2011",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc6151",
+        "note": "Informational; Turner and Chen. Updates RFC 1321 security considerations. Header checked on 2026-12-15."
+      },
+      {
+        "id": "rfc-7465",
+        "title": "RFC 7465: Prohibiting RC4 Cipher Suites",
+        "edition": "February 2015",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc7465",
+        "note": "Standards Track; Popov. Section 2 changes TLS to prohibit RC4. Header checked on 2026-12-15."
+      },
+      {
+        "id": "cnsa-2-0",
+        "title": "NSA CNSA 2.0 advisory (Commercial National Security Algorithm Suite and Quantum Computing FAQ)",
+        "edition": "CNSA 2.0 FAQ v2.2 (October 2026)",
+        "verification": "unverified",
+        "retrieved": "2026-12-15",
+        "url": "https://media.defense.gov/",
+        "note": "Edition per secondary sourcing: the upstream reference's source note (1.1.0-nsa-source-note.md, 5 Dec 2026) attributes 'CNSA 2.0 FAQ v2.2 (Oct 2026)'. PRIMARY SOURCE NOT VERIFIED: media.defense.gov and www.nsa.gov return HTTP 403 from this environment (as they did for the upstream build environment), and the Internet Archive holds no snapshots. The release gate fails while this pin is unverified; verify against the primary FAQ before the first release. Do not treat the edition as confirmed."
+      }
+    ],
+    "snapshot": {
+      "version": "pqcgrade-pqc-2026.12-2",
+      "date": "2026-12-15",
+      "stale": false
+    }
+  },
+  "coverage": {
+    "filesTotal": 157,
+    "filesScanned": 157,
+    "skipped": [],
+    "scopeLimited": false,
+    "unreadCandidates": 0,
+    "detectedLanguages": [
+      {
+        "language": "js",
+        "fileCount": 1
+      },
+      {
+        "language": "py",
+        "fileCount": 142
+      }
+    ],
+    "uncoveredLanguages": [],
+    "notExamined": [
+      "runtime TLS negotiation",
+      "HSM- or CDN-terminated crypto",
+      "compiled binaries",
+      "transitive dependency code",
+      "database and message-queue stored data",
+      "browser and client-side crypto",
+      "container and cloud provider configuration"
+    ]
+  },
+  "findings": [
+    {
+      "id": "py-static-iv|tests/test_http.py|168|IV",
+      "rule": "py-static-iv",
+      "kind": "call-site",
+      "algorithm": "IV",
+      "use": "unclassified",
+      "family": "other",
+      "file": "tests/test_http.py",
+      "line": 168,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "red",
+      "weakness": "static-iv",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Sections 6.2 and 6.5"
+      }
+    },
+    {
+      "id": "py-static-iv|tests/test_http.py|191|IV",
+      "rule": "py-static-iv",
+      "kind": "call-site",
+      "algorithm": "IV",
+      "use": "unclassified",
+      "family": "other",
+      "file": "tests/test_http.py",
+      "line": 191,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "red",
+      "weakness": "static-iv",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Sections 6.2 and 6.5"
+      }
+    },
+    {
+      "id": "py-static-iv|tests/test_http.py|265|IV",
+      "rule": "py-static-iv",
+      "kind": "call-site",
+      "algorithm": "IV",
+      "use": "unclassified",
+      "family": "other",
+      "file": "tests/test_http.py",
+      "line": 265,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "red",
+      "weakness": "static-iv",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Sections 6.2 and 6.5"
+      }
+    },
+    {
+      "id": "inv-scrypt|src/werkzeug/security.py|36|scrypt",
+      "rule": "inv-scrypt",
+      "kind": "inventory",
+      "algorithm": "scrypt",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 36,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "Crypto agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-scrypt|src/werkzeug/security.py|45|scrypt",
+      "rule": "inv-scrypt",
+      "kind": "inventory",
+      "algorithm": "scrypt",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 45,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "Crypto agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-scrypt|src/werkzeug/security.py|49|scrypt",
+      "rule": "inv-scrypt",
+      "kind": "inventory",
+      "algorithm": "scrypt",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 49,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "Crypto agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-scrypt|src/werkzeug/security.py|52|scrypt",
+      "rule": "inv-scrypt",
+      "kind": "inventory",
+      "algorithm": "scrypt",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 52,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "Crypto agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-pbkdf2|src/werkzeug/security.py|54|PBKDF2",
+      "rule": "inv-pbkdf2",
+      "kind": "inventory",
+      "algorithm": "PBKDF2",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 54,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "RFC 8018",
+        "section": "Section 5.2",
+        "edition": "January 2017",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc8018"
+      }
+    },
+    {
+      "id": "inv-pbkdf2|src/werkzeug/security.py|67|PBKDF2",
+      "rule": "inv-pbkdf2",
+      "kind": "inventory",
+      "algorithm": "PBKDF2",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 67,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "RFC 8018",
+        "section": "Section 5.2",
+        "edition": "January 2017",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc8018"
+      }
+    },
+    {
+      "id": "inv-pbkdf2|src/werkzeug/security.py|70|PBKDF2",
+      "rule": "inv-pbkdf2",
+      "kind": "inventory",
+      "algorithm": "PBKDF2",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 70,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "RFC 8018",
+        "section": "Section 5.2",
+        "edition": "January 2017",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc8018"
+      }
+    },
+    {
+      "id": "inv-pbkdf2|src/werkzeug/security.py|73|PBKDF2",
+      "rule": "inv-pbkdf2",
+      "kind": "inventory",
+      "algorithm": "PBKDF2",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 73,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "RFC 8018",
+        "section": "Section 5.2",
+        "edition": "January 2017",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc8018"
+      }
+    },
+    {
+      "id": "inv-scrypt|src/werkzeug/security.py|80|scrypt",
+      "rule": "inv-scrypt",
+      "kind": "inventory",
+      "algorithm": "scrypt",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 80,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "Crypto agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-scrypt|src/werkzeug/security.py|87|scrypt",
+      "rule": "inv-scrypt",
+      "kind": "inventory",
+      "algorithm": "scrypt",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 87,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "Crypto agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-scrypt|src/werkzeug/security.py|88|scrypt",
+      "rule": "inv-scrypt",
+      "kind": "inventory",
+      "algorithm": "scrypt",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 88,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "Crypto agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-pbkdf2|src/werkzeug/security.py|89|PBKDF2",
+      "rule": "inv-pbkdf2",
+      "kind": "inventory",
+      "algorithm": "PBKDF2",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 89,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "RFC 8018",
+        "section": "Section 5.2",
+        "edition": "January 2017",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc8018"
+      }
+    },
+    {
+      "id": "inv-pbkdf2|src/werkzeug/security.py|90|PBKDF2",
+      "rule": "inv-pbkdf2",
+      "kind": "inventory",
+      "algorithm": "PBKDF2",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 90,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "RFC 8018",
+        "section": "Section 5.2",
+        "edition": "January 2017",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc8018"
+      }
+    },
+    {
+      "id": "inv-pbkdf2|src/werkzeug/security.py|102|PBKDF2",
+      "rule": "inv-pbkdf2",
+      "kind": "inventory",
+      "algorithm": "PBKDF2",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 102,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "RFC 8018",
+        "section": "Section 5.2",
+        "edition": "January 2017",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc8018"
+      }
+    },
+    {
+      "id": "inv-scrypt|src/werkzeug/security.py|108|scrypt",
+      "rule": "inv-scrypt",
+      "kind": "inventory",
+      "algorithm": "scrypt",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 108,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "Crypto agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-pbkdf2|src/werkzeug/security.py|111|PBKDF2",
+      "rule": "inv-pbkdf2",
+      "kind": "inventory",
+      "algorithm": "PBKDF2",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "src/werkzeug/security.py",
+      "line": 111,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "RFC 8018",
+        "section": "Section 5.2",
+        "edition": "January 2017",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc8018"
+      }
+    },
+    {
+      "id": "inv-sha3|src/werkzeug/debug/__init__.py|44|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "src/werkzeug/debug/__init__.py",
+      "line": 44,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|src/werkzeug/debug/__init__.py|191|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "src/werkzeug/debug/__init__.py",
+      "line": 191,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|src/werkzeug/http.py|992|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "src/werkzeug/http.py",
+      "line": 992,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|src/werkzeug/http.py|1000|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "src/werkzeug/http.py",
+      "line": 1000,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|src/werkzeug/wrappers/response.py|1072|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "src/werkzeug/wrappers/response.py",
+      "line": 1072,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-scrypt|tests/test_security.py|12|scrypt",
+      "rule": "inv-scrypt",
+      "kind": "inventory",
+      "algorithm": "scrypt",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "tests/test_security.py",
+      "line": 12,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "Crypto agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-scrypt|tests/test_security.py|15|scrypt",
+      "rule": "inv-scrypt",
+      "kind": "inventory",
+      "algorithm": "scrypt",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "tests/test_security.py",
+      "line": 15,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "Crypto agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-scrypt|tests/test_security.py|16|scrypt",
+      "rule": "inv-scrypt",
+      "kind": "inventory",
+      "algorithm": "scrypt",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "tests/test_security.py",
+      "line": 16,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "Crypto agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-scrypt|tests/test_security.py|18|scrypt",
+      "rule": "inv-scrypt",
+      "kind": "inventory",
+      "algorithm": "scrypt",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "tests/test_security.py",
+      "line": 18,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "Crypto agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-pbkdf2|tests/test_security.py|22|PBKDF2",
+      "rule": "inv-pbkdf2",
+      "kind": "inventory",
+      "algorithm": "PBKDF2",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "tests/test_security.py",
+      "line": 22,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "RFC 8018",
+        "section": "Section 5.2",
+        "edition": "January 2017",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc8018"
+      }
+    },
+    {
+      "id": "inv-pbkdf2|tests/test_security.py|24|PBKDF2",
+      "rule": "inv-pbkdf2",
+      "kind": "inventory",
+      "algorithm": "PBKDF2",
+      "use": "unclassified",
+      "family": "kdf",
+      "file": "tests/test_security.py",
+      "line": 24,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "RFC 8018",
+        "section": "Section 5.2",
+        "edition": "January 2017",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc8018"
+      }
+    },
+    {
+      "id": "py-keypair|src/werkzeug/serving.py|521|RSA",
+      "rule": "py-keypair",
+      "kind": "call-site",
+      "algorithm": "RSA",
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "file": "src/werkzeug/serving.py",
+      "line": 521,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    }
+  ],
+  "suppressed": {
+    "total": 0,
+    "matches": []
+  },
+  "hybridCredits": [],
+  "inventory": [
+    {
+      "algorithm": "scrypt",
+      "family": "kdf",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 12
+      },
+      "countsByPathClass": {
+        "core": 8,
+        "non-core": 0,
+        "test": 4,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "statusNote": "no status recorded for this algorithm under the profile"
+    },
+    {
+      "algorithm": "PBKDF2",
+      "family": "kdf",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 10
+      },
+      "countsByPathClass": {
+        "core": 8,
+        "non-core": 0,
+        "test": 2,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "statusNote": "no status recorded for this algorithm under the profile"
+    },
+    {
+      "algorithm": "SHA-3",
+      "family": "hash",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 5
+      },
+      "countsByPathClass": {
+        "core": 0,
+        "non-core": 5,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "status": {
+        "status": "Approved (FIPS 202 family).",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 8",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 202"
+    },
+    {
+      "algorithm": "IV",
+      "family": "other",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 3
+      },
+      "countsByPathClass": {
+        "core": 0,
+        "non-core": 0,
+        "test": 3,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "statusNote": "no status recorded for this algorithm under the profile"
+    },
+    {
+      "algorithm": "RSA",
+      "family": "classical-asymmetric",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 1
+      },
+      "countsByPathClass": {
+        "core": 0,
+        "non-core": 1,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": true,
+      "status": {
+        "status": "Quantum-vulnerable. Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 2 and Table 4",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 186"
+    }
+  ],
+  "libraries": [],
+  "agility": {
+    "callSiteFiles": 5,
+    "coreCallSiteFiles": 1,
+    "configSelectedAlgorithms": false,
+    "configEvidence": [],
+    "libraryPaths": [],
+    "cbomPresent": false,
+    "cbomFiles": []
+  },
+  "grades": {
+    "exposure": 2,
+    "strength": {
+      "red": 0,
+      "yellow": 0,
+      "grade": null
+    },
+    "agility": 1
+  },
+  "verdict": {
+    "verdict": "migration-owed",
+    "ranked": true,
+    "confidence": "medium",
+    "basis": "estimated"
+  }
+}

@@ -1,16 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
 // @vitest-environment jsdom
-// Holds the sample detail contract (change pqcgrade-web-site, task 3.4):
-// displayed values equal the sealed envelope values (nothing re-derived),
-// the page carries the illustrative stamp and provenance, and unknown
-// slugs serve the not-found document.
+// Holds the sample detail contract (change pqcgrade-web-site, task 3.4;
+// expand-real-sample-gallery, design D4/D5): displayed values equal the
+// sealed envelope values for every committed real sample (nothing
+// re-derived), the page carries the illustrative stamp and provenance with
+// neutral chrome, and unknown slugs serve the not-found document.
 
 import { render } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 
-import { getSample, getSamples } from "@/lib/samples";
+import { getSample, getSamples, targetDisplayLabel } from "@/lib/samples";
 
-import SampleDetail, { dynamicParams, generateStaticParams } from "./page";
+import SampleDetail, {
+  dynamicParams,
+  generateMetadata,
+  generateStaticParams,
+} from "./page";
 
 async function renderSample(slug: string) {
   const element = await SampleDetail({
@@ -31,104 +36,195 @@ describe("sample detail", () => {
     expect(dynamicParams).toBe(false);
   });
 
-  test("the rendered verdict equals the sealed verdict", async () => {
-    const sample = getSample("bundled-fixtures");
-    expect(sample).toBeDefined();
-    const { container } = await renderSample("bundled-fixtures");
-    const verdict = container.querySelector('[data-testid="sealed-verdict"]');
-    expect(verdict?.textContent).toContain(sample!.envelope.verdict.verdict);
-    expect(verdict?.textContent).toContain(sample!.envelope.profile);
-  });
+  test("every committed sample renders its sealed verdict, grades, coverage, findings, and provenance", async () => {
+    const samples = getSamples();
+    expect(samples.length).toBeGreaterThan(0);
+    for (const sample of samples) {
+      const { container, unmount } = await renderSample(sample.slug);
+      const env = sample.envelope;
+      const text = container.textContent ?? "";
 
-  test("the rendered grades equal the sealed grades", async () => {
-    const sample = getSample("bundled-fixtures")!;
-    const { container } = await renderSample("bundled-fixtures");
-    const sec11 = container.querySelector('[data-testid="sealed-sec11"]');
-    const sec12 = container.querySelector('[data-testid="sealed-sec12"]');
-    const sec13 = container.querySelector('[data-testid="sealed-sec13"]');
-    const { sec11Exposure, sec12Strength, sec13Agility } = sample.envelope.grades;
-    expect(sec11?.textContent).toBe(
-      sec11Exposure === null ? "not graded" : `${sec11Exposure}/3`,
-    );
-    expect(sec12?.textContent).toContain(`red ${sec12Strength.red}`);
-    expect(sec12?.textContent).toContain(`yellow ${sec12Strength.yellow}`);
-    expect(sec13?.textContent).toBe(
-      sec13Agility === null ? "not graded" : `${sec13Agility}/3`,
-    );
-  });
+      const verdict = container.querySelector('[data-testid="sealed-verdict"]');
+      expect(verdict?.textContent, sample.slug).toContain(env.verdict.verdict);
+      expect(verdict?.textContent, sample.slug).toContain(env.profile);
+      if (!env.verdict.ranked) {
+        expect(verdict?.textContent, sample.slug).toContain("unranked");
+      }
 
-  test("the rendered coverage equals the sealed coverage", async () => {
-    const sample = getSample("bundled-fixtures")!;
-    const { container } = await renderSample("bundled-fixtures");
-    const coverage = container.querySelector('[data-testid="sealed-coverage"]');
-    expect(coverage?.textContent).toContain(
-      `${sample.envelope.coverage.filesScanned}/${sample.envelope.coverage.filesTotal} files scanned`,
-    );
-    const text = container.textContent ?? "";
-    for (const surface of sample.envelope.coverage.notExamined) {
-      expect(text).toContain(surface);
+      const exposure = container.querySelector('[data-testid="sealed-exposure"]');
+      const strength = container.querySelector('[data-testid="sealed-strength"]');
+      const agility = container.querySelector('[data-testid="sealed-agility"]');
+      const { exposure: exposureGrade, strength: strengthSummary, agility: agilityGrade } =
+        env.grades;
+      expect(exposure?.textContent, sample.slug).toContain(
+        exposureGrade === null ? "not graded" : `${exposureGrade}/3`,
+      );
+      expect(strength?.textContent, sample.slug).toContain(`red ${strengthSummary.red}`);
+      expect(strength?.textContent, sample.slug).toContain(
+        `yellow ${strengthSummary.yellow}`,
+      );
+      expect(agility?.textContent, sample.slug).toContain(
+        agilityGrade === null ? "not graded" : `${agilityGrade}/3`,
+      );
+      expect(text).toContain("Quantum exposure");
+      expect(text).toContain("Primitive strength");
+      expect(text).toContain("Crypto agility");
+      expect(text).not.toMatch(/SEC-1[123]/);
+
+      const coverage = container.querySelector('[data-testid="sealed-coverage"]');
+      expect(coverage?.textContent, sample.slug).toContain(
+        `${env.coverage.filesScanned}/${env.coverage.filesTotal} files scanned`,
+      );
+      for (const surface of env.coverage.notExamined) {
+        expect(text, sample.slug).toContain(surface);
+      }
+
+      expect(text, sample.slug).toContain(`Cryptographic inventory (${env.inventory.length})`);
+      if (env.inventory.length > 0) {
+        expect(text, sample.slug).toContain(env.inventory[0].algorithm);
+      }
+      expect(text, sample.slug).toContain(`Findings (${env.findings.length})`);
+      if (env.findings.length > 0) {
+        const first = env.findings[0];
+        const last = env.findings[env.findings.length - 1];
+        expect(text, sample.slug).toContain(first.rule);
+        expect(text, sample.slug).toContain(`${first.file}:${first.line}`);
+        expect(text, sample.slug).toContain(last.rule);
+        expect(text, sample.slug).toContain(`${last.file}:${last.line}`);
+      }
+      expect(text, sample.slug).toContain(`Libraries (${env.libraries.length})`);
+      expect(text, sample.slug).toContain(`Suppressed matches (${env.suppressed.total})`);
+      expect(text, sample.slug).toContain(`Hybrid credits (${env.hybridCredits.length})`);
+      expect(text, sample.slug).toContain("Unread candidates");
+      expect(text, sample.slug).toContain("CBOM present");
+
+      const provenance = container.querySelector('[data-testid="sealed-provenance"]');
+      expect(provenance?.textContent, sample.slug).toContain(env.tool.name);
+      expect(provenance?.textContent, sample.slug).toContain(env.tool.version);
+      expect(provenance?.textContent, sample.slug).toContain(env.scanTime);
+      expect(provenance?.textContent, sample.slug).toContain(targetDisplayLabel(sample));
+      expect(provenance?.textContent, sample.slug).toContain(env.profile);
+
+      expect(sample.meta?.repository, sample.slug).toBeTruthy();
+      expect(sample.meta?.commit, sample.slug).toBeTruthy();
+      expect(sample.meta?.url, sample.slug).toBeTruthy();
+      const repoProvenance = container.querySelector('[data-testid="sample-provenance"]');
+      expect(repoProvenance?.textContent, sample.slug).toContain(sample.meta!.repository!);
+      expect(repoProvenance?.textContent, sample.slug).toContain(sample.meta!.commit!);
+      expect(
+        repoProvenance?.querySelector(`a[href="${sample.meta!.url}"]`),
+        sample.slug,
+      ).toBeTruthy();
+
+      // The absolute sealed target and local paths are never rendered.
+      expect(text, sample.slug).not.toContain(env.target);
+      expect(text, sample.slug).not.toContain("/tmp/pqcgrade-samples/");
+      expect(text, sample.slug).not.toMatch(/\/Users\/[^\s"<]*/);
+      expect(text, sample.slug).not.toMatch(/\/(?:Users|tmp|private\/var)\//);
+
+      const stamp = container.querySelector('[data-testid="illustrative-stamp"]');
+      expect(stamp, `detail page for "${sample.slug}" carries the stamp`).toBeTruthy();
+      expect(verdict, `detail page for "${sample.slug}" carries the verdict`).toBeTruthy();
+      expect(
+        stamp!.compareDocumentPosition(verdict!) & Node.DOCUMENT_POSITION_FOLLOWING,
+        `the illustrative label must precede the verdict on "${sample.slug}"`,
+      ).toBeTruthy();
+      expect(stamp?.textContent).toContain("Illustrative sample");
+      expect(stamp?.textContent).toContain("not a verdict on the project");
+      expect(stamp?.textContent).toContain("not a customer scan");
+      for (const heading of Array.from(container.querySelectorAll("h1, h2, h3"))) {
+        expect(heading.textContent ?? "", `${sample.slug} heading`).not.toMatch(
+          /illustrative/i,
+        );
+      }
+      expect(container.querySelector("h1")?.textContent).toBe(targetDisplayLabel(sample));
+
+      const standards = container.querySelector('[data-testid="sealed-standards"]');
+      expect(standards?.textContent, sample.slug).toContain(env.standards.version);
+      expect(standards?.textContent, sample.slug).toContain(env.standards.snapshot.version);
+      expect(standards?.textContent, sample.slug).toContain(env.standards.snapshot.date);
+
+      unmount();
     }
   });
 
-  test("the rendered findings count equals the sealed findings count", async () => {
-    const sample = getSample("bundled-fixtures")!;
-    const { container } = await renderSample("bundled-fixtures");
-    const text = container.textContent ?? "";
-    expect(text).toContain(`Findings (${sample.envelope.findings.length})`);
-    for (const finding of sample.envelope.findings) {
-      expect(text).toContain(finding.rule);
-      expect(text).toContain(`${finding.file}:${finding.line}`);
+  test("renders sealed libraries for real samples that carry them", async () => {
+    for (const slug of ["auth0-node-jsonwebtoken", "wultra-powerauth-crypto"]) {
+      const sample = getSample(slug)!;
+      expect(sample.envelope.libraries.length).toBeGreaterThan(0);
+      const { container, unmount } = await renderSample(slug);
+      const libraries = container.querySelector('[data-testid="sealed-libraries"]');
+      expect(libraries, slug).toBeTruthy();
+      for (const library of sample.envelope.libraries) {
+        expect(libraries?.textContent, slug).toContain(
+          `${library.ecosystem}/${library.name}`,
+        );
+        if (library.version) {
+          expect(libraries?.textContent, slug).toContain(`@${library.version}`);
+        }
+        expect(libraries?.textContent, slug).toContain(library.pqcPath);
+      }
+      unmount();
     }
   });
 
-  test("the rendered provenance equals the sealed provenance", async () => {
-    const sample = getSample("bundled-fixtures")!;
-    const { container } = await renderSample("bundled-fixtures");
-    const provenance = container.querySelector('[data-testid="sealed-provenance"]');
-    expect(provenance?.textContent).toContain(sample.envelope.tool.name);
-    expect(provenance?.textContent).toContain(sample.envelope.tool.version);
-    expect(provenance?.textContent).toContain(sample.envelope.scanTime);
-    // Stable display label from the committed sidecar, never an absolute path.
-    expect(provenance?.textContent).toContain(sample.meta?.displayLabel ?? "");
-    expect(container.textContent ?? "").not.toMatch(/\/Users\/[^\s"<]*/);
-  });
-
-  test("renders the full sealed envelope sections", async () => {
-    const sample = getSample("bundled-fixtures")!;
-    const { container } = await renderSample("bundled-fixtures");
-    const env = sample.envelope;
-
-    const libraries = container.querySelector('[data-testid="sealed-libraries"]');
-    expect(libraries?.textContent).toContain(env.libraries[0].name);
-    expect(libraries?.textContent).toContain(env.libraries[0].pqcPath);
-
+  test("renders suppressed matches for a real sample that carries them", async () => {
+    const sample = getSample("psf-requests")!;
+    expect(sample.envelope.suppressed.total).toBeGreaterThan(0);
+    expect(sample.envelope.suppressed.matches.length).toBeGreaterThan(0);
+    const { container, unmount } = await renderSample("psf-requests");
     const suppressed = container.querySelector('[data-testid="sealed-suppressed"]');
-    expect(suppressed?.textContent).toContain(String(env.suppressed.total));
-    for (const match of env.suppressed.matches) {
+    expect(suppressed?.textContent).toContain(String(sample.envelope.suppressed.total));
+    for (const match of sample.envelope.suppressed.matches) {
       expect(suppressed?.textContent).toContain(match.rule);
+      expect(suppressed?.textContent).toContain(`${match.file}:${match.line}`);
+      expect(suppressed?.textContent).toContain(match.source);
       expect(suppressed?.textContent).toContain(match.reason);
     }
+    unmount();
+  });
 
-    const hybrid = container.querySelector('[data-testid="sealed-hybrid"]');
-    for (const credit of env.hybridCredits) {
-      expect(hybrid?.textContent).toContain(credit.hybrid);
-      expect(hybrid?.textContent).toContain(credit.classicalComponent);
+  test("renders hybrid credits for real samples that carry them", async () => {
+    for (const slug of ["rustls-rustls", "h5bp-server-configs-nginx"]) {
+      const sample = getSample(slug)!;
+      expect(sample.envelope.hybridCredits.length).toBeGreaterThan(0);
+      const { container, unmount } = await renderSample(slug);
+      const hybrid = container.querySelector('[data-testid="sealed-hybrid"]');
+      expect(hybrid, slug).toBeTruthy();
+      for (const credit of sample.envelope.hybridCredits) {
+        expect(hybrid?.textContent, slug).toContain(credit.hybrid);
+        expect(hybrid?.textContent, slug).toContain(credit.classicalComponent);
+      }
+      unmount();
     }
+  });
 
-    const standards = container.querySelector('[data-testid="sealed-standards"]');
-    expect(standards?.textContent).toContain(env.standards.version);
-    expect(standards?.textContent).toContain(env.standards.snapshot.version);
-    expect(standards?.textContent).toContain(env.standards.snapshot.date);
+  test("renders CBOM presence for the real sample that commits CBOMs", async () => {
+    const sample = getSample("sbom-tool-sbom-tools")!;
+    expect(sample.envelope.agility.cbomPresent).toBe(true);
+    const { container, unmount } = await renderSample("sbom-tool-sbom-tools");
+    const agility = container.querySelector('section[aria-labelledby="agility-heading"]');
+    expect(agility?.textContent).toContain("CBOM present");
+    expect(agility?.textContent).toContain("yes");
+    unmount();
+  });
 
-    const text = container.textContent ?? "";
-    expect(text).toContain(`Libraries (${env.libraries.length})`);
-    expect(text).toContain(`Suppressed matches (${env.suppressed.total})`);
-    expect(text).toContain(`Hybrid credits (${env.hybridCredits.length})`);
-    expect(text).toContain(`Unread candidates`);
+  test("renders skipped-file coverage for real samples that skip files", async () => {
+    for (const slug of ["rustls-rustls", "wultra-powerauth-crypto"]) {
+      const sample = getSample(slug)!;
+      expect(sample.envelope.coverage.skipped.length).toBeGreaterThan(0);
+      const { container, unmount } = await renderSample(slug);
+      const text = container.textContent ?? "";
+      expect(text, slug).toContain("Skipped files");
+      for (const skip of sample.envelope.coverage.skipped) {
+        expect(text, slug).toContain(`${skip.reason} (${skip.count})`);
+      }
+      unmount();
+    }
   });
 
   test("findings and citations link to reference entries only when anchors exist", async () => {
-    const { container } = await renderSample("bundled-fixtures");
+    const { container, unmount } = await renderSample("auth0-node-jsonwebtoken");
     const links = Array.from(container.querySelectorAll('a[href*="#rule-"]'));
     expect(links.length).toBeGreaterThan(0);
     for (const link of links) {
@@ -142,28 +238,38 @@ describe("sample detail", () => {
     for (const link of standardsLinks) {
       expect(link.getAttribute("href") ?? "").toMatch(/\/standards\/?#edition-/);
     }
+    unmount();
   });
 
-  test("repo-backed samples show repository and commit provenance links", async () => {
-    const sample = getSamples().find((s) => s.meta?.repository && s.meta?.commit);
-    expect(sample).toBeDefined();
-    const { container } = await renderSample(sample!.slug);
-    const provenance = container.querySelector('[data-testid="sample-provenance"]');
-    expect(provenance?.textContent).toContain(sample!.meta!.repository!);
-    expect(provenance?.textContent).toContain(sample!.meta!.commit!);
-    if (sample!.meta!.url) {
-      const link = provenance?.querySelector(`a[href="${sample!.meta!.url}"]`);
-      expect(link).toBeTruthy();
+  test("metadata titles use neutral sample report wording for every committed sample", async () => {
+    for (const sample of getSamples()) {
+      const meta = await generateMetadata({
+        params: Promise.resolve({ slug: sample.slug }),
+      });
+      expect(meta.title).toBe(
+        `${targetDisplayLabel(sample)} · sample report · PQC Grade`,
+      );
+      expect(String(meta.title)).not.toMatch(/illustrative/i);
     }
-    // The absolute sealed target is not rendered anywhere.
-    expect(container.textContent ?? "").not.toContain(sample!.envelope.target);
   });
 
-  test("the detail page carries the illustrative stamp", async () => {
-    const { container } = await renderSample("bundled-fixtures");
+  test("the detail page carries the illustrative stamp before the verdict with neutral chrome", async () => {
+    const { container, unmount } = await renderSample("psf-requests");
+    const stamp = container.querySelector('[data-testid="illustrative-stamp"]');
+    const verdict = container.querySelector('[data-testid="sealed-verdict"]');
+    expect(stamp).toBeTruthy();
+    expect(verdict).toBeTruthy();
     expect(
-      container.querySelector('[data-testid="illustrative-stamp"]'),
+      stamp!.compareDocumentPosition(verdict!) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+    expect(stamp?.textContent).toContain("Illustrative sample");
+    expect(container.querySelector("h1")?.textContent).toBe("psf/requests");
+    const text = container.textContent ?? "";
+    expect(text).toContain("Sample report");
+    for (const heading of Array.from(container.querySelectorAll("h1, h2, h3"))) {
+      expect(heading.textContent ?? "").not.toMatch(/illustrative/i);
+    }
+    unmount();
   });
 
   test("an unknown slug serves the not-found document", async () => {

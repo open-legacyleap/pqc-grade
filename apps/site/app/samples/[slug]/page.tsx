@@ -18,7 +18,7 @@ import { severityStatus } from "@/lib/status";
 // One pre-rendered sample detail (change pqcgrade-web-site, task 3.4;
 // restyle-site-tailwind, design D6; expand-site-reference-and-samples,
 // design D6/D7/D8): the full sealed result rendered verbatim — verdict with
-// profile and reason, SEC-11/SEC-12/SEC-13 grades, inventory, findings,
+// profile and reason, exposure/strength/agility grades, inventory, findings,
 // libraries, suppressed matches, hybrid credits, agility, coverage and
 // standards provenance, optional score, and provenance. Findings and
 // citations link to reference entries only when the anchor exists.
@@ -39,7 +39,7 @@ export async function generateMetadata({
   const sample = getSample(slug);
   if (!sample) return { title: "Not found — PQC Grade" };
   return {
-    title: `${targetDisplayLabel(sample)} · illustrative sample · PQC Grade`,
+    title: `${targetDisplayLabel(sample)} · sample report · PQC Grade`,
   };
 }
 
@@ -185,40 +185,40 @@ export default async function SampleDetail({
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <GradeTile
-              label="SEC-11 exposure"
-              testId="sealed-sec11"
+              label="Quantum exposure"
+              testId="sealed-exposure"
               value={
-                grades.sec11Exposure === null
+                grades.exposure === null
                   ? "not graded"
-                  : `${grades.sec11Exposure}/3`
+                  : `${grades.exposure}/3`
               }
               caption="Quantum-vulnerable asymmetric exposure"
             />
             <GradeTile
-              label="SEC-12 strength"
-              testId="sealed-sec12"
+              label="Primitive strength"
+              testId="sealed-strength"
               value={
                 <>
                   <span className="block text-base">
-                    red {grades.sec12Strength.red} · yellow{" "}
-                    {grades.sec12Strength.yellow}
+                    red {grades.strength.red} · yellow{" "}
+                    {grades.strength.yellow}
                   </span>
                   <span className="mt-1 block text-lg">
-                    {grades.sec12Strength.grade === null
+                    {grades.strength.grade === null
                       ? "grade not raised"
-                      : `grade ${grades.sec12Strength.grade}/3`}
+                      : `grade ${grades.strength.grade}/3`}
                   </span>
                 </>
               }
               caption="Weak and legacy primitives"
             />
             <GradeTile
-              label="SEC-13 agility"
-              testId="sealed-sec13"
+              label="Crypto agility"
+              testId="sealed-agility"
               value={
-                grades.sec13Agility === null
+                grades.agility === null
                   ? "not graded"
-                  : `${grades.sec13Agility}/3`
+                  : `${grades.agility}/3`
               }
               caption="Crypto agility and PQC readiness"
             />

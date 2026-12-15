@@ -1,0 +1,1191 @@
+{
+  "tool": {
+    "name": "pqcgrade",
+    "version": "0.1.0"
+  },
+  "scanTime": "2026-12-15T19:40:16.079Z",
+  "target": "/tmp/pqcgrade-samples/filipposottile-mlkem768",
+  "profile": "nist",
+  "standards": {
+    "version": "2026-12-15",
+    "editions": [
+      {
+        "id": "ir-8547",
+        "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",
+        "edition": "October 2026",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "note": "Final; approved by the NIST Editorial Review Board on 2026-10-21. PDF retrieved and checked on 2026-12-15. Resolves the proposal open question: IR 8547 is final and the upstream '2026-10' cite is correct."
+      },
+      {
+        "id": "fips-186-5",
+        "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+        "edition": "February 3, 2023",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.186-5",
+        "note": "Final; supersedes FIPS 186-4. Covers DSA, ECDSA, RSA and EdDSA. Does not cover ML-DSA or SLH-DSA (those are FIPS 204 and FIPS 205). PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "fips-203",
+        "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)",
+        "edition": "August 13, 2024",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.203",
+        "note": "Final. PDF cover checked on 2026-12-15."
+      },
+      {
+        "id": "fips-204",
+        "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)",
+        "edition": "August 13, 2024",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.204",
+        "note": "Final. PDF cover checked on 2026-12-15."
+      },
+      {
+        "id": "fips-205",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+        "edition": "August 13, 2024",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.205",
+        "note": "Final. PDF cover checked on 2026-12-15."
+      },
+      {
+        "id": "sp-800-208",
+        "title": "NIST SP 800-208: Recommendation for Stateful Hash-Based Signature Schemes",
+        "edition": "October 2020",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-208",
+        "note": "Final. Covers LMS/HSS and XMSS/XMSS-MT. PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "sp-800-131a-r2",
+        "title": "NIST SP 800-131A Rev. 2: Transitions, Recommendation for Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+        "edition": "March 2019",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "note": "Final. Table 1 (symmetric approval status), Table 2 (digital signature key lengths), SHA-1 provisions. PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "sp-800-38a",
+        "title": "NIST SP 800-38A: Recommendation for Block Cipher Modes of Operation",
+        "edition": "December 2001",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "note": "Section 6.1 (ECB should not be used where the fixed-block property is undesirable), Section 6.2 (CBC IV must be unpredictable), Section 6.5 (CTR counters must be distinct). PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "rfc-6151",
+        "title": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
+        "edition": "March 2011",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc6151",
+        "note": "Informational; Turner and Chen. Updates RFC 1321 security considerations. Header checked on 2026-12-15."
+      },
+      {
+        "id": "rfc-7465",
+        "title": "RFC 7465: Prohibiting RC4 Cipher Suites",
+        "edition": "February 2015",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc7465",
+        "note": "Standards Track; Popov. Section 2 changes TLS to prohibit RC4. Header checked on 2026-12-15."
+      },
+      {
+        "id": "cnsa-2-0",
+        "title": "NSA CNSA 2.0 advisory (Commercial National Security Algorithm Suite and Quantum Computing FAQ)",
+        "edition": "CNSA 2.0 FAQ v2.2 (October 2026)",
+        "verification": "unverified",
+        "retrieved": "2026-12-15",
+        "url": "https://media.defense.gov/",
+        "note": "Edition per secondary sourcing: the upstream reference's source note (1.1.0-nsa-source-note.md, 5 Dec 2026) attributes 'CNSA 2.0 FAQ v2.2 (Oct 2026)'. PRIMARY SOURCE NOT VERIFIED: media.defense.gov and www.nsa.gov return HTTP 403 from this environment (as they did for the upstream build environment), and the Internet Archive holds no snapshots. The release gate fails while this pin is unverified; verify against the primary FAQ before the first release. Do not treat the edition as confirmed."
+      }
+    ],
+    "snapshot": {
+      "version": "pqcgrade-pqc-2026.12-2",
+      "date": "2026-12-15",
+      "stale": false
+    }
+  },
+  "coverage": {
+    "filesTotal": 7,
+    "filesScanned": 7,
+    "skipped": [],
+    "scopeLimited": false,
+    "unreadCandidates": 0,
+    "detectedLanguages": [
+      {
+        "language": "go",
+        "fileCount": 5
+      }
+    ],
+    "uncoveredLanguages": [],
+    "notExamined": [
+      "runtime TLS negotiation",
+      "HSM- or CDN-terminated crypto",
+      "compiled binaries",
+      "transitive dependency code",
+      "database and message-queue stored data",
+      "browser and client-side crypto",
+      "container and cloud provider configuration"
+    ]
+  },
+  "findings": [
+    {
+      "id": "inv-sha3|mlkem768_compat.go|13|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "mlkem768_compat.go",
+      "line": 13,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|mlkem768_compat.go|146|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "mlkem768_compat.go",
+      "line": 146,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|mlkem768_compat.go|180|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "mlkem768_compat.go",
+      "line": 180,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|mlkem768_compat.go|233|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "mlkem768_compat.go",
+      "line": 233,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|mlkem768_compat.go|234|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "mlkem768_compat.go",
+      "line": 234,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|mlkem768_compat.go|338|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "mlkem768_compat.go",
+      "line": 338,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|mlkem768_compat.go|343|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "mlkem768_compat.go",
+      "line": 343,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|mlkem768_compat.go|668|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "mlkem768_compat.go",
+      "line": 668,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|mlkem768_compat.go|764|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "mlkem768_compat.go",
+      "line": 764,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|xwing/xwing.go|13|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "xwing/xwing.go",
+      "line": 13,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|xwing/xwing.go|61|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "xwing/xwing.go",
+      "line": 61,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|xwing/xwing.go|94|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "xwing/xwing.go",
+      "line": 94,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|mlkem768_test.go|9|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "mlkem768_test.go",
+      "line": 9,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|mlkem768_test.go|128|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "mlkem768_test.go",
+      "line": 128,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3|mlkem768_test.go|129|SHA-3",
+      "rule": "inv-sha3",
+      "kind": "inventory",
+      "algorithm": "SHA-3",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "mlkem768_test.go",
+      "line": 129,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "go-pqc|mlkem768.go|20|ML-KEM",
+      "rule": "go-pqc",
+      "kind": "pqc-use",
+      "algorithm": "ML-KEM",
+      "token": "\"crypto/mlkem\"",
+      "stdClass": "fips",
+      "use": "unclassified",
+      "family": "pqc-kem",
+      "file": "mlkem768.go",
+      "line": 20,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "go-pqc|mlkem768.go|51|ML-KEM",
+      "rule": "go-pqc",
+      "kind": "pqc-use",
+      "algorithm": "ML-KEM",
+      "paramSet": "ML-KEM-768",
+      "token": "mlkem.GenerateKey768(",
+      "stdClass": "fips",
+      "use": "unclassified",
+      "family": "pqc-kem",
+      "file": "mlkem768.go",
+      "line": 51,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "go-pqc|mlkem768.go|61|ML-KEM",
+      "rule": "go-pqc",
+      "kind": "pqc-use",
+      "algorithm": "ML-KEM",
+      "paramSet": "ML-KEM-768",
+      "token": "mlkem.NewDecapsulationKey768(",
+      "stdClass": "fips",
+      "use": "unclassified",
+      "family": "pqc-kem",
+      "file": "mlkem768.go",
+      "line": 61,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "go-pqc|mlkem768.go|74|ML-KEM",
+      "rule": "go-pqc",
+      "kind": "pqc-use",
+      "algorithm": "ML-KEM",
+      "paramSet": "ML-KEM-768",
+      "token": "mlkem.NewEncapsulationKey768(",
+      "stdClass": "fips",
+      "use": "unclassified",
+      "family": "pqc-kem",
+      "file": "mlkem768.go",
+      "line": 74,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "go-pqc|mlkem768.go|85|ML-KEM",
+      "rule": "go-pqc",
+      "kind": "pqc-use",
+      "algorithm": "ML-KEM",
+      "paramSet": "ML-KEM-768",
+      "token": "mlkem.NewEncapsulationKey768(",
+      "stdClass": "fips",
+      "use": "unclassified",
+      "family": "pqc-kem",
+      "file": "mlkem768.go",
+      "line": 85,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "hybrid-group-line|xwing/xwing.go|6|X-Wing",
+      "rule": "hybrid-group-line",
+      "kind": "pqc-use",
+      "algorithm": "X-Wing",
+      "token": "xwing",
+      "stdClass": "non-standard",
+      "use": "unclassified",
+      "family": "hybrid",
+      "file": "xwing/xwing.go",
+      "line": 6,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Section 4.1.2"
+      }
+    },
+    {
+      "id": "go-import-classical|xwing/xwing.go|10|ECDH",
+      "rule": "go-import-classical",
+      "kind": "hybrid-component",
+      "algorithm": "ECDH",
+      "use": "unclassified",
+      "family": "hybrid",
+      "file": "xwing/xwing.go",
+      "line": 10,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "go-pqc|xwing/xwing.go|11|ML-KEM",
+      "rule": "go-pqc",
+      "kind": "pqc-use",
+      "algorithm": "ML-KEM",
+      "token": "\"crypto/mlkem\"",
+      "stdClass": "fips",
+      "use": "unclassified",
+      "family": "pqc-kem",
+      "file": "xwing/xwing.go",
+      "line": 11,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "hybrid-group-line|xwing/xwing.go|58|X-Wing",
+      "rule": "hybrid-group-line",
+      "kind": "pqc-use",
+      "algorithm": "X-Wing",
+      "token": "xwing",
+      "stdClass": "non-standard",
+      "use": "unclassified",
+      "family": "hybrid",
+      "file": "xwing/xwing.go",
+      "line": 58,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Section 4.1.2"
+      }
+    },
+    {
+      "id": "go-pqc|xwing/xwing.go|68|ML-KEM",
+      "rule": "go-pqc",
+      "kind": "pqc-use",
+      "algorithm": "ML-KEM",
+      "paramSet": "ML-KEM-768",
+      "token": "mlkem.NewDecapsulationKey768(",
+      "stdClass": "fips",
+      "use": "unclassified",
+      "family": "pqc-kem",
+      "file": "xwing/xwing.go",
+      "line": 68,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "go-ecdh|xwing/xwing.go|75|X25519",
+      "rule": "go-ecdh",
+      "kind": "hybrid-component",
+      "algorithm": "X25519",
+      "use": "key-exchange",
+      "family": "hybrid",
+      "file": "xwing/xwing.go",
+      "line": 75,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 4"
+      }
+    },
+    {
+      "id": "hybrid-group-line|xwing/xwing.go|89|X-Wing",
+      "rule": "hybrid-group-line",
+      "kind": "pqc-use",
+      "algorithm": "X-Wing",
+      "token": "xwing",
+      "stdClass": "non-standard",
+      "use": "unclassified",
+      "family": "hybrid",
+      "file": "xwing/xwing.go",
+      "line": 89,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Section 4.1.2"
+      }
+    },
+    {
+      "id": "hybrid-group-line|xwing/xwing.go|99|X-Wing",
+      "rule": "hybrid-group-line",
+      "kind": "pqc-use",
+      "algorithm": "X-Wing",
+      "token": "xwing",
+      "stdClass": "non-standard",
+      "use": "unclassified",
+      "family": "hybrid",
+      "file": "xwing/xwing.go",
+      "line": 99,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Section 4.1.2"
+      }
+    },
+    {
+      "id": "hybrid-group-line|xwing/xwing.go|110|X-Wing",
+      "rule": "hybrid-group-line",
+      "kind": "pqc-use",
+      "algorithm": "X-Wing",
+      "token": "xwing",
+      "stdClass": "non-standard",
+      "use": "unclassified",
+      "family": "hybrid",
+      "file": "xwing/xwing.go",
+      "line": 110,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Section 4.1.2"
+      }
+    },
+    {
+      "id": "go-ecdh|xwing/xwing.go|116|X25519",
+      "rule": "go-ecdh",
+      "kind": "hybrid-component",
+      "algorithm": "X25519",
+      "use": "key-exchange",
+      "family": "hybrid",
+      "file": "xwing/xwing.go",
+      "line": 116,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 4"
+      }
+    },
+    {
+      "id": "go-ecdh|xwing/xwing.go|120|X25519",
+      "rule": "go-ecdh",
+      "kind": "hybrid-component",
+      "algorithm": "X25519",
+      "use": "key-exchange",
+      "family": "hybrid",
+      "file": "xwing/xwing.go",
+      "line": 120,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 4"
+      }
+    },
+    {
+      "id": "go-pqc|xwing/xwing.go|130|ML-KEM",
+      "rule": "go-pqc",
+      "kind": "pqc-use",
+      "algorithm": "ML-KEM",
+      "paramSet": "ML-KEM-768",
+      "token": "mlkem.NewEncapsulationKey768(",
+      "stdClass": "fips",
+      "use": "unclassified",
+      "family": "pqc-kem",
+      "file": "xwing/xwing.go",
+      "line": 130,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "hybrid-group-line|xwing/xwing.go|147|X-Wing",
+      "rule": "hybrid-group-line",
+      "kind": "pqc-use",
+      "algorithm": "X-Wing",
+      "token": "xwing",
+      "stdClass": "non-standard",
+      "use": "unclassified",
+      "family": "hybrid",
+      "file": "xwing/xwing.go",
+      "line": 147,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Section 4.1.2"
+      }
+    },
+    {
+      "id": "go-ecdh|xwing/xwing.go|159|X25519",
+      "rule": "go-ecdh",
+      "kind": "hybrid-component",
+      "algorithm": "X25519",
+      "use": "key-exchange",
+      "family": "hybrid",
+      "file": "xwing/xwing.go",
+      "line": 159,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 4"
+      }
+    },
+    {
+      "id": "hybrid-group-line|xwing/xwing_test.go|1|X-Wing",
+      "rule": "hybrid-group-line",
+      "kind": "pqc-use",
+      "algorithm": "X-Wing",
+      "token": "xwing",
+      "stdClass": "non-standard",
+      "use": "unclassified",
+      "family": "hybrid",
+      "file": "xwing/xwing_test.go",
+      "line": 1,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Section 4.1.2"
+      }
+    }
+  ],
+  "suppressed": {
+    "total": 0,
+    "matches": []
+  },
+  "hybridCredits": [
+    {
+      "id": "hybrid-file|xwing/xwing.go|10|ECDH",
+      "file": "xwing/xwing.go",
+      "line": 10,
+      "hybrid": "X-Wing",
+      "classicalComponent": "ECDH",
+      "exemptedFindingId": "go-import-classical|xwing/xwing.go|10|ECDH",
+      "surface": "go",
+      "inNonTransportConfig": true,
+      "basis": "estimated",
+      "reason": "file names the hybrid construction X-Wing; the classical ECDH key-exchange component is credited, not counted"
+    },
+    {
+      "id": "hybrid-file|xwing/xwing.go|75|X25519",
+      "file": "xwing/xwing.go",
+      "line": 75,
+      "hybrid": "X-Wing",
+      "classicalComponent": "X25519",
+      "exemptedFindingId": "go-ecdh|xwing/xwing.go|75|X25519",
+      "surface": "go",
+      "inNonTransportConfig": true,
+      "basis": "estimated",
+      "reason": "file names the hybrid construction X-Wing; the classical X25519 key-exchange component is credited, not counted"
+    },
+    {
+      "id": "hybrid-file|xwing/xwing.go|116|X25519",
+      "file": "xwing/xwing.go",
+      "line": 116,
+      "hybrid": "X-Wing",
+      "classicalComponent": "X25519",
+      "exemptedFindingId": "go-ecdh|xwing/xwing.go|116|X25519",
+      "surface": "go",
+      "inNonTransportConfig": true,
+      "basis": "estimated",
+      "reason": "file names the hybrid construction X-Wing; the classical X25519 key-exchange component is credited, not counted"
+    },
+    {
+      "id": "hybrid-file|xwing/xwing.go|120|X25519",
+      "file": "xwing/xwing.go",
+      "line": 120,
+      "hybrid": "X-Wing",
+      "classicalComponent": "X25519",
+      "exemptedFindingId": "go-ecdh|xwing/xwing.go|120|X25519",
+      "surface": "go",
+      "inNonTransportConfig": true,
+      "basis": "estimated",
+      "reason": "file names the hybrid construction X-Wing; the classical X25519 key-exchange component is credited, not counted"
+    },
+    {
+      "id": "hybrid-file|xwing/xwing.go|159|X25519",
+      "file": "xwing/xwing.go",
+      "line": 159,
+      "hybrid": "X-Wing",
+      "classicalComponent": "X25519",
+      "exemptedFindingId": "go-ecdh|xwing/xwing.go|159|X25519",
+      "surface": "go",
+      "inNonTransportConfig": true,
+      "basis": "estimated",
+      "reason": "file names the hybrid construction X-Wing; the classical X25519 key-exchange component is credited, not counted"
+    }
+  ],
+  "inventory": [
+    {
+      "algorithm": "SHA-3",
+      "family": "hash",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 15
+      },
+      "countsByPathClass": {
+        "core": 0,
+        "non-core": 12,
+        "test": 3,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "status": {
+        "status": "Approved (FIPS 202 family).",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 8",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 202"
+    },
+    {
+      "algorithm": "X-Wing",
+      "family": "hybrid",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 7
+      },
+      "countsByPathClass": {
+        "core": 0,
+        "non-core": 6,
+        "test": 1,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "status": {
+        "status": "A composite (hybrid) key-establishment technique can be FIPS 140-validated when at least one of its inputs comes from an approved scheme, even if other inputs are disallowed.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Section 4.1.2",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "IR 8547 hybrid guidance"
+    },
+    {
+      "algorithm": "ML-KEM",
+      "family": "pqc-kem",
+      "paramSet": "ML-KEM-768",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 6
+      },
+      "countsByPathClass": {
+        "core": 0,
+        "non-core": 6,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "status": {
+        "status": "Approved. ML-KEM-768 is the recommended default parameter set; ML-KEM-512 (category 1) and ML-KEM-1024 (category 5) are permitted.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 5",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 203"
+    },
+    {
+      "algorithm": "ML-KEM",
+      "family": "pqc-kem",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 2
+      },
+      "countsByPathClass": {
+        "core": 0,
+        "non-core": 2,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "status": {
+        "status": "Approved. ML-KEM-768 is the recommended default parameter set; ML-KEM-512 (category 1) and ML-KEM-1024 (category 5) are permitted.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 5",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 203"
+    }
+  ],
+  "libraries": [
+    {
+      "ecosystem": "go",
+      "name": "go-stdlib",
+      "version": "1.25.0",
+      "crypto": true,
+      "kind": "runtime",
+      "pqcPath": "ready",
+      "snapshotMinVersion": "1.24",
+      "snapshotSourceUrl": "https://go.dev/doc/go1.24"
+    }
+  ],
+  "agility": {
+    "callSiteFiles": 2,
+    "coreCallSiteFiles": 0,
+    "configSelectedAlgorithms": false,
+    "configEvidence": [],
+    "libraryPaths": [
+      {
+        "name": "go-stdlib",
+        "pqcPath": "ready"
+      }
+    ],
+    "cbomPresent": false,
+    "cbomFiles": []
+  },
+  "grades": {
+    "exposure": 3,
+    "strength": {
+      "red": 0,
+      "yellow": 0,
+      "grade": null
+    },
+    "agility": 2
+  },
+  "verdict": {
+    "verdict": "in-transition",
+    "ranked": true,
+    "reason": "non-standard-pqc",
+    "confidence": "medium",
+    "basis": "estimated"
+  }
+}

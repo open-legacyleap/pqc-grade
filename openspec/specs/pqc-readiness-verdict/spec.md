@@ -6,7 +6,8 @@ Defines how scan findings become the SEC-11, SEC-12 and SEC-13 grades, the readi
 
 ## Requirements
 
-### Requirement: SEC-11 exposure grade
+### Requirement: Exposure grade
+
 The system SHALL compute an exposure grade from 0 to 3 from counted quantum-vulnerable asymmetric findings (RSA, ECDSA, ECDH, DH, DSA, Ed25519, X25519, Ed448, X448, EC). Grade 3 means none counted and the walk complete. Grade 2 means none on core paths, or none counted with an incomplete walk. Grade 1 means core-path use with PQC or hybrid adoption. Grade 0 means core-path use with no PQC adoption.
 
 #### Scenario: Core classical use with no PQC
@@ -25,7 +26,8 @@ The system SHALL compute an exposure grade from 0 to 3 from counted quantum-vuln
 - **WHEN** no classical use was found but a counted file went unread
 - **THEN** the grade is at most 2, never 3
 
-### Requirement: SEC-12 strength findings
+### Requirement: Strength findings
+
 The system SHALL report broken or legacy primitives as Red findings: MD5 or SHA-1 in security use, DES, 3DES, RC4, ECB mode, RSA below 2048 bits, and static IVs. Under the CNSA 2.0 profile it SHALL report AES-128, SHA-256 in signatures or key derivation, and P-256 as Yellow findings. A Red finding SHALL be reported under every profile.
 
 #### Scenario: RSA-1024 key generation
@@ -40,7 +42,8 @@ The system SHALL report broken or legacy primitives as Red findings: MD5 or SHA-
 - **WHEN** AES-128 is used and the profile is `cnsa2`
 - **THEN** a Yellow finding is recorded with the CNSA 2.0 reference
 
-### Requirement: SEC-13 agility and readiness grade
+### Requirement: Crypto agility and readiness grade
+
 The system SHALL compute an agility grade from 0 to 3 from the number of files calling crypto primitives directly (and how many are core), whether algorithm identifiers are read from configuration, the PQC path of each detected crypto library, and CBOM presence. A tree with no direct call sites and no crypto library SHALL NOT score 3.
 
 #### Scenario: Centralized, configurable, ready
@@ -58,29 +61,6 @@ The system SHALL compute an agility grade from 0 to 3 from the number of files c
 #### Scenario: Not demonstrable from absence
 - **WHEN** the tree has no call sites and no crypto library
 - **THEN** the agility grade is at most 2
-
-### Requirement: Verdict values and precedence
-The system SHALL emit exactly one verdict from `quantum-safe`, `in-transition`, `migration-owed`, `not-started`, `no-crypto-in-source` and `insufficient-data`. `insufficient-data` SHALL take precedence over all others. The ranked verdicts SHALL order `quantum-safe` above `in-transition` above `migration-owed` above `not-started`; the other two are unranked.
-
-#### Scenario: SEC-11 or SEC-13 could not be graded
-- **WHEN** either grade is unavailable, or every detected language is uncovered
-- **THEN** the verdict is `insufficient-data`
-
-#### Scenario: Nothing PQC-relevant found
-- **WHEN** no classical asymmetric use and no PQC use is found, and no CNSA 2.0 strength gap applies
-- **THEN** the verdict is `no-crypto-in-source`, worded as none found in scanned source
-
-#### Scenario: PQC adopted but classical remains
-- **WHEN** PQC use exists and classical asymmetric use is still counted
-- **THEN** the verdict is `in-transition`
-
-#### Scenario: Classical only, worst case
-- **WHEN** no PQC use exists, exposure is 0 and agility is 1 or lower
-- **THEN** the verdict is `not-started`
-
-#### Scenario: Classical only, otherwise
-- **WHEN** no PQC use exists and the not-started condition does not hold
-- **THEN** the verdict is `migration-owed`
 
 ### Requirement: Quantum-safe is withheld on incomplete evidence
 The system SHALL emit `quantum-safe` only when exposure is 3, every PQC use is standard under the selected profile, there is no strength gap under that profile, and coverage has no gaps (no scope limit, no uncovered detected language). Otherwise it SHALL emit `in-transition` and state the reason.
@@ -151,3 +131,39 @@ The system SHALL support a minimum-verdict gate that fails the run when the rank
 #### Scenario: Unranked without strict
 - **WHEN** the verdict is `insufficient-data` and strict is off
 - **THEN** the gate passes with a warning that the verdict cannot be compared
+
+### Requirement: Verdict values, precedence and ungraded inputs
+
+The system SHALL emit exactly one verdict from `quantum-safe`, `in-transition`, `migration-owed`, `not-started`, `no-crypto-in-source` and `insufficient-data`. `insufficient-data` SHALL take precedence over all others. The ranked verdicts SHALL order `quantum-safe` above `in-transition` above `migration-owed` above `not-started`; the other two are unranked.
+
+#### Scenario: Exposure or agility could not be graded
+- **WHEN** either grade is unavailable, or every detected language is uncovered
+- **THEN** the verdict is `insufficient-data`
+
+#### Scenario: Nothing PQC-relevant found
+- **WHEN** no classical asymmetric use and no PQC use is found, and no CNSA 2.0 strength gap applies
+- **THEN** the verdict is `no-crypto-in-source`, worded as none found in scanned source
+
+#### Scenario: PQC adopted but classical remains
+- **WHEN** PQC use exists and classical asymmetric use is still counted
+- **THEN** the verdict is `in-transition`
+
+#### Scenario: Classical only, worst case
+- **WHEN** no PQC use exists, exposure is 0 and agility is 1 or lower
+- **THEN** the verdict is `not-started`
+
+#### Scenario: Classical only, otherwise
+- **WHEN** no PQC use exists and the not-started condition does not hold
+- **THEN** the verdict is `migration-owed`
+
+### Requirement: Grade field names
+
+The scan result SHALL expose the three grades under `grades` as `exposure` (integer 0–3 or null), `strength` (object with `red`, `yellow` and `grade`), and `agility` (integer 0–3 or null). Output, documentation and site labels SHALL name the grades by concept — quantum exposure, primitive strength and crypto agility — and SHALL NOT carry the upstream rubric identifiers SEC-11, SEC-12 or SEC-13.
+
+#### Scenario: JSON result carries the renamed grade keys
+- **WHEN** a scan completes
+- **THEN** the result's `grades` object has `exposure`, `strength` and `agility` and no `sec11Exposure`, `sec12Strength` or `sec13Agility` keys
+
+#### Scenario: Public wording uses concept names
+- **WHEN** a user reads the CLI documentation or the public site
+- **THEN** the three graded indicators are called quantum exposure, primitive strength and crypto agility, with no SEC-11/SEC-12/SEC-13 identifiers

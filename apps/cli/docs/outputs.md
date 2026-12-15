@@ -32,7 +32,7 @@ The JSON carries, in order:
   never key bytes, certificate bodies, subject names or serial numbers.
   Under the NIST profile the CNSA 2.0-only Yellow classes (AES-128, SHA-256
   in signatures or KDF, P-256) are not raised as findings; those algorithms
-  appear in the inventory only (pqc-readiness-verdict spec, SEC-12).
+  appear in the inventory only (pqc-readiness-verdict spec, Strength).
 - `suppressed` — the suppressed total and each match with its reason.
 - `hybridCredits` — every hybrid exemption, as an estimated credit.
 - `inventory` — one entry per algorithm (and per parameter set for PQC) with
@@ -42,7 +42,8 @@ The JSON carries, in order:
 - `libraries` — detected crypto libraries with resolved versions and PQC paths.
 - `agility` — call-site files, config-selected algorithms, library PQC paths,
   CBOM presence.
-- `grades` — SEC-11 exposure, SEC-12 strength summary, SEC-13 agility.
+- `grades` — `exposure` (0–3 or null), `strength` (Red/Yellow summary plus a
+  grade under CNSA 2.0), and `agility` (0–3 or null).
 - `verdict` — the verdict, whether it is ranked, the withholding reason, the
   confidence (low/medium only) and the basis (measured/estimated).
 - `score` — only when requested and the verdict is ranked; always labelled

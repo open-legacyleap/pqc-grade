@@ -106,7 +106,7 @@ for (const eco of ["js", "py", "go", "csharp", "rust"]) {
     assert.ok(quantum(findings).length > 0, `${eco}: expected quantum findings`);
     assert.ok(pqcUse(findings).length > 0, `${eco}: expected PQC credit`);
   });
-  test(`${eco} negative: no SEC-11/SEC-12 findings`, () => {
+  test(`${eco} negative: no exposure/strength findings`, () => {
     const { findings } = extractDir(`${eco}/negative`);
     assert.deepEqual(quantum(findings), []);
     assert.deepEqual(weak(findings), []);

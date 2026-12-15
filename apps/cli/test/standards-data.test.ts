@@ -133,9 +133,9 @@ test("scoring: exposure-zero cap constant is read and documented (task 2.4)", ()
     "cap must sit below the high-readiness threshold",
   );
   assert.equal(data.scoring.highReadinessThreshold, 60);
-  assert.equal(data.scoring.weights.sec11, 1);
-  assert.equal(data.scoring.weights.sec12, 1);
-  assert.equal(data.scoring.weights.sec13, 1);
+  assert.equal(data.scoring.weights.exposure, 1);
+  assert.equal(data.scoring.weights.strength, 1);
+  assert.equal(data.scoring.weights.agility, 1);
 });
 
 test("release gate: unverified edition blocks release (planted data)", () => {

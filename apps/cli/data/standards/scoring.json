@@ -7,9 +7,9 @@
     "rationale": "Exposure grade 0 means counted core-path quantum-vulnerable asymmetric crypto with no PQC or hybrid adoption anywhere. In that state the score must never reach the high-readiness band. With exposure 0 the uncapped weighted mean can reach 50 (NIST profile, agility 3) or 67 (CNSA 2.0 profile, agility 3 and strength 3); the cap of 40 keeps the reported score clearly below high readiness while still leaving room for agility and strength credit. Set at design time per design D4; a convention, not a standard."
   },
   "weights": {
-    "sec11": 1,
-    "sec12": 1,
-    "sec13": 1
+    "exposure": 1,
+    "strength": 1,
+    "agility": 1
   },
-  "weightsNote": "Equal weights across the profile's grades, as in the reference implementation. Stated as a convention, not a standard. Under the NIST profile the score averages SEC-11 and SEC-13 only; under CNSA 2.0 it averages SEC-11, the SEC-12 strength grade and SEC-13."
+  "weightsNote": "Equal weights across the profile's grades, as in the reference implementation. Stated as a convention, not a standard. Under the NIST profile the score averages exposure and agility only; under CNSA 2.0 it averages exposure, the strength grade and agility."
 }

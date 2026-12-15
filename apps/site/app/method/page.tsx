@@ -10,7 +10,7 @@ import { VERDICTS, verdictStatus } from "@/lib/status";
 export const metadata: Metadata = {
   title: "Method — PQC Grade",
   description:
-    "How PQC Grade grades: profiles, standards, the SEC-11/SEC-12/SEC-13 indicators, verdict derivation, scoring conventions, and the measured-versus-estimated distinction.",
+    "How PQC Grade grades: profiles, standards, the quantum exposure, primitive strength and crypto agility indicators, verdict derivation, scoring conventions, and the measured-versus-estimated distinction.",
 };
 
 const SECTION_HEADING = "text-xl font-semibold tracking-tight text-ink-950";
@@ -19,20 +19,20 @@ const TH =
   "whitespace-nowrap px-4 py-2.5 text-left font-mono text-xs font-medium uppercase tracking-wide text-ink-500";
 const TD = "border-t border-ink-200 px-4 py-2.5 align-top text-ink-700";
 
-const SEC11_GRADES = [
+const EXPOSURE_GRADES = [
   ["3", "none counted and the walk complete"],
   ["2", "none on core paths, or none counted with an incomplete walk"],
   ["1", "core-path use with PQC or hybrid adoption"],
   ["0", "core-path use with no PQC adoption"],
 ] as const;
 
-const SEC12_GRADES = [
+const STRENGTH_GRADES = [
   ["1", "a Yellow finding or below-Category-5 PQC use on a core path"],
   ["2", "such findings outside core paths only"],
   ["3", "none"],
 ] as const;
 
-const SEC13_GRADES = [
+const AGILITY_GRADES = [
   [
     "3",
     "at most three call-site files, algorithms configuration-selected, and every detected library PQC-ready",
@@ -47,7 +47,7 @@ const SEC13_GRADES = [
 const VERDICT_DERIVATION = [
   [
     "insufficient-data",
-    "either SEC-11 or SEC-13 could not be graded, or every detected language is uncovered.",
+    "either exposure or agility could not be graded, or every detected language is uncovered.",
   ],
   [
     "no-crypto-in-source",
@@ -120,9 +120,9 @@ export default function Method() {
                 <span className="text-sm text-ink-500">(default)</span>
               </dt>
               <dd className="mt-2 text-sm leading-relaxed text-ink-600">
-                The verdict depends on exposure (SEC-11) and agility (SEC-13).
-                Standards: NIST IR 8547, FIPS 203/204/205, SP 800-208. SEC-12
-                findings are reported but do not join the verdict.
+                The verdict depends on exposure and agility. Standards: NIST IR
+                8547, FIPS 203/204/205, SP 800-208. Strength findings are reported
+                but do not join the verdict.
               </dd>
             </div>
             <div className={CARD}>
@@ -132,7 +132,7 @@ export default function Method() {
                 </code>
               </dt>
               <dd className="mt-2 text-sm leading-relaxed text-ink-600">
-                The verdict also depends on the SEC-12 strength grade, and a
+                The verdict also depends on the strength grade, and a
                 PQC use counts as standard only with a visible Category 5
                 parameter set (ML-KEM-1024, ML-DSA-87, or 256-bit LMS/XMSS). A
                 use with no visible parameter set is not assumed standard.
@@ -158,7 +158,7 @@ export default function Method() {
             <div className={CARD}>
               <dt className="font-semibold text-ink-950">
                 <span className="font-mono text-sm text-accent-700">
-                  SEC-11
+                  Quantum exposure
                 </span>{" "}
                 — quantum-vulnerable asymmetric crypto
               </dt>
@@ -177,7 +177,7 @@ export default function Method() {
                     </tr>
                   </thead>
                   <tbody>
-                    {SEC11_GRADES.map(([grade, meaning]) => (
+                    {EXPOSURE_GRADES.map(([grade, meaning]) => (
                       <tr key={grade}>
                         <td className={`${TD} font-mono text-ink-900`}>{grade}</td>
                         <td className={TD}>{meaning}</td>
@@ -190,7 +190,7 @@ export default function Method() {
             <div className={CARD}>
               <dt className="font-semibold text-ink-950">
                 <span className="font-mono text-sm text-accent-700">
-                  SEC-12
+                  Primitive strength
                 </span>{" "}
                 — weak and legacy primitives
               </dt>
@@ -210,7 +210,7 @@ export default function Method() {
                     </tr>
                   </thead>
                   <tbody>
-                    {SEC12_GRADES.map(([grade, meaning]) => (
+                    {STRENGTH_GRADES.map(([grade, meaning]) => (
                       <tr key={grade}>
                         <td className={`${TD} font-mono text-ink-900`}>{grade}</td>
                         <td className={TD}>{meaning}</td>
@@ -223,9 +223,9 @@ export default function Method() {
             <div className={CARD}>
               <dt className="font-semibold text-ink-950">
                 <span className="font-mono text-sm text-accent-700">
-                  SEC-13
+                  Crypto agility
                 </span>{" "}
-                — crypto agility and PQC readiness
+                — PQC readiness and migration effort
               </dt>
               <dd className="mt-2 text-sm leading-relaxed text-ink-600">
                 Inputs: the number of files calling crypto primitives directly
@@ -242,7 +242,7 @@ export default function Method() {
                     </tr>
                   </thead>
                   <tbody>
-                    {SEC13_GRADES.map(([grade, meaning]) => (
+                    {AGILITY_GRADES.map(([grade, meaning]) => (
                       <tr key={grade}>
                         <td className={`${TD} font-mono text-ink-900`}>{grade}</td>
                         <td className={TD}>{meaning}</td>
@@ -325,8 +325,8 @@ export default function Method() {
             <dl className="mt-4 grid gap-2 sm:grid-cols-[14rem_1fr] sm:gap-x-4">
               <dt className="text-ink-500">Weights</dt>
               <dd>
-                SEC-11 {scoring.weights.sec11} · SEC-12{" "}
-                {scoring.weights.sec12} · SEC-13 {scoring.weights.sec13}.{" "}
+                Exposure {scoring.weights.exposure} · Strength{" "}
+                {scoring.weights.strength} · Agility {scoring.weights.agility}.{" "}
                 {scoring.weightsNote}
               </dd>
               <dt className="text-ink-500">

@@ -114,10 +114,10 @@ const pqcKem1024 = (): Finding =>
   });
 
 // ---------------------------------------------------------------------------
-// 6.1 SEC-11 exposure grade
+// 6.1 Exposure grade
 // ---------------------------------------------------------------------------
 
-test("SEC-11: every grade, table-driven", () => {
+test("Exposure: every grade, table-driven", () => {
   // Grade 3: none counted, walk complete.
   assert.equal(exposureGrade({ findings: [], scopeLimited: false, filesScanned: 5, filesTotal: 5 }), 3);
   // Grade 2: non-core counted use only.
@@ -159,7 +159,7 @@ test("SEC-11: every grade, table-driven", () => {
 });
 
 // ---------------------------------------------------------------------------
-// 6.2 SEC-12 strength
+// 6.2 Strength
 // ---------------------------------------------------------------------------
 
 const aes128 = (pathClass: Finding["pathClass"]["value"] = "core"): Finding =>
@@ -179,7 +179,7 @@ const md5 = (): Finding =>
     weakness: "weak-digest-security-use",
   });
 
-test("SEC-12: AES-128 differs between nist and cnsa2", () => {
+test("Strength: AES-128 differs between nist and cnsa2", () => {
   const nist = strengthGrade({ findings: [aes128()], profile: "nist", uncoveredLanguages: [], scopeLimited: false });
   assert.equal(nist.grade, null, "no strength grade under nist");
   assert.equal(nist.yellow, 0, "yellow findings do not join the nist verdict");
@@ -190,14 +190,14 @@ test("SEC-12: AES-128 differs between nist and cnsa2", () => {
   assert.equal(cnsa.yellow, 1);
 });
 
-test("SEC-12: red findings are reported under every profile", () => {
+test("Strength: red findings are reported under every profile", () => {
   for (const profile of ["nist", "cnsa2"] as const) {
     const result = strengthGrade({ findings: [md5()], profile, uncoveredLanguages: [], scopeLimited: false });
     assert.equal(result.red, 1, `red must be reported under ${profile}`);
   }
 });
 
-test("SEC-12: strength grade reflects core vs non-core gaps", () => {
+test("Strength: grade reflects core vs non-core gaps", () => {
   assert.equal(
     strengthGrade({ findings: [aes128("non-core")], profile: "cnsa2", uncoveredLanguages: [], scopeLimited: false }).grade,
     2,
@@ -220,7 +220,7 @@ test("SEC-12: strength grade reflects core vs non-core gaps", () => {
   );
 });
 
-test("SEC-12: below-Category-5 PQC counts as a strength gap under cnsa2", () => {
+test("Strength: below-Category-5 PQC counts as a strength gap under cnsa2", () => {
   const result = strengthGrade({
     findings: [pqcKem768()],
     profile: "cnsa2",
@@ -233,10 +233,10 @@ test("SEC-12: below-Category-5 PQC counts as a strength gap under cnsa2", () => 
 });
 
 // ---------------------------------------------------------------------------
-// 6.3 SEC-13 agility grade
+// 6.3 Crypto agility grade
 // ---------------------------------------------------------------------------
 
-test("SEC-13: centralized, configurable, ready → 3", () => {
+test("Agility: centralized, configurable, ready → 3", () => {
   const grade = agilityGrade({
     agility: agilityAssessment({
       callSiteFiles: 2,
@@ -251,7 +251,7 @@ test("SEC-13: centralized, configurable, ready → 3", () => {
   assert.equal(grade, 3);
 });
 
-test("SEC-13: scattered with no library path → 0", () => {
+test("Agility: scattered with no library path → 0", () => {
   const grade = agilityGrade({
     agility: agilityAssessment({
       callSiteFiles: 7,
@@ -266,7 +266,7 @@ test("SEC-13: scattered with no library path → 0", () => {
   assert.equal(grade, 0);
 });
 
-test("SEC-13: unknown library is never ready", () => {
+test("Agility: unknown library is never ready", () => {
   const grade = agilityGrade({
     agility: agilityAssessment({
       callSiteFiles: 1,
@@ -281,7 +281,7 @@ test("SEC-13: unknown library is never ready", () => {
   assert.ok(grade !== 3, "an unknown library blocks the top grade");
 });
 
-test("SEC-13: not demonstrable from absence scores at most 2", () => {
+test("Agility: not demonstrable from absence scores at most 2", () => {
   const grade = agilityGrade({
     agility: agilityAssessment({ callSiteFiles: 0, libraryPaths: [] }),
     libraries: [],
@@ -291,7 +291,7 @@ test("SEC-13: not demonstrable from absence scores at most 2", () => {
   assert.ok(grade !== null && grade <= 2, "no call sites and no libraries → at most 2");
 });
 
-test("SEC-13: middle cases score 1 or 2", () => {
+test("Agility: middle cases score 1 or 2", () => {
   const two = agilityGrade({
     agility: agilityAssessment({ callSiteFiles: 2, configSelectedAlgorithms: true }),
     libraries: [library("tweetnacl", "none")],
@@ -621,8 +621,8 @@ test("evaluateScan: produces grades, verdict, inventory together", () => {
     scoring: standards.scoring,
     requestScore: true,
   });
-  assert.equal(output.grades.sec11Exposure, 1);
-  assert.equal(output.grades.sec13Agility, 3);
+  assert.equal(output.grades.exposure, 1);
+  assert.equal(output.grades.agility, 3);
   assert.equal(output.verdict.verdict, "in-transition");
   assert.ok(output.inventory.length >= 2);
   assert.ok(output.score);

@@ -107,9 +107,9 @@ export interface TextExtractionOutput {
   findings: Finding[];
   suppressed: SuppressedMatch[];
   hybridCredits: HybridCredit[];
-  /** True when a call-site rule fired in this file (SEC-13 input). */
+  /** True when a call-site rule fired in this file (agility input). */
   callSite: boolean;
-  /** True when an algorithm identifier is read from configuration (SEC-13 input). */
+  /** True when an algorithm identifier is read from configuration (agility input). */
   configSelected: boolean;
   /** First line where an algorithm identifier is read from configuration. */
   configSelectedLine: number | null;

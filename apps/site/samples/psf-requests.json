@@ -1,0 +1,785 @@
+{
+  "tool": {
+    "name": "pqcgrade",
+    "version": "0.1.0"
+  },
+  "scanTime": "2026-12-15T19:40:16.528Z",
+  "target": "/tmp/pqcgrade-samples/psf-requests",
+  "profile": "nist",
+  "standards": {
+    "version": "2026-12-15",
+    "editions": [
+      {
+        "id": "ir-8547",
+        "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",
+        "edition": "October 2026",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "note": "Final; approved by the NIST Editorial Review Board on 2026-10-21. PDF retrieved and checked on 2026-12-15. Resolves the proposal open question: IR 8547 is final and the upstream '2026-10' cite is correct."
+      },
+      {
+        "id": "fips-186-5",
+        "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+        "edition": "February 3, 2023",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.186-5",
+        "note": "Final; supersedes FIPS 186-4. Covers DSA, ECDSA, RSA and EdDSA. Does not cover ML-DSA or SLH-DSA (those are FIPS 204 and FIPS 205). PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "fips-203",
+        "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)",
+        "edition": "August 13, 2024",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.203",
+        "note": "Final. PDF cover checked on 2026-12-15."
+      },
+      {
+        "id": "fips-204",
+        "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)",
+        "edition": "August 13, 2024",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.204",
+        "note": "Final. PDF cover checked on 2026-12-15."
+      },
+      {
+        "id": "fips-205",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+        "edition": "August 13, 2024",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.205",
+        "note": "Final. PDF cover checked on 2026-12-15."
+      },
+      {
+        "id": "sp-800-208",
+        "title": "NIST SP 800-208: Recommendation for Stateful Hash-Based Signature Schemes",
+        "edition": "October 2020",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-208",
+        "note": "Final. Covers LMS/HSS and XMSS/XMSS-MT. PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "sp-800-131a-r2",
+        "title": "NIST SP 800-131A Rev. 2: Transitions, Recommendation for Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+        "edition": "March 2019",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "note": "Final. Table 1 (symmetric approval status), Table 2 (digital signature key lengths), SHA-1 provisions. PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "sp-800-38a",
+        "title": "NIST SP 800-38A: Recommendation for Block Cipher Modes of Operation",
+        "edition": "December 2001",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "note": "Section 6.1 (ECB should not be used where the fixed-block property is undesirable), Section 6.2 (CBC IV must be unpredictable), Section 6.5 (CTR counters must be distinct). PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "rfc-6151",
+        "title": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
+        "edition": "March 2011",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc6151",
+        "note": "Informational; Turner and Chen. Updates RFC 1321 security considerations. Header checked on 2026-12-15."
+      },
+      {
+        "id": "rfc-7465",
+        "title": "RFC 7465: Prohibiting RC4 Cipher Suites",
+        "edition": "February 2015",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc7465",
+        "note": "Standards Track; Popov. Section 2 changes TLS to prohibit RC4. Header checked on 2026-12-15."
+      },
+      {
+        "id": "cnsa-2-0",
+        "title": "NSA CNSA 2.0 advisory (Commercial National Security Algorithm Suite and Quantum Computing FAQ)",
+        "edition": "CNSA 2.0 FAQ v2.2 (October 2026)",
+        "verification": "unverified",
+        "retrieved": "2026-12-15",
+        "url": "https://media.defense.gov/",
+        "note": "Edition per secondary sourcing: the upstream reference's source note (1.1.0-nsa-source-note.md, 5 Dec 2026) attributes 'CNSA 2.0 FAQ v2.2 (Oct 2026)'. PRIMARY SOURCE NOT VERIFIED: media.defense.gov and www.nsa.gov return HTTP 403 from this environment (as they did for the upstream build environment), and the Internet Archive holds no snapshots. The release gate fails while this pin is unverified; verify against the primary FAQ before the first release. Do not treat the edition as confirmed."
+      }
+    ],
+    "snapshot": {
+      "version": "pqcgrade-pqc-2026.12-2",
+      "date": "2026-12-15",
+      "stale": false
+    }
+  },
+  "coverage": {
+    "filesTotal": 70,
+    "filesScanned": 68,
+    "skipped": [],
+    "scopeLimited": false,
+    "unreadCandidates": 0,
+    "detectedLanguages": [
+      {
+        "language": "py",
+        "fileCount": 37
+      }
+    ],
+    "uncoveredLanguages": [],
+    "notExamined": [
+      "runtime TLS negotiation",
+      "HSM- or CDN-terminated crypto",
+      "compiled binaries",
+      "transitive dependency code",
+      "database and message-queue stored data",
+      "browser and client-side crypto",
+      "container and cloud provider configuration"
+    ]
+  },
+  "findings": [
+    {
+      "id": "py-static-iv|tests/test_lowlevel.py|135|IV",
+      "rule": "py-static-iv",
+      "kind": "call-site",
+      "algorithm": "IV",
+      "use": "unclassified",
+      "family": "other",
+      "file": "tests/test_lowlevel.py",
+      "line": 135,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "red",
+      "weakness": "static-iv",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Sections 6.2 and 6.5"
+      }
+    },
+    {
+      "id": "py-static-iv|tests/test_lowlevel.py|148|IV",
+      "rule": "py-static-iv",
+      "kind": "call-site",
+      "algorithm": "IV",
+      "use": "unclassified",
+      "family": "other",
+      "file": "tests/test_lowlevel.py",
+      "line": 148,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "red",
+      "weakness": "static-iv",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Sections 6.2 and 6.5"
+      }
+    },
+    {
+      "id": "py-static-iv|tests/test_lowlevel.py|198|IV",
+      "rule": "py-static-iv",
+      "kind": "call-site",
+      "algorithm": "IV",
+      "use": "unclassified",
+      "family": "other",
+      "file": "tests/test_lowlevel.py",
+      "line": 198,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "red",
+      "weakness": "static-iv",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Sections 6.2 and 6.5"
+      }
+    },
+    {
+      "id": "py-static-iv|tests/test_lowlevel.py|204|IV",
+      "rule": "py-static-iv",
+      "kind": "call-site",
+      "algorithm": "IV",
+      "use": "unclassified",
+      "family": "other",
+      "file": "tests/test_lowlevel.py",
+      "line": 204,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "red",
+      "weakness": "static-iv",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Sections 6.2 and 6.5"
+      }
+    },
+    {
+      "id": "py-static-iv|tests/test_lowlevel.py|245|IV",
+      "rule": "py-static-iv",
+      "kind": "call-site",
+      "algorithm": "IV",
+      "use": "unclassified",
+      "family": "other",
+      "file": "tests/test_lowlevel.py",
+      "line": 245,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "red",
+      "weakness": "static-iv",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Sections 6.2 and 6.5"
+      }
+    },
+    {
+      "id": "inv-sha-512|src/requests/auth.py|198|SHA-512",
+      "rule": "inv-sha-512",
+      "kind": "inventory",
+      "algorithm": "SHA-512",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "src/requests/auth.py",
+      "line": 198,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha-512|src/requests/auth.py|203|SHA-512",
+      "rule": "inv-sha-512",
+      "kind": "inventory",
+      "algorithm": "SHA-512",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "src/requests/auth.py",
+      "line": 203,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha-512|tests/test_requests.py|85|SHA-512",
+      "rule": "inv-sha-512",
+      "kind": "inventory",
+      "algorithm": "SHA-512",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "tests/test_requests.py",
+      "line": 85,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "key-material-private-key|tests/certs/expired/ca/ca-private.key|1|RSA",
+      "rule": "key-material-private-key",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/expired/ca/ca-private.key",
+      "line": 1,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-certificate|tests/certs/expired/ca/ca.crt|1|RSA",
+      "rule": "key-material-certificate",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/expired/ca/ca.crt",
+      "line": 1,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-public-key|tests/certs/expired/server/server.csr|1|RSA",
+      "rule": "key-material-public-key",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/expired/server/server.csr",
+      "line": 1,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-private-key|tests/certs/expired/server/server.key|1|RSA",
+      "rule": "key-material-private-key",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/expired/server/server.key",
+      "line": 1,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-certificate|tests/certs/expired/server/server.pem|1|RSA",
+      "rule": "key-material-certificate",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/expired/server/server.pem",
+      "line": 1,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-certificate|tests/certs/expired/server/server.pem|23|RSA",
+      "rule": "key-material-certificate",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/expired/server/server.pem",
+      "line": 23,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-public-key|tests/certs/mtls/client/client.csr|1|RSA",
+      "rule": "key-material-public-key",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/mtls/client/client.csr",
+      "line": 1,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-private-key|tests/certs/mtls/client/client.key|1|RSA",
+      "rule": "key-material-private-key",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/mtls/client/client.key",
+      "line": 1,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-certificate|tests/certs/mtls/client/client.pem|1|RSA",
+      "rule": "key-material-certificate",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/mtls/client/client.pem",
+      "line": 1,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-certificate|tests/certs/mtls/client/client.pem|23|RSA",
+      "rule": "key-material-certificate",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/mtls/client/client.pem",
+      "line": 23,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-public-key|tests/certs/valid/server/server.csr|1|RSA",
+      "rule": "key-material-public-key",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/valid/server/server.csr",
+      "line": 1,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-private-key|tests/certs/valid/server/server.key|1|RSA",
+      "rule": "key-material-private-key",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/valid/server/server.key",
+      "line": 1,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-certificate|tests/certs/valid/server/server.pem|1|RSA",
+      "rule": "key-material-certificate",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/valid/server/server.pem",
+      "line": 1,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "key-material-certificate|tests/certs/valid/server/server.pem|25|RSA",
+      "rule": "key-material-certificate",
+      "kind": "key-material",
+      "algorithm": "RSA",
+      "keySizeBits": 2048,
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      },
+      "file": "tests/certs/valid/server/server.pem",
+      "line": 25,
+      "pathClass": {
+        "value": "test",
+        "basis": "estimated"
+      },
+      "basis": "measured"
+    }
+  ],
+  "suppressed": {
+    "total": 3,
+    "matches": [
+      {
+        "rule": "py-md5",
+        "file": "src/requests/auth.py",
+        "line": 179,
+        "reason": "non-security context (e.g. cache key, checksum, fingerprint)",
+        "source": "context"
+      },
+      {
+        "rule": "py-sha1",
+        "file": "src/requests/auth.py",
+        "line": 187,
+        "reason": "non-security context (e.g. cache key, checksum, fingerprint)",
+        "source": "context"
+      },
+      {
+        "rule": "py-sha1",
+        "file": "src/requests/auth.py",
+        "line": 237,
+        "reason": "non-security context (e.g. cache key, checksum, fingerprint)",
+        "source": "context"
+      }
+    ]
+  },
+  "hybridCredits": [],
+  "inventory": [
+    {
+      "algorithm": "RSA",
+      "family": "classical-asymmetric",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 14
+      },
+      "countsByPathClass": {
+        "core": 0,
+        "non-core": 0,
+        "test": 14,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": true,
+      "status": {
+        "status": "Quantum-vulnerable. Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 2 and Table 4",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 186"
+    },
+    {
+      "algorithm": "IV",
+      "family": "other",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 5
+      },
+      "countsByPathClass": {
+        "core": 0,
+        "non-core": 0,
+        "test": 5,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "statusNote": "no status recorded for this algorithm under the profile"
+    },
+    {
+      "algorithm": "SHA-512",
+      "family": "hash",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 3
+      },
+      "countsByPathClass": {
+        "core": 2,
+        "non-core": 0,
+        "test": 1,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "status": {
+        "status": "Approved. Collision category 5; preimage category 5.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 8",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 180 (SHA-2)"
+    }
+  ],
+  "libraries": [],
+  "agility": {
+    "callSiteFiles": 2,
+    "coreCallSiteFiles": 1,
+    "configSelectedAlgorithms": false,
+    "configEvidence": [],
+    "libraryPaths": [],
+    "cbomPresent": false,
+    "cbomFiles": []
+  },
+  "grades": {
+    "exposure": 3,
+    "strength": {
+      "red": 0,
+      "yellow": 0,
+      "grade": null
+    },
+    "agility": 1
+  },
+  "verdict": {
+    "verdict": "no-crypto-in-source",
+    "ranked": false,
+    "confidence": "medium",
+    "basis": "estimated"
+  }
+}

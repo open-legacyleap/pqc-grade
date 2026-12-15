@@ -27,9 +27,9 @@ export interface SealedVerdict {
 }
 
 export interface SealedGrades {
-  sec11Exposure: number | null;
-  sec12Strength: { red: number; yellow: number; grade: number | null };
-  sec13Agility: number | null;
+  exposure: number | null;
+  strength: { red: number; yellow: number; grade: number | null };
+  agility: number | null;
 }
 
 export interface SealedLanguageCount {
@@ -219,8 +219,8 @@ export function isSealedEnvelope(value: unknown): value is SealedSample {
 
   const grades = value.grades;
   if (!isRecord(grades)) return false;
-  const sec12 = grades.sec12Strength;
-  if (!isRecord(sec12) || typeof sec12.red !== "number" || typeof sec12.yellow !== "number") {
+  const strength = grades.strength;
+  if (!isRecord(strength) || typeof strength.red !== "number" || typeof strength.yellow !== "number") {
     return false;
   }
 

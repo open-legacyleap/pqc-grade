@@ -167,7 +167,7 @@ export function applySuppressions(
 /**
  * Yellow strength findings for CNSA-2.0-only classes (AES-128, SHA-256 in
  * signatures or KDF, P-256) are raised only under the CNSA 2.0 profile
- * (pqc-readiness-verdict spec, SEC-12). Under the NIST profile those
+ * (pqc-readiness-verdict spec, Strength). Under the NIST profile those
  * algorithms appear in the inventory only — no Yellow finding is raised.
  * The class set is derived from the cited strength data, never hardcoded:
  * a strength rule that applies to CNSA 2.0 but not to NIST marks its
@@ -323,7 +323,7 @@ export function runScan(options: ScanOptions): ScanRunOutput {
 
   // 7. Assemble the deterministic result. The inventory, grades and verdict
   // were evaluated over the complete detection record; the result's findings
-  // list carries only what the selected profile raises (SEC-12: CNSA-only
+  // list carries only what the selected profile raises (Strength: CNSA-only
   // Yellow classes are not raised under NIST). The CBOM keeps the complete
   // record via ScanRunOutput.cbomFindings.
   const snapshot = snapshotMeta();

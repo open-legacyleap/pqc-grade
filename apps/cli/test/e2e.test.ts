@@ -200,7 +200,7 @@ test("e2e: both profiles agree on the inventory; only statuses, strength and ver
       }));
     };
 
-    // Spec scenario (pqc-readiness-verdict, SEC-12): the CNSA 2.0-only
+    // Spec scenario (pqc-readiness-verdict, Strength): the CNSA 2.0-only
     // Yellow classes (AES-128, SHA-256 in signatures/KDF, P-256) are raised
     // only under CNSA 2.0. Under NIST they appear in the inventory only.
     const CNSA_YELLOW_WEAKNESSES = new Set([

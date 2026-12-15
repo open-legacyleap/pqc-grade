@@ -70,7 +70,7 @@ export type AlgorithmFamily =
   | "kdf"
   | "other";
 
-/** Classical asymmetric algorithms counted for SEC-11 exposure. */
+/** Classical asymmetric algorithms counted for exposure. */
 export const QUANTUM_VULNERABLE_ALGORITHMS: readonly string[] = [
   "RSA",
   "ECDSA",
@@ -84,7 +84,7 @@ export const QUANTUM_VULNERABLE_ALGORITHMS: readonly string[] = [
   "EC",
 ] as const;
 
-/** Weakness kinds that produce Red or Yellow strength findings (SEC-12). */
+/** Weakness kinds that produce Red or Yellow strength findings (strength). */
 export type WeaknessKind =
   | "weak-digest-security-use" // MD5 / SHA-1 in a security context
   | "legacy-cipher" // DES, 3DES, RC4
@@ -251,7 +251,7 @@ export interface InventoryEntry {
   };
   /** Set when no status row exists for this algorithm under the profile. */
   statusNote?: string;
-  /** True when the algorithm is counted for SEC-11 exposure. */
+  /** True when the algorithm is counted for exposure. */
   quantumVulnerable: boolean;
 }
 
@@ -277,7 +277,7 @@ export interface LibraryEntry {
   snapshotSourceUrl?: string;
 }
 
-/** Agility inputs (SEC-13). */
+/** Agility inputs (agility). */
 export interface AgilityAssessment {
   /** Files that call crypto primitives directly. */
   callSiteFiles: number;
@@ -297,17 +297,17 @@ export interface AgilityAssessment {
 
 /** Grades per indicator; null when the grade could not be computed. */
 export interface Grades {
-  /** SEC-11 exposure grade 0-3, or null when unavailable. */
-  sec11Exposure: number | null;
-  /** SEC-12 strength summary; red/yellow counts plus a grade under cnsa2. */
-  sec12Strength: {
+  /** Exposure grade 0-3, or null when unavailable. */
+  exposure: number | null;
+  /** Strength summary; red/yellow counts plus a grade under cnsa2. */
+  strength: {
     red: number;
     yellow: number;
     /** Strength grade under the selected profile; null under nist (reported, not graded). */
     grade: number | null;
   };
-  /** SEC-13 agility grade 0-3, or null when unavailable. */
-  sec13Agility: number | null;
+  /** Agility grade 0-3, or null when unavailable. */
+  agility: number | null;
 }
 
 /** Verdict values; the first four are ranked, the last two are unranked. */
@@ -382,7 +382,7 @@ export interface StatusRow {
   citation: Citation;
 }
 
-/** A SEC-12 strength rule (data/standards/strength-rules.json). */
+/** A strength rule (data/standards/strength-rules.json). */
 export interface StrengthRule {
   id: string;
   weakness: WeaknessKind;

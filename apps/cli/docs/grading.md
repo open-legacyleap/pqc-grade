@@ -7,7 +7,7 @@ covered by a test in `test/grading-doc.test.ts` (and the surrounding suites).
 The grades are indicators, not the headline: the verdict leads, the score is
 optional and always labelled estimated.
 
-## SEC-11 — quantum-vulnerable asymmetric crypto (exposure grade 0–3)
+## Exposure — quantum-vulnerable asymmetric crypto (grade 0–3)
 
 Counted findings are quantum-vulnerable asymmetric findings (RSA, ECDSA,
 ECDH, DH, DSA, Ed25519, X25519, Ed448, X448, EC) in **core** or **non-core**
@@ -35,7 +35,7 @@ Examples:
 - **E4** — no classical use found but a counted file went unread: exposure
   **2**, never 3.
 
-## SEC-12 — strength findings (Red and Yellow)
+## Strength — weak and legacy primitives (Red and Yellow findings)
 
 **Red** findings are reported under every profile: MD5 or SHA-1 in a security
 context, DES, 3DES, RC4, ECB mode, RSA below 2048 bits, and static IVs.
@@ -74,7 +74,7 @@ Examples:
 - **E8** — MD5 hashing a password: Red under both profiles. MD5 as a cache
   key: suppressed and counted, no finding.
 
-## SEC-13 — crypto agility (grade 0–3)
+## Agility — crypto agility and PQC readiness (grade 0–3)
 
 Inputs: the number of files calling crypto primitives directly (and how many
 are core), whether algorithm identifiers are read from configuration, the PQC
@@ -105,7 +105,7 @@ others. Ranked verdicts order `quantum-safe` > `in-transition` >
 `migration-owed` > `not-started`; `no-crypto-in-source` and
 `insufficient-data` are unranked.
 
-1. **insufficient-data** — either SEC-11 or SEC-13 could not be graded, or
+1. **insufficient-data** — either exposure or agility could not be graded, or
    every detected language is uncovered.
 2. **no-crypto-in-source** — no classical asymmetric use and no PQC use, and
    no CNSA 2.0 strength gap. Worded as "none found in scanned source"; it is
@@ -135,7 +135,7 @@ Examples:
 
 ## Profiles
 
-- **nist** (default): the verdict depends on exposure and agility. SEC-12
+- **nist** (default): the verdict depends on exposure and agility. Strength
   findings are reported but do not join the verdict.
 - **cnsa2**: the verdict also depends on the strength grade, and a PQC use
   counts as standard only with a visible Category 5 parameter set
@@ -150,8 +150,8 @@ only statuses, the strength grade and the verdict may differ.
 Computed only when requested, and only for ranked verdicts. The score is the
 weighted mean of the profile's grades scaled to 0–100, rounded half up.
 Weights are equal — a stated convention, not a standard. Under NIST the mean
-covers SEC-11 and SEC-13; under CNSA 2.0 it covers SEC-11, the strength
-grade and SEC-13 (an unavailable strength grade averages as 3, as in the
+covers exposure and agility; under CNSA 2.0 it covers exposure, the strength
+grade and agility (an unavailable strength grade averages as 3, as in the
 upstream reference).
 
 When exposure is 0 the score is capped below the high-readiness threshold

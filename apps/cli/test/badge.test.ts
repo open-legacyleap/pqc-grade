@@ -52,7 +52,7 @@ function minimalResult(verdict: VerdictValue, profile: "nist" | "cnsa2" = "nist"
       cbomPresent: false,
       cbomFiles: [],
     },
-    grades: { sec11Exposure: 3, sec12Strength: { red: 0, yellow: 0, grade: null }, sec13Agility: 2 },
+    grades: { exposure: 3, strength: { red: 0, yellow: 0, grade: null }, agility: 2 },
     verdict: { verdict, ranked: verdict !== "insufficient-data" && verdict !== "no-crypto-in-source", confidence: "medium", basis: "estimated" },
   };
 }

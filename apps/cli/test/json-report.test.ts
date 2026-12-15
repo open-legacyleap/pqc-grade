@@ -132,11 +132,11 @@ test("sortFindings: pure and deterministic", () => {
   assert.deepEqual(sortFindings(sorted), sorted);
 });
 
-// pqc-readiness-verdict spec, SEC-12 scenario "AES-128 under NIST profile":
+// pqc-readiness-verdict spec, Strength scenario "AES-128 under NIST profile":
 // no Yellow strength finding is raised and AES-128 appears only in the
 // inventory. The js fixture uses aes-128-cbc (rule js-aes128, weakness
 // aes-128 — a CNSA 2.0-only Yellow class).
-test("SEC-12 scenario: AES-128 under NIST appears only in the inventory", () => {
+test("Strength scenario: AES-128 under NIST appears only in the inventory", () => {
   const jsFixture = rootPath("test", "fixtures", "crypto", "js", "positive");
   const nist = runScan({ root: jsFixture, profile: "nist", scanTime: SCAN_TIME }).result;
   const cnsa2 = runScan({ root: jsFixture, profile: "cnsa2", scanTime: SCAN_TIME }).result;

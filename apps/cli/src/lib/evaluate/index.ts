@@ -63,9 +63,9 @@ export function evaluateScan(input: EvaluateInput): EvaluateOutput {
   });
 
   const grades: Grades = {
-    sec11Exposure: exposure,
-    sec12Strength: { red: strength.red, yellow: strength.yellow, grade: strength.grade },
-    sec13Agility: agility,
+    exposure,
+    strength: { red: strength.red, yellow: strength.yellow, grade: strength.grade },
+    agility,
   };
 
   const verdict = deriveVerdict({

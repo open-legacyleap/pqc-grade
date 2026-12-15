@@ -199,7 +199,7 @@ export default function Standards() {
 
         <section className="mt-10" aria-labelledby="strength-heading">
           <h2 id="strength-heading" className={SECTION_HEADING}>
-            SEC-12 strength rules ({data.strengthRules.length})
+            Strength rules ({data.strengthRules.length})
           </h2>
           <div className="mt-4 overflow-x-auto rounded-card border border-ink-200 bg-white">
             <table className="w-full min-w-[56rem] border-collapse text-left text-sm">

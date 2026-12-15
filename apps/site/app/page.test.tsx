@@ -35,17 +35,35 @@ describe("marketing route", () => {
     const { container } = render(<Home />);
     const hero = container.querySelector(".hero");
     expect(hero?.textContent).toContain("not examined");
-    expect(hero?.textContent).toContain("SEC-11");
+    expect(hero?.textContent).toContain("quantum exposure");
+    expect(hero?.textContent).toContain("primitive strength");
+    expect(hero?.textContent).toContain("crypto agility");
+    expect(hero?.textContent).not.toMatch(/SEC-1[123]/);
   });
 
-  test("the report teaser links to the sample gallery labelled illustrative", () => {
+  test("the hero links to the sample gallery with neutral copy", () => {
     const { container } = render(<Home />);
     const hero = container.querySelector(".hero");
     // The link is a raw anchor whose href carries the deployment base
     // path; match the gallery path suffix either way.
     const link = hero?.querySelector('a[href$="/samples/"]');
     expect(link).toBeTruthy();
-    expect(link?.textContent).toContain("illustrative");
+    expect(link?.textContent).toContain("sample reports");
+    expect(link?.textContent).not.toMatch(/illustrative/i);
+  });
+
+  test("the teaser uses neutral chrome while carrying the illustrative stamp", () => {
+    const { container } = render(<Home />);
+    const teaser = container.querySelector(".teaser");
+    expect(teaser).toBeTruthy();
+    expect(teaser?.querySelector("#teaser-heading")?.textContent).toBe("Sample report");
+    for (const heading of Array.from(container.querySelectorAll("h1, h2, h3"))) {
+      expect(heading.textContent ?? "").not.toMatch(/illustrative/i);
+    }
+    const stamp = teaser?.querySelector('[data-testid="illustrative-stamp"]');
+    expect(stamp?.textContent).toContain("Illustrative sample");
+    expect(stamp?.textContent).toContain("not a verdict on the project");
+    expect(stamp?.textContent).toContain("not a customer scan");
   });
 
   test("shows the release coverage summary", () => {

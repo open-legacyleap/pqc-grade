@@ -1,5 +1,5 @@
 {
-  "description": "SEC-12 strength rules shared by both profiles. Red rules apply under every profile; Yellow rules apply under CNSA 2.0 only. Every rule cites document, section, edition and retrieval date. The CNSA 2.0 advisory citation is UNVERIFIED: the edition (FAQ v2.2, October 2026) is per secondary sourcing, and the primary source (media.defense.gov / www.nsa.gov) returns HTTP 403 from this environment; the release gate fails until the primary source is verified.",
+  "description": "Strength rules shared by both profiles. Red rules apply under every profile; Yellow rules apply under CNSA 2.0 only. Every rule cites document, section, edition and retrieval date. The CNSA 2.0 advisory citation is UNVERIFIED: the edition (FAQ v2.2, October 2026) is per secondary sourcing, and the primary source (media.defense.gov / www.nsa.gov) returns HTTP 403 from this environment; the release gate fails until the primary source is verified.",
   "rules": [
     {
       "id": "red-weak-digest-md5",

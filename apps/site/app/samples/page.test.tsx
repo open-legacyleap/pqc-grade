@@ -9,7 +9,7 @@ import { describe, expect, test } from "vitest";
 
 import { getSamples } from "@/lib/samples";
 
-import Samples from "./page";
+import Samples, { metadata } from "./page";
 
 describe("sample gallery", () => {
   test("renders one row per committed sealed envelope", () => {
@@ -86,12 +86,28 @@ describe("sample gallery", () => {
     }
   });
 
+  test("page chrome stays neutral while each row carries the illustrative stamp", () => {
+    const { container } = render(<Samples />);
+    expect(metadata.title).toBe("Sample reports — PQC Grade");
+    expect(String(metadata.title)).not.toMatch(/illustrative/i);
+    expect(String(metadata.description)).not.toMatch(/illustrative/i);
+    expect(container.querySelector("h1")?.textContent).toBe("Sample reports");
+    const intro = container.querySelector("main .max-w-prose");
+    expect(intro?.textContent ?? "").not.toMatch(/illustrative/i);
+    for (const row of Array.from(container.querySelectorAll("li.sample-row"))) {
+      const stamp = row.querySelector('[data-testid="illustrative-stamp"]');
+      expect(stamp?.textContent).toContain("Illustrative sample");
+      expect(stamp?.textContent).toContain("not a verdict on the project");
+      expect(stamp?.textContent).toContain("not a customer scan");
+    }
+  });
+
   test("rows show red/yellow tallies, detected languages, and no absolute path", () => {
     const { container } = render(<Samples />);
     const samples = getSamples();
     const text = container.textContent ?? "";
     for (const sample of samples) {
-      const { red, yellow } = sample.envelope.grades.sec12Strength;
+      const { red, yellow } = sample.envelope.grades.strength;
       expect(text).toContain(`red ${red}`);
       expect(text).toContain(`yellow ${yellow}`);
       for (const lang of sample.envelope.coverage.detectedLanguages) {
@@ -99,5 +115,6 @@ describe("sample gallery", () => {
       }
     }
     expect(text).not.toMatch(/\/Users\/[^\s"<]*/);
+    expect(text).not.toMatch(/\/(?:Users|tmp|private\/var)\//);
   });
 });

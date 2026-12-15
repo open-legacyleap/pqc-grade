@@ -5,8 +5,12 @@
 // tooling: runs the CLI as a subprocess and validates with ajv — none of
 // this is in the served graph.
 //
-// Usage: node scripts/seal-sample.mjs [targetPath] [name]
-// Defaults: the bundled fixture corpus, name "bundled-fixtures".
+// Usage:
+//   node scripts/seal-sample.mjs <targetPath> <name> [--profile nist|cnsa2]
+//
+// targetPath is the path of the repository/target to scan; name is the
+// lowercase kebab-case sample slug (without the .json extension); --profile
+// optionally selects the evaluation profile (default: the CLI's nist).
 
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -18,13 +22,46 @@ const siteRoot = fileURLToPath(new URL("..", import.meta.url));
 const repoRoot = join(siteRoot, "..", "..");
 const cliDir = join(repoRoot, "apps", "cli");
 const cliBin = join(cliDir, "dist", "cli.js");
+const PROFILES = ["nist", "cnsa2"];
 
-const target = process.argv[2] ?? join(cliDir, "test", "fixtures", "scan-target");
-const name = process.argv[3] ?? "bundled-fixtures";
+function fail(message) {
+  console.error(`seal-sample: ${message}`);
+  process.exit(1);
+}
+
+const args = process.argv.slice(2);
+let target;
+let name;
+let profile;
+for (let i = 0; i < args.length; i += 1) {
+  const arg = args[i];
+  if (arg === "--profile") {
+    profile = args[i + 1];
+    if (!profile) fail("--profile requires a value (nist or cnsa2)");
+    i += 1;
+  } else if (arg.startsWith("--profile=")) {
+    profile = arg.slice("--profile=".length);
+  } else if (arg.startsWith("-")) {
+    fail(`unknown option "${arg}"`);
+  } else if (target === undefined) {
+    target = arg;
+  } else if (name === undefined) {
+    name = arg;
+  } else {
+    fail(`unexpected argument "${arg}"`);
+  }
+}
+
+if (!target || !name) {
+  fail("usage: node scripts/seal-sample.mjs <targetPath> <name> [--profile nist|cnsa2]");
+}
 
 if (!/^[a-z0-9-]+$/.test(name)) {
-  console.error(`seal-sample: name must be lowercase kebab-case, got "${name}"`);
-  process.exit(1);
+  fail(`name must be lowercase kebab-case, got "${name}"`);
+}
+
+if (profile !== undefined && !PROFILES.includes(profile)) {
+  fail(`unknown profile "${profile}" (valid: ${PROFILES.join(", ")})`);
 }
 
 if (!existsSync(cliBin)) {
@@ -36,8 +73,12 @@ const outDir = join(siteRoot, ".seal-tmp");
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 
-console.log(`seal-sample: scanning ${target} ...`);
-execFileSync(process.execPath, [cliBin, "scan", target, "--out-dir", outDir, "--quiet"], {
+const scanArgs = [cliBin, "scan", target, "--out-dir", outDir, "--quiet"];
+if (profile) scanArgs.push("--profile", profile);
+console.log(
+  `seal-sample: scanning ${target}${profile ? ` with profile ${profile}` : ""} ...`,
+);
+execFileSync(process.execPath, scanArgs, {
   stdio: "inherit",
 });
 

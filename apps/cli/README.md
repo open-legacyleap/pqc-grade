@@ -14,18 +14,19 @@ says plainly what was measured, what was estimated, and what was not scanned.
 
 One scan produces three indicators and one verdict:
 
-- **SEC-11 — quantum-vulnerable asymmetric crypto.** RSA, ECDSA, ECDH, DH,
-  DSA, Ed25519, X25519, Ed448, X448 and EC on core and non-core paths, plus
-  PQC and hybrid use. Exposure grade 0–3.
-- **SEC-12 — weak and legacy primitives.** Red: MD5/SHA-1 in a security
-  context, DES, 3DES, RC4, ECB, RSA below 2048 bits, static IVs. Yellow
-  (CNSA 2.0 profile): AES-128, SHA-256 in signatures or KDFs, P-256.
-- **SEC-13 — crypto agility and PQC readiness.** Call-site centralization,
-  configuration-selected algorithms, library PQC paths, CBOM presence.
+- **Quantum exposure — quantum-vulnerable asymmetric crypto.** RSA, ECDSA,
+  ECDH, DH, DSA, Ed25519, X25519, Ed448, X448 and EC on core and non-core
+  paths, plus PQC and hybrid use. Exposure grade 0–3.
+- **Primitive strength — weak and legacy primitives.** Red: MD5/SHA-1 in a
+  security context, DES, 3DES, RC4, ECB, RSA below 2048 bits, static IVs.
+  Yellow (CNSA 2.0 profile): AES-128, SHA-256 in signatures or KDFs, P-256.
+- **Crypto agility — PQC readiness and migration effort.** Call-site
+  centralization, configuration-selected algorithms, library PQC paths, CBOM
+  presence.
 - **Verdict.** `quantum-safe`, `in-transition`, `migration-owed`,
   `not-started`, plus the unranked `no-crypto-in-source` and
-  `insufficient-data`. Under the NIST profile the verdict uses SEC-11 and
-  SEC-13; under CNSA 2.0 it also uses the SEC-12 strength grade.
+  `insufficient-data`. Under the NIST profile the verdict uses exposure and
+  agility; under CNSA 2.0 it also uses the strength grade.
 
 Outputs: JSON, Markdown and HTML reports, a CycloneDX 1.6 CBOM, and a badge
 SVG — each carrying coverage and basis statements.
@@ -76,9 +77,9 @@ pqcgrade scan test/fixtures/scan-target --out-dir /tmp/pqcgrade-demo --quiet
 
 ## Profiles
 
-- **`nist`** (default): the verdict depends on exposure (SEC-11) and agility
-  (SEC-13). Standards: NIST IR 8547, FIPS 203/204/205, SP 800-208.
-- **`cnsa2`**: the verdict also depends on the SEC-12 strength grade, and a
+- **`nist`** (default): the verdict depends on exposure and agility.
+  Standards: NIST IR 8547, FIPS 203/204/205, SP 800-208.
+- **`cnsa2`**: the verdict also depends on the strength grade, and a
   PQC use counts as standard only with a visible Category 5 parameter set
   (ML-KEM-1024, ML-DSA-87, or 256-bit LMS/XMSS).
 

@@ -19,9 +19,10 @@ describe("method route", () => {
   test("states all three indicators", () => {
     const { container } = render(<Method />);
     const text = container.textContent ?? "";
-    expect(text).toContain("SEC-11");
-    expect(text).toContain("SEC-12");
-    expect(text).toContain("SEC-13");
+    expect(text).toContain("Quantum exposure");
+    expect(text).toContain("Primitive strength");
+    expect(text).toContain("Crypto agility");
+    expect(text).not.toMatch(/SEC-1[123]/);
   });
 
   test("states the standards each profile cites", () => {
@@ -70,7 +71,8 @@ describe("method route", () => {
   test("states scoring conventions with weights, cap, and threshold", () => {
     const { container } = render(<Method />);
     const text = container.textContent ?? "";
-    expect(text).toContain("SEC-11 1");
+    expect(text).toContain("Exposure 1");
+    expect(text).not.toMatch(/SEC-1[123]/);
     expect(text).toContain("Exposure-zero cap");
     expect(text).toContain("40");
     expect(text).toContain("60");

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// SEC-11 / SEC-12 / SEC-13 grades (tasks 6.1-6.3; pqc-readiness-verdict spec).
+// Exposure / strength / agility grades (tasks 6.1-6.3; pqc-readiness-verdict spec).
 //
 // The grade semantics follow the spec, with the upstream reference's exposure
 // predicate and strength formula as the behavioral baseline. Documented
@@ -11,7 +11,7 @@ import type { AgilityAssessment, LibraryEntry } from "../../types.js";
 
 const discounted = new Set<PathClass>(DISCOUNTED_PATH_CLASSES);
 
-/** Findings that count toward SEC-11 exposure (non-discounted classical asymmetric). */
+/** Findings that count toward exposure (non-discounted classical asymmetric). */
 export function countedQuantum(findings: Finding[]): Finding[] {
   return findings.filter(
     (f) => f.family === "classical-asymmetric" && !discounted.has(f.pathClass.value),
@@ -41,7 +41,7 @@ export interface ExposureGradeInput {
 }
 
 /**
- * SEC-11 exposure grade 0-3 (spec):
+ * exposure grade 0-3 (spec):
  * - 3: none counted and the walk complete.
  * - 2: none on core paths, or none counted with an incomplete walk.
  * - 1: core-path use with PQC or hybrid adoption.
@@ -61,13 +61,13 @@ export function exposureGrade(input: ExposureGradeInput): number | null {
 export interface StrengthGradeInput {
   findings: Finding[];
   profile: "nist" | "cnsa2";
-  /** Uncovered detected languages (SEC-12 rules do not cover them). */
+  /** Uncovered detected languages (strength rules do not cover them). */
   uncoveredLanguages: string[];
   scopeLimited: boolean;
 }
 
 /**
- * SEC-12 strength summary. Red findings are reported under every profile;
+ * Strength summary. Red findings are reported under every profile;
  * Yellow findings (and the strength grade) exist only under CNSA 2.0.
  *
  * Documented deviation from the upstream reference: the upstream strength
@@ -134,7 +134,7 @@ export interface AgilityGradeInput {
 }
 
 /**
- * SEC-13 agility grade 0-3 (spec):
+ * Agility grade 0-3 (spec):
  * - 3: at most three call-site files, algorithms configuration-selected, and
  *   every detected library PQC-ready.
  * - 0: more than five call-site files, at least one core, and a detected

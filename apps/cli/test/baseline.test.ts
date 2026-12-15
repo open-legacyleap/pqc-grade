@@ -60,7 +60,7 @@ function minimalResult(findings: Finding[], verdict: VerdictValue, scanTime = SC
       cbomPresent: false,
       cbomFiles: [],
     },
-    grades: { sec11Exposure: 3, sec12Strength: { red: 0, yellow: 0, grade: null }, sec13Agility: 2 },
+    grades: { exposure: 3, strength: { red: 0, yellow: 0, grade: null }, agility: 2 },
     verdict: { verdict, ranked: true, confidence: "medium", basis: "estimated" },
   };
 }

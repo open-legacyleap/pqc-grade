@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-// Agility assessment aggregation (SEC-13; task 5.4).
+// Agility assessment aggregation (task 5.4).
 //
-// Collects the SEC-13 inputs from the per-file extraction results, the
+// Collects the agility inputs from the per-file extraction results, the
 // library scan and the CBOM detection into the AgilityAssessment part of the
 // result model.
 
@@ -22,7 +22,7 @@ export interface AgilityInput {
   cbom: CbomDetectionOutput;
 }
 
-/** Aggregate SEC-13 agility inputs. */
+/** Aggregate agility inputs. */
 export function buildAgilityAssessment(input: AgilityInput): AgilityAssessment {
   const callSiteFiles = input.perFile.filter((f) => f.callSite);
   const coreCallSiteFiles = callSiteFiles.filter((f) => f.pathClass === "core");

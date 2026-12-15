@@ -18,7 +18,7 @@ export interface ScoreInput {
   profile: Profile;
   exposure: number;
   agility: number;
-  /** SEC-12 strength grade; null under nist or when unavailable. */
+  /** Strength grade; null under nist or when unavailable. */
   strengthGrade: number | null;
   scoring: ScoringData;
   /** Unranked verdicts produce no score. */
@@ -30,13 +30,13 @@ export function computeScore(input: ScoreInput): Score | null {
 
   const grades: Record<string, number> =
     input.profile === "nist"
-      ? { sec11: input.exposure, sec13: input.agility }
+      ? { exposure: input.exposure, agility: input.agility }
       : {
-          sec11: input.exposure,
+          exposure: input.exposure,
           // An unavailable strength grade averages as 3 (no gap found), as in
           // the upstream reference; documented in docs/grading.md.
-          sec12: input.strengthGrade ?? 3,
-          sec13: input.agility,
+          strength: input.strengthGrade ?? 3,
+          agility: input.agility,
         };
 
   const weights = input.scoring.weights;

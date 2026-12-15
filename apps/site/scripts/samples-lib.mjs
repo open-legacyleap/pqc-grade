@@ -6,7 +6,7 @@
 
 /**
  * Stable slug from an envelope file name: the file name without its
- * extension. "bundled-fixtures.json" -> "bundled-fixtures".
+ * extension. "psf-requests.json" -> "psf-requests".
  */
 export function slugFromFileName(fileName) {
   if (typeof fileName !== "string" || !fileName.endsWith(".json")) {
@@ -30,7 +30,8 @@ export function metaFileNameForSlug(slug) {
 }
 
 /**
- * Validates a committed sample metadata sidecar. Returns the normalized
+ * Validates a committed sample metadata sidecar. Every committed sample
+ * requires displayLabel, repository, commit, and url. Returns the normalized
  * provenance object or throws with a clear message (fails the build).
  */
 export function validateSampleMeta(raw, fileName = "metadata") {
@@ -40,32 +41,31 @@ export function validateSampleMeta(raw, fileName = "metadata") {
   if (typeof raw.displayLabel !== "string" || raw.displayLabel.trim().length === 0) {
     throw new Error(`${fileName}: displayLabel must be a non-empty string`);
   }
-  const meta = { displayLabel: raw.displayLabel };
-  for (const key of ["repository", "commit"]) {
-    if (raw[key] !== undefined) {
-      if (typeof raw[key] !== "string" || raw[key].trim().length === 0) {
-        throw new Error(`${fileName}: ${key} must be a non-empty string when present`);
-      }
-      meta[key] = raw[key];
-    }
-  }
-  if (raw.url !== undefined) {
-    if (typeof raw.url !== "string" || !/^https?:\/\//.test(raw.url)) {
-      throw new Error(`${fileName}: url must be an http(s) URL when present`);
-    }
-    meta.url = raw.url;
-  }
   for (const key of Object.keys(raw)) {
     if (!["displayLabel", "repository", "commit", "url"].includes(key)) {
       throw new Error(`${fileName}: unknown field "${key}"`);
     }
   }
-  return meta;
+  const requiredStrings = ["repository", "commit"];
+  for (const key of requiredStrings) {
+    if (typeof raw[key] !== "string" || raw[key].trim().length === 0) {
+      throw new Error(`${fileName}: ${key} must be a non-empty string`);
+    }
+  }
+  if (typeof raw.url !== "string" || !/^https?:\/\//.test(raw.url)) {
+    throw new Error(`${fileName}: url must be an http(s) URL`);
+  }
+  return {
+    displayLabel: raw.displayLabel,
+    repository: raw.repository,
+    commit: raw.commit,
+    url: raw.url,
+  };
 }
 
 /**
  * Builds the TypeScript source of lib/generated/samples.ts from the
- * committed envelopes and optional provenance sidecars. The generated
+ * committed envelopes and their provenance sidecars. The generated
  * module is data-only; consumers validate it with the structural guard in
  * lib/envelope.ts.
  *

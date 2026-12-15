@@ -9,9 +9,9 @@ import { getSamples, targetDisplayLabel } from "@/lib/samples";
 import { verdictStatus } from "@/lib/status";
 
 export const metadata: Metadata = {
-  title: "Illustrative samples — PQC Grade",
+  title: "Sample reports — PQC Grade",
   description:
-    "Sealed PQC Grade scan reports, labelled illustrative: real scans of committed targets, rendered verbatim.",
+    "Sealed PQC Grade scan reports: real scans of public repositories at recorded commits, rendered verbatim.",
 };
 
 // The sample gallery (change pqcgrade-web-site, task 3.3;
@@ -29,13 +29,11 @@ export default function Samples() {
           <p className="font-mono text-xs font-medium uppercase tracking-widest text-accent-700">
             Committed sample reports
           </p>
-          <h1 className="mt-2">Illustrative samples</h1>
+          <h1 className="mt-2">Sample reports</h1>
           <p className="mt-4 leading-relaxed text-ink-600">
             Sealed scan reports produced by real runs of the shipped scanner.
-            Each is labelled illustrative: it describes the scanned target at
-            one commit, not a verdict on the project and not a customer scan.
-            The site renders the sealed result verbatim — nothing is
-            recomputed.
+            Each report describes a public repository at one commit, and the
+            site renders the sealed result verbatim — nothing is recomputed.
           </p>
         </div>
         <ul className="sample-gallery mt-8 grid list-none grid-cols-1 gap-5 p-0 lg:grid-cols-2">
@@ -117,11 +115,11 @@ export default function Samples() {
                 >
                   red{" "}
                   <span className="font-mono tabular-nums text-ink-900">
-                    {envelope.grades.sec12Strength.red}
+                    {envelope.grades.strength.red}
                   </span>{" "}
                   · yellow{" "}
                   <span className="font-mono tabular-nums text-ink-900">
-                    {envelope.grades.sec12Strength.yellow}
+                    {envelope.grades.strength.yellow}
                   </span>{" "}
                   · languages{" "}
                   <span className="font-mono text-ink-900">

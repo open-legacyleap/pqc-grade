@@ -3,8 +3,8 @@
     "name": "pqcgrade",
     "version": "0.1.0"
   },
-  "scanTime": "2026-12-15T15:44:03.197Z",
-  "target": "/Users/achalaggarwal/Code/element5/pqcgrade/test/fixtures/e2e-target",
+  "scanTime": "2026-12-15T19:00:25.484Z",
+  "target": "/Users/achalaggarwal/Code/element5/pqcgrade/apps/cli/test/fixtures/e2e-target",
   "profile": "cnsa2",
   "standards": {
     "version": "2026-12-15",
@@ -1023,13 +1023,13 @@
     "cbomFiles": []
   },
   "grades": {
-    "sec11Exposure": 1,
-    "sec12Strength": {
+    "exposure": 1,
+    "strength": {
       "red": 4,
       "yellow": 5,
       "grade": 1
     },
-    "sec13Agility": 1
+    "agility": 1
   },
   "verdict": {
     "verdict": "in-transition",
@@ -1043,9 +1043,9 @@
     "capped": false,
     "uncapped": 33,
     "weights": {
-      "sec11": 1,
-      "sec12": 1,
-      "sec13": 1
+      "exposure": 1,
+      "strength": 1,
+      "agility": 1
     },
     "basis": "estimated"
   }

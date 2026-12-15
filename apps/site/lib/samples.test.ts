@@ -40,7 +40,7 @@ function envelope(overrides: Partial<SealedSample> = {}): SealedSample {
     inventory: [],
     libraries: [],
     agility: { callSiteFiles: 0, coreCallSiteFiles: 0, cbomPresent: false },
-    grades: { sec11Exposure: 0, sec12Strength: { red: 0, yellow: 0, grade: null }, sec13Agility: 0 },
+    grades: { exposure: 0, strength: { red: 0, yellow: 0, grade: null }, agility: 0 },
     verdict: { verdict: "quantum-safe", ranked: true, confidence: "medium", basis: "measured" },
     ...overrides,
   } as SealedSample;
@@ -48,7 +48,7 @@ function envelope(overrides: Partial<SealedSample> = {}): SealedSample {
 
 describe("slug derivation", () => {
   test("derives the slug from the file name without extension", () => {
-    expect(slugFromFileName("bundled-fixtures.json")).toBe("bundled-fixtures");
+    expect(slugFromFileName("psf-requests.json")).toBe("psf-requests");
     expect(slugFromFileName("rosenpass__rosenpass.json")).toBe("rosenpass__rosenpass");
   });
 
@@ -138,18 +138,44 @@ describe("envelope rejection", () => {
 });
 
 describe("committed sample set", () => {
-  test("the committed fixture-corpus envelope loads and validates", () => {
+  const VERDICTS = [
+    "quantum-safe",
+    "in-transition",
+    "migration-owed",
+    "not-started",
+    "no-crypto-in-source",
+    "insufficient-data",
+  ];
+
+  test("every committed real sample envelope loads and validates", () => {
     const samples = getSamples();
     expect(samples.length).toBeGreaterThan(0);
-    const fixture = getSample("bundled-fixtures");
-    expect(fixture).toBeDefined();
-    // Sealed values are rendered verbatim — the test pins they exist as
-    // committed, not recomputed.
-    expect(fixture?.envelope.tool.name).toBe("pqcgrade");
-    expect(fixture?.envelope.profile).toBe("nist");
-    expect(["quantum-safe", "in-transition", "migration-owed", "not-started", "no-crypto-in-source", "insufficient-data"]).toContain(
-      fixture?.envelope.verdict.verdict,
+    expect(samples.map((s) => s.slug)).not.toContain("bundled-fixtures");
+    for (const sample of samples) {
+      // Sealed values are rendered verbatim — the test pins they exist as
+      // committed, not recomputed.
+      expect(sample.envelope.tool.name, sample.slug).toBe("pqcgrade");
+      expect(sample.envelope.tool.version, sample.slug).toBe(SUPPORTED_TOOL_VERSION);
+      expect(["nist", "cnsa2"], sample.slug).toContain(sample.envelope.profile);
+      expect(VERDICTS, sample.slug).toContain(sample.envelope.verdict.verdict);
+      expect(sample.meta?.displayLabel, sample.slug).toBeTruthy();
+    }
+  });
+
+  test("the committed gallery spans every verdict, both profiles, and scanner surfaces", () => {
+    const samples = getSamples();
+    expect(new Set(samples.map((s) => s.envelope.verdict.verdict))).toEqual(
+      new Set(VERDICTS),
     );
+    expect(new Set(samples.map((s) => s.envelope.profile))).toEqual(
+      new Set(["nist", "cnsa2"]),
+    );
+    expect(getSample("auth0-node-jsonwebtoken")?.envelope.profile).toBe("cnsa2");
+    expect(samples.some((s) => s.envelope.libraries.length > 0)).toBe(true);
+    expect(samples.some((s) => s.envelope.suppressed.total > 0)).toBe(true);
+    expect(samples.some((s) => s.envelope.hybridCredits.length > 0)).toBe(true);
+    expect(samples.some((s) => s.envelope.agility.cbomPresent)).toBe(true);
+    expect(samples.some((s) => s.envelope.coverage.skipped.length > 0)).toBe(true);
   });
 
   test("getSamples is ordered by sealed scan time descending", () => {

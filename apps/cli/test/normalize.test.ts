@@ -15,7 +15,7 @@ import {
   sshUse,
 } from "../src/lib/normalize.js";
 
-test("asymAlg: JWT and JCA tokens normalize to the SEC-11 vocabulary", () => {
+test("asymAlg: JWT and JCA tokens normalize to the exposure vocabulary", () => {
   // Rules capture the bare JWT prefix (RS/ES/PS), not the full algorithm name.
   assert.equal(asymAlg("RS"), "RSA");
   assert.equal(asymAlg("PS"), "RSA");
