@@ -11,7 +11,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "check:bundle": "node scripts/check-bundle.mjs",
-    "prebuild": "node scripts/build-samples-manifest.mjs && node scripts/build-rules-manifest.mjs && node scripts/build-standards-manifest.mjs",
+    "prebuild": "node scripts/build-samples-manifest.mjs && node scripts/build-rules-manifest.mjs && node scripts/build-standards-manifest.mjs && node scripts/build-artifacts-manifest.mjs",
     "seal": "node scripts/seal-sample.mjs",
     "postbuild": "node scripts/write-nojekyll.mjs && node scripts/assert-export.mjs"
   },

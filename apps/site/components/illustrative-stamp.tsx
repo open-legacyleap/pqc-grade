@@ -14,13 +14,14 @@ export function IllustrativeStamp({
   envelope,
   label,
 }: {
-  envelope: SealedSample;
+  envelope: Pick<SealedSample, "scanTime" | "tool"> &
+    Partial<Pick<SealedSample, "target">>;
   label?: string;
 }) {
   const target =
     label ??
-    envelope.target.replace(/[\\/]+$/, "").split(/[\\/]/).pop() ??
-    envelope.target;
+    envelope.target?.replace(/[\\/]+$/, "").split(/[\\/]/).pop() ??
+    "scanned target";
   return (
     <p
       className="illustrative-stamp rounded-card border border-ink-200 border-l-4 border-l-ink-400 bg-ink-50 px-4 py-3 text-sm leading-relaxed break-words text-ink-700"

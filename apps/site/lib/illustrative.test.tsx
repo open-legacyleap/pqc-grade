@@ -16,11 +16,15 @@ import { getSamples } from "./samples";
 const STAMP = '[data-testid="illustrative-stamp"]';
 
 describe("illustrative labeling on every sample view", () => {
-  test("the home teaser carries the stamp", () => {
+  test("the home showcase carries one stamp per presented sample", () => {
     const { container } = render(<Home />);
-    const teaser = container.querySelector(".teaser");
-    expect(teaser, "the home page carries a sample teaser").toBeTruthy();
-    expect(teaser?.querySelector(STAMP), "the teaser carries the stamp").toBeTruthy();
+    const showcase = container.querySelector(".explore-scan");
+    expect(showcase, "the home page carries the sealed sample showcase").toBeTruthy();
+    const panels = showcase?.querySelectorAll('[data-testid^="showcase-panel-"]');
+    expect(panels?.length ?? 0).toBeGreaterThan(0);
+    for (const panel of Array.from(panels ?? [])) {
+      expect(panel.querySelectorAll(STAMP).length).toBe(1);
+    }
   });
 
   test("every gallery row carries the stamp", () => {

@@ -1,6 +1,9 @@
+import { CopyCommandButton } from "@/components/ui/copy-command-button";
 import { cx } from "@/components/ui/cx";
 
-// Static command surface: no clipboard or client JS in v1 (design D7).
+// Static command surface with a tiny progressive-enhancement copy control
+// (change marketing-wow-site, design D5). The command remains visible and
+// selectable without JavaScript.
 export function CommandBlock({
   command,
   className,
@@ -17,12 +20,15 @@ export function CommandBlock({
     >
       <pre className="whitespace-pre-wrap break-words text-xs leading-relaxed text-ink-50 sm:whitespace-pre sm:text-sm">
         <code className="font-mono">
-          <span className="select-none text-accent-400" aria-hidden="true">
+          <span className="select-none text-accent-300" aria-hidden="true">
             ${" "}
           </span>
           {command}
         </code>
       </pre>
+      <div className="mt-3 flex justify-end">
+        <CopyCommandButton command={command} />
+      </div>
     </div>
   );
 }

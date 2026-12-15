@@ -29,6 +29,7 @@
   --color-accent-50: #f5f0ff;
   --color-accent-100: #ece3ff;
   --color-accent-200: #d9c8ff;
+  --color-accent-300: #b69cff;
   --color-accent-400: #8f5ae8;
   --color-accent-500: #7a42dd;
   --color-accent-600: #6425d0;
@@ -97,6 +98,134 @@
     color: var(--color-status-info);
     background-color: var(--color-status-info-bg);
     border-color: var(--color-status-info-border);
+  }
+}
+
+/*
+ * Root-route brand surface (change marketing-wow-site, design D1/D6).
+ * Ink + PQC violet only; status variables above stay untouched and are
+ * never used for brand decoration.
+ *
+ * Contrast verified on ink-950 (#111116):
+ *   ink-50 #f7f7f8 = 17.58:1
+ *   ink-200 #e2e2e6 = 14.57:1
+ *   ink-300 #c7c7ce = 11.19:1
+ *   accent-300 #b69cff = 8.24:1 (small text/highlights on dark)
+ *   accent-400 #8f5ae8 = 4.30:1 (decorative lines/pulses only, not text)
+ */
+@layer components {
+  .hero-surface {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--color-ink-950);
+    color: var(--color-ink-50);
+  }
+
+  .hero-lattice {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-accent-400) 16%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-accent-400) 16%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 72% 28%, black 0%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse at 72% 28%, black 0%, transparent 72%);
+    animation: hero-lattice-drift 18s linear infinite;
+  }
+
+  .hero-scan-line {
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-accent-400),
+      transparent
+    );
+    opacity: 0.7;
+    animation: hero-scan 4.8s ease-in-out infinite;
+  }
+
+  .hero-pulse {
+    animation: hero-pulse 2.8s ease-in-out infinite;
+  }
+
+  .hero-surface :focus-visible {
+    outline-color: var(--color-accent-300);
+  }
+
+  .badge-preview svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@keyframes hero-lattice-drift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 56px 56px, 56px 56px;
+  }
+}
+
+@keyframes hero-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  88% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(1000px);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent-400) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent-400) 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-lattice,
+  .hero-scan-line,
+  .hero-pulse {
+    animation: none !important;
   }
 }
 

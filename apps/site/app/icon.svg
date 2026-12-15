@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="PQC Grade">
+  <rect width="32" height="32" rx="7" fill="#111116"/>
+  <path d="M7 17.5 11 13.5 13.5 16 17.5 12 21 15.5 25 11.5" fill="none" stroke="#b69cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24.5" cy="23" r="2.5" fill="#6425d0"/>
+</svg>
