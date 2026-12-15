@@ -1,0 +1,36 @@
+{
+  "name": "site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PQC Grade public website: static export, no server runtime.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "check:export": "node scripts/assert-export.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "prebuild": "node scripts/build-samples-manifest.mjs",
+    "seal": "node scripts/seal-sample.mjs",
+    "postbuild": "node scripts/write-nojekyll.mjs && node scripts/assert-export.mjs"
+  },
+  "dependencies": {
+    "@carbon/react": "1.122.1",
+    "@carbon/styles": "1.121.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@ibm/plex": "6.4.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.3.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "ajv": "8.20.0"
+  }
+}

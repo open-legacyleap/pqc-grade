@@ -1,0 +1,225 @@
+/* SPDX-License-Identifier: Apache-2.0
+ *
+ * PQC Grade theme override (change pqcgrade-web-site, design D4).
+ *
+ * Carbon's published CSS resolves component tokens with hardcoded IBM-blue
+ * fallbacks (e.g. `var(--cds-button-primary, #0f62fe)`), so overriding only
+ * the base --cds-interactive token does nothing: every component token that
+ * defaults to IBM blue must be set explicitly. This layer does that with the
+ * PQC Grade quantum-violet ramp. The support tokens (error/warning/success/
+ * info/caution) are deliberately NOT overridden: they are the reserved
+ * status semantics (verdicts, Red/Yellow severities) owned by lib/status.ts;
+ * everything else on the site is neutral.
+ *
+ * Ramp: base #6425d0, hover #531ab3, active #451694.
+ */
+
+:root {
+  /* Core interactive and brand surfaces. */
+  --cds-interactive: #6425d0;
+  --cds-border-interactive: #6425d0;
+  --cds-icon-interactive: #6425d0;
+  --cds-background-brand: #6425d0;
+  --cds-highlight: #6425d0;
+  --cds-focus: #6425d0;
+
+  /* Links. */
+  --cds-link-primary: #6425d0;
+  --cds-link-primary-hover: #531ab3;
+  --cds-link-secondary: #531ab3;
+  --cds-link-visited: #451694;
+
+  /* Primary buttons. */
+  --cds-button-primary: #6425d0;
+  --cds-button-primary-hover: #531ab3;
+  --cds-button-primary-active: #451694;
+
+  /* Tertiary buttons. */
+  --cds-button-tertiary: #6425d0;
+  --cds-button-tertiary-hover: #531ab3;
+  --cds-button-tertiary-active: #451694;
+
+  /* Chat components. */
+  --cds-chat-button: #6425d0;
+  --cds-chat-button-text-hover: #531ab3;
+}
+
+/* ---------------------------------------------------------------------------
+ * Site layout (neutral by design: color is reserved for status semantics).
+ * ------------------------------------------------------------------------- */
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: #161616;
+  background: #ffffff;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.site-wordmark {
+  font-weight: 600;
+  font-size: 1.125rem;
+  text-decoration: none;
+  color: #161616;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.site-header nav a {
+  color: #525252;
+  text-decoration: none;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.hero {
+  padding: 2rem 0 3rem;
+}
+
+.hero h1 {
+  font-size: 2.625rem;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+
+.hero-lede {
+  font-size: 1.25rem;
+  color: #525252;
+  max-width: 46rem;
+}
+
+.hero-command {
+  background: #262626;
+  color: #f4f4f4;
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.hero-requirements {
+  color: #525252;
+  font-size: 0.875rem;
+}
+
+.hero-assurances {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 46rem;
+}
+
+.features {
+  border-top: 1px solid #e0e0e0;
+  padding: 2rem 0;
+}
+
+.features ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.site-footer {
+  border-top: 1px solid #e0e0e0;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #525252;
+  font-size: 0.875rem;
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.site-footer a {
+  color: #525252;
+}
+
+.sample-gallery {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.sample-row {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 1.25rem;
+}
+
+.sample-row h2 {
+  margin: 0.5rem 0;
+  font-size: 1.25rem;
+}
+
+.sample-row-summary {
+  color: #525252;
+}
+
+.illustrative-stamp {
+  background: #fdf6e7;
+  border-left: 3px solid #f1c21b;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  margin: 0 0 0.75rem;
+}
+
+.teaser {
+  border-top: 1px solid #e0e0e0;
+  padding: 2rem 0;
+}
+
+.grades {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.grades dt {
+  font-weight: 600;
+}
+
+.grades dd {
+  margin: 0;
+}
+
+main table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+main th,
+main td {
+  border: 1px solid #e0e0e0;
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+main th {
+  background: #f4f4f4;
+}

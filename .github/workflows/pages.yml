@@ -1,0 +1,59 @@
+# PQC Grade site deployment (change pqcgrade-web-site, task 4.3).
+#
+# Builds the static export on every pull request and on main; deploys only
+# from main, through the Pages artifact flow (no gh-pages branch, no
+# committed build output).
+#
+# One-time repository setup: Settings -> Pages -> Build and deployment ->
+# Source: GitHub Actions. No branch folder is selected.
+name: Pages
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install workspaces
+        run: npm ci
+      - name: Site boundary check
+        run: npm run check:site-boundary
+      - name: Tests (CLI and site)
+        run: npm test
+      - name: Build (CLI and site static export)
+        run: npm run build
+      - name: Release check (brand check and tarball parity)
+        run: npm run release-check
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/site/out
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
