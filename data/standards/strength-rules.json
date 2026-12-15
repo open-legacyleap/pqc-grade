@@ -1,0 +1,240 @@
+{
+  "description": "SEC-12 strength rules shared by both profiles. Red rules apply under every profile; Yellow rules apply under CNSA 2.0 only. Every rule cites document, section, edition and retrieval date. The CNSA 2.0 advisory citation is UNVERIFIED: the edition (FAQ v2.2, October 2026) is per secondary sourcing, and the primary source (media.defense.gov / www.nsa.gov) returns HTTP 403 from this environment; the release gate fails until the primary source is verified.",
+  "rules": [
+    {
+      "id": "red-weak-digest-md5",
+      "weakness": "weak-digest-security-use",
+      "severity": "red",
+      "algorithms": [
+        "MD5"
+      ],
+      "profiles": [
+        "nist",
+        "cnsa2"
+      ],
+      "note": "Reported only when a security context is present nearby and no documented non-security suppression applies (cache-key style uses are suppressed and counted).",
+      "citation": {
+        "document": "RFC 6151",
+        "section": "Security considerations",
+        "edition": "March 2011",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc6151"
+      }
+    },
+    {
+      "id": "red-weak-digest-sha1",
+      "weakness": "weak-digest-security-use",
+      "severity": "red",
+      "algorithms": [
+        "SHA-1"
+      ],
+      "profiles": [
+        "nist",
+        "cnsa2"
+      ],
+      "note": "Reported only when a security context is present nearby and no documented non-security suppression applies.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 8, note 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "id": "red-legacy-cipher-des",
+      "weakness": "legacy-cipher",
+      "severity": "red",
+      "algorithms": [
+        "DES"
+      ],
+      "profiles": [
+        "nist",
+        "cnsa2"
+      ],
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "section": "Section 2, Table 1",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2"
+      }
+    },
+    {
+      "id": "red-legacy-cipher-3des",
+      "weakness": "legacy-cipher",
+      "severity": "red",
+      "algorithms": [
+        "3DES",
+        "TDEA"
+      ],
+      "profiles": [
+        "nist",
+        "cnsa2"
+      ],
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "section": "Table 1",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2"
+      }
+    },
+    {
+      "id": "red-legacy-cipher-rc4",
+      "weakness": "legacy-cipher",
+      "severity": "red",
+      "algorithms": [
+        "RC4"
+      ],
+      "profiles": [
+        "nist",
+        "cnsa2"
+      ],
+      "citation": {
+        "document": "RFC 7465",
+        "section": "Section 2",
+        "edition": "February 2015",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc7465"
+      }
+    },
+    {
+      "id": "red-ecb-mode",
+      "weakness": "ecb-mode",
+      "severity": "red",
+      "algorithms": [
+        "*"
+      ],
+      "profiles": [
+        "nist",
+        "cnsa2"
+      ],
+      "note": "SP 800-38A section 6.1: under a given key any plaintext block always encrypts to the same ciphertext block; 'If this property is undesirable in a particular application, the ECB mode should not be used.'",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "section": "Section 6.1",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf"
+      }
+    },
+    {
+      "id": "red-short-rsa",
+      "weakness": "short-rsa",
+      "severity": "red",
+      "algorithms": [
+        "RSA"
+      ],
+      "profiles": [
+        "nist",
+        "cnsa2"
+      ],
+      "note": "RSA modulus below 2048 bits. SP 800-131A Rev. 2 Table 2: RSA len(n) < 2048 is disallowed for digital signature generation; 1024 <= len(n) < 2048 is legacy verification only.",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "section": "Table 2",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2"
+      }
+    },
+    {
+      "id": "red-static-iv",
+      "weakness": "static-iv",
+      "severity": "red",
+      "algorithms": [
+        "*"
+      ],
+      "profiles": [
+        "nist",
+        "cnsa2"
+      ],
+      "note": "SP 800-38A section 6.2: the CBC IV 'must be unpredictable'; section 6.5: in CTR 'all of the counters must be distinct'. A hard-coded IV or counter literal violates both.",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "section": "Sections 6.2 and 6.5",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf"
+      }
+    },
+    {
+      "id": "yellow-aes-128",
+      "weakness": "aes-128",
+      "severity": "yellow",
+      "algorithms": [
+        "AES-128"
+      ],
+      "profiles": [
+        "cnsa2"
+      ],
+      "note": "CNSA 2.0 strength gap. Under the NIST profile AES-128 is acceptable (SP 800-131A Rev. 2 Table 1) and no Yellow finding is raised.",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "section": "Symmetric requirements",
+        "edition": "CNSA 2.0 FAQ v2.2 (October 2026, secondary-sourced; primary not verified)",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm"
+      }
+    },
+    {
+      "id": "yellow-sha256-in-signature",
+      "weakness": "sha256-in-signature",
+      "severity": "yellow",
+      "algorithms": [
+        "SHA-256"
+      ],
+      "profiles": [
+        "cnsa2"
+      ],
+      "note": "CNSA 2.0 strength gap: SHA-256 used in a signature context. Known suspect from the reference implementation: the SHA-256 KDF/signature rule wording must be re-checked against the advisory when it is pinned.",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "section": "Hash requirements",
+        "edition": "CNSA 2.0 FAQ v2.2 (October 2026, secondary-sourced; primary not verified)",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm"
+      }
+    },
+    {
+      "id": "yellow-sha256-in-kdf",
+      "weakness": "sha256-in-kdf",
+      "severity": "yellow",
+      "algorithms": [
+        "SHA-256"
+      ],
+      "profiles": [
+        "cnsa2"
+      ],
+      "note": "CNSA 2.0 strength gap: SHA-256 used as the digest of a key derivation function. Known suspect from the reference implementation; re-check against the advisory when pinned.",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "section": "KDF requirements",
+        "edition": "CNSA 2.0 FAQ v2.2 (October 2026, secondary-sourced; primary not verified)",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm"
+      }
+    },
+    {
+      "id": "yellow-p-256",
+      "weakness": "p-256",
+      "severity": "yellow",
+      "algorithms": [
+        "ECDSA",
+        "ECDH"
+      ],
+      "profiles": [
+        "cnsa2"
+      ],
+      "note": "CNSA 2.0 strength gap for P-256. Known suspect from the reference implementation: the upstream P-256 rule wording is imprecise (design risks); the exact CNSA 2.0 boundary must be re-checked against the advisory when pinned.",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "section": "Elliptic curve requirements",
+        "edition": "CNSA 2.0 FAQ v2.2 (October 2026, secondary-sourced; primary not verified)",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm"
+      }
+    }
+  ]
+}

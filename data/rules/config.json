@@ -1,0 +1,412 @@
+{
+  "description": "PQC Grade detection rules for the mixed surface. Ported from the upstream rule pack 1.3 with citations added per row; patterns are unchanged except that the global flag is dropped (the engine matches per line). See THIRD_PARTY.md.",
+  "rules": [
+    {
+      "id": "jwt-asym-alg",
+      "surface": "any",
+      "kind": "jwt-alg",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\b(?:alg|algs|algorithm|algorithms|jwt[_-]?alg\\w*|signing[_-]?alg\\w*|JWT_ALGORITHM|JWT_ALG)\\b['\"]?\\s*[:=]+\\s*\\[?\\s*['\"]?(?:(RS|PS|ES)(?:256|384|512)|(EdDSA))\\b",
+        "flags": "i"
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "cases": [
+          [
+            "^ES$",
+            "ECDSA"
+          ],
+          [
+            "^eddsa$",
+            "Ed25519"
+          ]
+        ],
+        "default": "RSA"
+      },
+      "use": {
+        "literal": "signature"
+      },
+      "description": "JWT asymmetric algorithm (RS*/PS*/ES*/EdDSA)",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2"
+      }
+    },
+    {
+      "id": "jwt-sha256",
+      "surface": "any",
+      "kind": "jwt-alg",
+      "severity": "yellow",
+      "weakness": "sha256-in-signature",
+      "pattern": {
+        "source": "\\b(?:alg|algs|algorithm|algorithms|jwt[_-]?alg\\w*|signing[_-]?alg\\w*|JWT_ALGORITHM|JWT_ALG)\\b['\"]?\\s*[:=]+\\s*\\[?\\s*['\"]?(?:RS|PS|ES)256\\b",
+        "flags": "i"
+      },
+      "algorithm": {
+        "literal": "SHA-256"
+      },
+      "description": "JWT signature with SHA-256 (CNSA 2.0 non-compliant; HS256 is a MAC and out of scope)",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "edition": "unknown",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm",
+        "section": "Hash requirements"
+      }
+    },
+    {
+      "id": "tls-groups",
+      "surface": "tls-config",
+      "kind": "tls-config",
+      "severity": "quantum",
+      "pattern": {
+        "source": "^\\s*(?:ssl_ecdh_curve|ssl_conf_command\\s+(?:Groups|Curves)|SSLOpenSSLConfCmd\\s+(?:Groups|Curves)|Groups|Curves|ecdh[_-]curves?|curves|groups|ecdh_curve|ssl-default-bind-curves|ssl-default-server-curves)\\b\\s*[:=]?\\s*(.+)$",
+        "flags": "i"
+      },
+      "algorithm": {
+        "literal": "groups"
+      },
+      "use": {
+        "literal": "key-exchange"
+      },
+      "multi": "tls-groups",
+      "description": "TLS key-exchange group list",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 4"
+      }
+    },
+    {
+      "id": "tls-ciphers-kex",
+      "surface": "tls-config",
+      "kind": "tls-config",
+      "severity": "quantum",
+      "pattern": {
+        "source": "^\\s*(?:ssl_ciphers|SSLCipherSuite|CipherString|ciphers|ssl-default-bind-ciphers|ssl-default-server-ciphers|cipher_suites)\\b\\s*[:=]?\\s*(.+)$",
+        "flags": "i"
+      },
+      "algorithm": {
+        "literal": "ciphers"
+      },
+      "use": {
+        "literal": "key-exchange"
+      },
+      "multi": "tls-ciphers-kex",
+      "description": "TLS cipher list (classical key exchange)",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 4"
+      }
+    },
+    {
+      "id": "tls-weak-cipher",
+      "surface": "tls-config",
+      "kind": "tls-config",
+      "severity": "red",
+      "weakness": "legacy-cipher",
+      "pattern": {
+        "source": "^\\s*(?:ssl_ciphers|SSLCipherSuite|CipherString|ciphers|ssl-default-bind-ciphers|ssl-default-server-ciphers|cipher_suites)\\b[^#\\n]*?(?<![!-])\\b((?:[\\w-]*-)?(?:RC4|3DES|DES-CBC3|DES-CBC|EXP|MD5)(?:-[\\w-]*)?)\\b",
+        "flags": "i"
+      },
+      "algorithm": {
+        "from": "capture",
+        "group": 1,
+        "cases": [
+          [
+            "rc4",
+            "RC4"
+          ],
+          [
+            "3des|des-cbc3",
+            "3DES"
+          ],
+          [
+            "md5",
+            "MD5"
+          ]
+        ],
+        "default": "DES"
+      },
+      "multi": "weak-ciphers",
+      "tokenPattern": {
+        "source": "(?<![!-])\\b((?:[\\w-]*-)?(?:RC4|3DES|DES-CBC3|DES-CBC|EXP|MD5)(?:-[\\w-]*)?)\\b",
+        "flags": "i"
+      },
+      "description": "TLS cipher list enabling RC4 / 3DES / DES / MD5",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "section": "Table 1"
+      }
+    },
+    {
+      "id": "tls-pqc",
+      "surface": "tls-config",
+      "kind": "pqc-use",
+      "severity": "pqc",
+      "pattern": {
+        "source": "\\b(?:X25519MLKEM768|SecP256r1MLKEM768|SecP384r1MLKEM1024|X25519Kyber768Draft00|x25519_kyber768|mlkem768x25519-sha256|sntrup761x25519-sha512(?:@openssh\\.com)?|MLKEM(?:512|768|1024)|ML-KEM-(?:512|768|1024))\\b|(?<![A-Za-z0-9])(?:mlkem\\d+x25519|x25519mlkem\\d+|x-?wing|kyber\\d+x25519|sntrup761x25519)",
+        "flags": "i"
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "normalize": "pqc"
+      },
+      "description": "hybrid / PQC TLS group",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Section 4.1.2"
+      }
+    },
+    {
+      "id": "ssh-algorithms",
+      "surface": "ssh-config",
+      "kind": "ssh-config",
+      "severity": "quantum",
+      "pattern": {
+        "source": "^\\s*(KexAlgorithms|HostKeyAlgorithms|PubkeyAcceptedAlgorithms|PubkeyAcceptedKeyTypes|CASignatureAlgorithms|HostKey)\\b\\s*=?\\s*(.+)$",
+        "flags": "i"
+      },
+      "algorithm": {
+        "literal": "ssh"
+      },
+      "multi": "ssh-algorithms",
+      "description": "SSH key-exchange / host-key algorithm list",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "ssh-weak",
+      "surface": "ssh-config",
+      "kind": "ssh-config",
+      "severity": "red",
+      "weakness": "legacy-cipher",
+      "pattern": {
+        "source": "^\\s*(?:Ciphers|MACs|KexAlgorithms|HostKeyAlgorithms)\\b[^#\\n]*?\\b(3des-cbc|arcfour\\w*|hmac-md5[\\w@.-]*|diffie-hellman-group1-sha1|diffie-hellman-group-exchange-sha1|ssh-dss)\\b",
+        "flags": "i"
+      },
+      "algorithm": {
+        "from": "capture",
+        "group": 1,
+        "cases": [
+          [
+            "hmac-md5",
+            "MD5"
+          ],
+          [
+            "arcfour",
+            "RC4"
+          ],
+          [
+            "3des",
+            "3DES"
+          ],
+          [
+            "dss",
+            "DSA"
+          ]
+        ],
+        "default": "SHA-1"
+      },
+      "multi": "weak-ciphers",
+      "tokenPattern": {
+        "source": "\\b(3des-cbc|arcfour\\w*|hmac-md5[\\w@.-]*|diffie-hellman-group1-sha1|diffie-hellman-group-exchange-sha1|ssh-dss)\\b",
+        "flags": "i"
+      },
+      "description": "SSH config enabling 3DES / RC4 / MD5 / SHA-1 KEX / DSA",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "section": "Table 1"
+      }
+    },
+    {
+      "id": "ssh-pqc",
+      "surface": "ssh-config",
+      "kind": "pqc-use",
+      "severity": "pqc",
+      "pattern": {
+        "source": "\\b(mlkem768x25519-sha256|sntrup761x25519-sha512(?:@openssh\\.com)?)\\b",
+        "flags": "i"
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "normalize": "pqc"
+      },
+      "description": "hybrid PQC SSH key exchange",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Section 4.1.2"
+      }
+    },
+    {
+      "id": "iac-key-spec",
+      "surface": "iac",
+      "kind": "iac-key-spec",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\b(?:customer_master_key_spec|key_spec|KeySpec|CustomerMasterKeySpec|key_algorithm|key_type|kty|algorithm|Algorithm)\\b['\"]?\\s*[:=]\\s*['\"]?((?:RSA|EC|ECC|ECDSA|ED25519)(?:[_-][A-Z0-9_-]+)?)\\b",
+        "flags": "i"
+      },
+      "algorithm": {
+        "from": "capture",
+        "group": 1,
+        "cases": [
+          [
+            "^(EC|ECC|ECDSA)",
+            "ECDSA"
+          ],
+          [
+            "^ED25519",
+            "Ed25519"
+          ]
+        ],
+        "default": "RSA"
+      },
+      "description": "KMS / Key Vault / tls_private_key classical key spec",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "iac-pqc",
+      "surface": "iac",
+      "kind": "pqc-use",
+      "severity": "pqc",
+      "pattern": {
+        "source": "\\b(?:customer_master_key_spec|key_spec|KeySpec|algorithm)\\b['\"]?\\s*[:=]\\s*['\"]?(ML_DSA_\\d+|ML-DSA-\\d+|PQ_SIGN_\\w+)\\b",
+        "flags": "i"
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "normalize": "pqc"
+      },
+      "description": "post-quantum KMS key spec",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3"
+      }
+    },
+    {
+      "id": "iac-short-rsa",
+      "surface": "iac",
+      "kind": "iac-key-spec",
+      "severity": "red",
+      "weakness": "short-rsa",
+      "pattern": {
+        "source": "\\bRSA_((?:384|512|768|1024|1536))\\b|\\b(?:rsa_bits|key_size|KeySize)\\b\\s*[:=]\\s*['\"]?((?:384|512|768|1024|1536))\\b",
+        "flags": "i"
+      },
+      "algorithm": {
+        "prefix": "RSA-",
+        "from": "first-capture"
+      },
+      "description": "IaC RSA key below 2048 bits",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "section": "Table 2"
+      }
+    },
+    {
+      "id": "iac-aes128",
+      "surface": "iac",
+      "kind": "iac-key-spec",
+      "severity": "yellow",
+      "weakness": "aes-128",
+      "pattern": {
+        "source": "\\b(?:key_spec|KeySpec|data_key_spec)\\b['\"]?\\s*[:=]\\s*['\"]?AES_128\\b",
+        "flags": "i"
+      },
+      "algorithm": {
+        "literal": "AES-128"
+      },
+      "description": "KMS AES-128 data key spec",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "edition": "unknown",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm",
+        "section": "Symmetric requirements"
+      }
+    },
+    {
+      "id": "iac-p256",
+      "surface": "iac",
+      "kind": "iac-key-spec",
+      "severity": "yellow",
+      "weakness": "p-256",
+      "pattern": {
+        "source": "\\b(?:ECC_NIST_P256|EC_SIGN_P256_SHA256|P-256|ecdsa_curve\\s*=\\s*\"P256\")\\b",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "P-256"
+      },
+      "description": "P-256 key spec",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "edition": "unknown",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm",
+        "section": "Elliptic curve requirements"
+      }
+    },
+    {
+      "id": "p256",
+      "surface": "any",
+      "kind": "call-site",
+      "severity": "yellow",
+      "weakness": "p-256",
+      "pattern": {
+        "source": "\\b(?:secp256r1|prime256v1|SECP256R1|elliptic\\.P256\\(\\)|ecdh\\.P256\\(\\)|ECCurve\\.NamedCurves\\.nistP256|ec\\.SECP256R1\\(\\)|ECC_NIST_P256|['\"]P-256['\"]|['\"]p256['\"])",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "P-256"
+      },
+      "description": "NIST P-256 curve (CNSA 2.0 requires P-384+ / ML-KEM)",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "edition": "unknown",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm",
+        "section": "Elliptic curve requirements"
+      }
+    }
+  ]
+}

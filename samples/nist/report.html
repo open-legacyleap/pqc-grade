@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PQC Grade report — in-transition</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;max-width:60rem;color:#111}table{border-collapse:collapse;width:100%;margin:0.5rem 0}th,td{border:1px solid #ccc;padding:0.35rem 0.5rem;text-align:left;font-size:0.9rem}th{background:#f2f2f2}code{background:#f6f6f6;padding:0 0.2rem}h2{border-bottom:1px solid #ccc;padding-bottom:0.2rem}.verdict{font-size:1.2rem;font-weight:600}.meta{color:#444;font-size:0.9rem}
+</style>
+</head>
+<body>
+<h1>PQC Grade report</h1>
+<p class="verdict">
+Verdict: <strong>in-transition</strong> (profile: nist)
+</p>
+<p><strong>Reason:</strong> coverage-gap; classical-remains</p>
+<p class="meta">Confidence: low · Basis: estimated · Scan time: 2026-12-15T15:44:03.137Z · Target: /Users/achalaggarwal/Code/element5/pqcgrade/test/fixtures/e2e-target</p>
+<p class="meta"><strong>Score:</strong> 33/100 (estimated)</p>
+<p class="meta">Standards data: 2026-12-15 · PQC snapshot: pqcgrade-pqc-2026.12-2 (2026-12-15)</p>
+<h2>Coverage</h2>
+<ul>
+<li>Files scanned: 9 of 9 candidates</li>
+<li>Scope limited: no</li>
+<li>Uncovered languages: cpp (1)</li>
+<li>Not examined:<ul>
+<li>runtime TLS negotiation</li>
+<li>HSM- or CDN-terminated crypto</li>
+<li>compiled binaries</li>
+<li>transitive dependency code</li>
+<li>database and message-queue stored data</li>
+<li>browser and client-side crypto</li>
+<li>container and cloud provider configuration</li>
+</ul></li>
+</ul>
+<h2>Inventory</h2>
+<table>
+<thead><tr><th>Algorithm</th><th>Family</th><th>Param set</th><th>KEX</th><th>Sig</th><th>Unclass.</th><th>Core</th><th>Non-core</th><th>Discounted</th><th>Status</th><th>Citation</th></tr></thead>
+<tbody>
+<tr><td>RSA</td><td>classical-asymmetric</td><td>—</td><td>0</td><td>3</td><td>6</td><td>9</td><td>0</td><td>0</td><td>Quantum-vulnerable. Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.</td><td>NIST IR 8547 Table 2 and Table 4</td></tr>
+<tr><td>SHA-1</td><td>hash</td><td>—</td><td>0</td><td>0</td><td>3</td><td>3</td><td>0</td><td>0</td><td>Deprecated for all remaining technical applications; disallowed in FIPS-validated cryptographic modules after 2030.</td><td>NIST IR 8547 Table 8, note 4</td></tr>
+<tr><td>SHA-256</td><td>hash</td><td>—</td><td>0</td><td>0</td><td>3</td><td>3</td><td>0</td><td>0</td><td>Approved. Collision category 2; preimage category 5.</td><td>NIST IR 8547 Table 8</td></tr>
+<tr><td>ECDH</td><td>classical-asymmetric</td><td>—</td><td>2</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0</td><td>Quantum-vulnerable. Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.</td><td>NIST IR 8547 Table 4</td></tr>
+<tr><td>ECDSA</td><td>classical-asymmetric</td><td>—</td><td>0</td><td>0</td><td>2</td><td>2</td><td>0</td><td>0</td><td>Quantum-vulnerable. Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.</td><td>NIST IR 8547 Table 2</td></tr>
+<tr><td>ML-KEM</td><td>pqc-kem</td><td>ML-KEM-768</td><td>0</td><td>0</td><td>2</td><td>0</td><td>2</td><td>0</td><td>Approved. ML-KEM-768 is the recommended default parameter set; ML-KEM-512 (category 1) and ML-KEM-1024 (category 5) are permitted.</td><td>NIST IR 8547 Table 5</td></tr>
+<tr><td>P-256</td><td>classical-asymmetric</td><td>—</td><td>0</td><td>0</td><td>2</td><td>2</td><td>0</td><td>0</td><td>no status recorded for this algorithm under the profile</td><td>—</td></tr>
+<tr><td>AES-256</td><td>block-cipher</td><td>—</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>Approved. AES-128 is category 1, AES-192 category 3, AES-256 category 5.</td><td>NIST IR 8547 Table 6</td></tr>
+<tr><td>IV</td><td>other</td><td>—</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>no status recorded for this algorithm under the profile</td><td>—</td></tr>
+</tbody>
+</table>
+<h2>Findings</h2>
+<h3>Red (4)</h3>
+<table>
+<thead><tr><th>File:line</th><th>Rule</th><th>Algorithm</th><th>Path class</th><th>Basis</th><th>Citation</th></tr></thead>
+<tbody>
+<tr><td><code>java/src/main/java/com/acme/TokenSigner.java:16</code></td><td>java-sha1</td><td>SHA-1</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 8, note 4 (October 2026)</td></tr>
+<tr><td><code>py/app/login.py:6</code></td><td>py-sha1</td><td>SHA-1</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 8, note 4 (October 2026)</td></tr>
+<tr><td><code>src/auth/token.ts:18</code></td><td>js-sha1</td><td>SHA-1</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 8, note 4 (October 2026)</td></tr>
+<tr><td><code>src/auth/token.ts:22</code></td><td>js-static-iv</td><td>IV</td><td>core</td><td>estimated</td><td>NIST SP 800-38A Sections 6.2 and 6.5 (December 2001)</td></tr>
+</tbody>
+</table>
+<h3>Yellow (0)</h3>
+<p><em>None.</em></p>
+<h3>Quantum-vulnerable (13)</h3>
+<table>
+<thead><tr><th>File:line</th><th>Rule</th><th>Algorithm</th><th>Path class</th><th>Basis</th><th>Citation</th></tr></thead>
+<tbody>
+<tr><td><code>go/internal/tls/server.go:4</code></td><td>go-import-classical</td><td>ECDSA</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 2 and Table 4 (October 2026)</td></tr>
+<tr><td><code>go/internal/tls/server.go:7</code></td><td>go-import-classical</td><td>RSA</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 2 and Table 4 (October 2026)</td></tr>
+<tr><td><code>go/internal/tls/server.go:12</code></td><td>go-classical</td><td>RSA</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 2 and Table 4 (October 2026)</td></tr>
+<tr><td><code>go/internal/tls/server.go:13</code></td><td>go-classical</td><td>ECDSA</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 2 and Table 4 (October 2026)</td></tr>
+<tr><td><code>infra/kms.tf:2</code></td><td>iac-key-spec</td><td>RSA</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 2 and Table 4 (October 2026)</td></tr>
+<tr><td><code>java/src/main/java/com/acme/TokenSigner.java:6</code></td><td>java-keypair</td><td>RSA</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 2 and Table 4 (October 2026)</td></tr>
+<tr><td><code>java/src/main/java/com/acme/TokenSigner.java:11</code></td><td>java-signature</td><td>RSA</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 2 (October 2026)</td></tr>
+<tr><td><code>py/app/login.py:10</code></td><td>py-keypair</td><td>RSA</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 2 and Table 4 (October 2026)</td></tr>
+<tr><td><code>src/auth/token.ts:6</code></td><td>js-keypair</td><td>RSA</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 2 and Table 4 (October 2026)</td></tr>
+<tr><td><code>src/auth/token.ts:10</code></td><td>jwt-asym-alg</td><td>RSA</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 2 (October 2026)</td></tr>
+<tr><td><code>src/auth/token.ts:14</code></td><td>jwt-asym-alg</td><td>RSA</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 2 (October 2026)</td></tr>
+<tr><td><code>deploy/nginx/site.conf:4</code></td><td>tls-groups</td><td>ECDH</td><td>non-core</td><td>estimated</td><td>NIST IR 8547 Table 4 (October 2026)</td></tr>
+<tr><td><code>deploy/nginx/site.conf:5</code></td><td>tls-ciphers-kex</td><td>ECDH</td><td>non-core</td><td>estimated</td><td>NIST IR 8547 Table 4 (October 2026)</td></tr>
+</tbody>
+</table>
+<h3>PQC (2)</h3>
+<table>
+<thead><tr><th>File:line</th><th>Rule</th><th>Algorithm</th><th>Path class</th><th>Basis</th><th>Citation</th></tr></thead>
+<tbody>
+<tr><td><code>src/kem/pq.ts:2</code></td><td>js-pqc</td><td>ML-KEM (ML-KEM-768)</td><td>non-core</td><td>estimated</td><td>NIST IR 8547 Table 3 and Table 5 (October 2026)</td></tr>
+<tr><td><code>src/kem/pq.ts:4</code></td><td>js-pqc</td><td>ML-KEM (ML-KEM-768)</td><td>non-core</td><td>estimated</td><td>NIST IR 8547 Table 3 and Table 5 (October 2026)</td></tr>
+</tbody>
+</table>
+<h3>Inventory and agility signals (1)</h3>
+<table>
+<thead><tr><th>File:line</th><th>Rule</th><th>Algorithm</th><th>Path class</th><th>Basis</th><th>Citation</th></tr></thead>
+<tbody>
+<tr><td><code>src/auth/token.ts:22</code></td><td>inv-aes-256</td><td>AES-256</td><td>core</td><td>estimated</td><td>NIST IR 8547 Table 6 (October 2026)</td></tr>
+</tbody>
+</table>
+<h3>Suppressed (0)</h3>
+<p><em>None.</em></p>
+<h3>Hybrid credits (0)</h3>
+<p><em>None.</em></p>
+<h2>Agility</h2>
+<ul>
+<li>Direct call-site files: 5 (4 core)</li>
+<li>Configuration-selected algorithms: no</li>
+<li>CBOM present: no</li>
+<li>Libraries:<ul>
+<li>npm/@peculiar/webcrypto@1.5.0 — PQC path: unknown</li>
+<li>npm/crypto-js@4.2.0 — PQC path: unknown</li>
+</ul></li>
+</ul>
+<h2>Measured and estimated</h2>
+<ul>
+<li>Findings: 0 measured (parsed structures), 20 estimated (pattern matches).</li>
+<li>The verdict, grades and agility are estimated (derived from pattern-matched findings).</li>
+<li>Path classes are estimated (a naming heuristic).</li>
+</ul>
+<hr>
+<p class="meta">Generated by pqcgrade. Static analysis only: no target code was executed and no network connection was made.</p>
+</body>
+</html>

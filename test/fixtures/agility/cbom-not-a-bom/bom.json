@@ -1,0 +1,8 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:862b8d1c-4d0a-4e56-bf85-2b7c3e4f5a61",
+  "version": 1,
+  "metadata": { "component": { "type": "application", "name": "fixture-app" } },
+  "components": [{ "type": "library", "name": "left-pad" }]
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-test/
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
+.npm-cache/
+.scanner-compare/
+.bin/
+pqcgrade-out/

@@ -1,0 +1,8 @@
+{
+  "name": "scan-target-fixture",
+  "version": "1.0.0",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "tweetnacl": "^1.0.3"
+  }
+}

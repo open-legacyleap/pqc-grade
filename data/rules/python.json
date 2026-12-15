@@ -1,0 +1,334 @@
+{
+  "description": "PQC Grade detection rules for the python surface. Ported from the upstream rule pack 1.3 with citations added per row; patterns are unchanged except that the global flag is dropped (the engine matches per line). See THIRD_PARTY.md.",
+  "rules": [
+    {
+      "id": "py-keypair",
+      "surface": "py",
+      "kind": "call-site",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\b(rsa|ec|dsa|dh)\\.generate_(?:private_key|parameters)\\(|\\b(Ed25519|Ed448|X25519|X448)PrivateKey\\.generate\\(|\\b(RSA|ECC|DSA)\\.generate\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "normalize": "asym"
+      },
+      "description": "cryptography / pycryptodome classical key generation",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "py-ecdh",
+      "surface": "py",
+      "kind": "call-site",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\bec\\.ECDH\\(\\)",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "ECDH"
+      },
+      "use": {
+        "literal": "key-exchange"
+      },
+      "description": "cryptography ECDH exchange",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 4"
+      }
+    },
+    {
+      "id": "py-rsa-ops",
+      "surface": "py",
+      "kind": "call-site",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\bPKCS1_(?:OAEP|v1_5)\\.new\\(|\\bpkcs1_15\\.new\\(|\\bpss\\.new\\(|\\brsa\\.newkeys\\(|\\bpadding\\.(?:OAEP|PSS|PKCS1v15)\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "RSA"
+      },
+      "description": "RSA encryption / signature",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "py-import-classical",
+      "surface": "py",
+      "kind": "import",
+      "severity": "quantum",
+      "pattern": {
+        "source": "^\\s*(?:import|from)\\s+(rsa|ecdsa)\\b",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "capture",
+        "group": 1,
+        "cases": [
+          [
+            "ecdsa",
+            "ECDSA"
+          ]
+        ],
+        "default": "RSA"
+      },
+      "description": "single-algorithm classical library import",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "py-pqc",
+      "surface": "py",
+      "kind": "pqc-use",
+      "severity": "pqc",
+      "pattern": {
+        "source": "\\b(MLKEM\\d+|MLDSA\\d+|SLHDSA\\w*)|\\bfrom\\s+cryptography\\.hazmat\\.primitives\\.asymmetric\\s+import\\s+(?:[\\w\\s,(]*\\b)?(mlkem|mldsa)\\b|\\boqs\\.(KeyEncapsulation|Signature)\\(\\s*['\"]([\\w-]+)['\"]|^\\s*import\\s+(oqs)\\b",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "normalize": "pqc"
+      },
+      "description": "post-quantum primitive (pyca, liboqs-python)",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "py-short-rsa",
+      "surface": "py",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "short-rsa",
+      "pattern": {
+        "source": "\\bkey_size\\s*=\\s*((?:384|512|768|1024|1536))\\b|\\bRSA\\.generate\\(\\s*((?:384|512|768|1024|1536))\\b|\\brsa\\.newkeys\\(\\s*((?:384|512|768|1024|1536))\\b",
+        "flags": ""
+      },
+      "algorithm": {
+        "prefix": "RSA-",
+        "from": "first-capture"
+      },
+      "description": "RSA key below 2048 bits",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "section": "Table 2"
+      }
+    },
+    {
+      "id": "py-md5",
+      "surface": "py",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "weak-digest-security-use",
+      "pattern": {
+        "source": "\\bhashlib\\.md5\\(|\\bhashlib\\.new\\(\\s*['\"]md5['\"]|\\bMD5\\.new\\(|\\bhashes\\.MD5\\(\\)",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "MD5"
+      },
+      "context": "security",
+      "description": "MD5 digest",
+      "citation": {
+        "document": "RFC 6151",
+        "edition": "March 2011",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc6151",
+        "section": "Security considerations"
+      }
+    },
+    {
+      "id": "py-sha1",
+      "surface": "py",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "weak-digest-security-use",
+      "pattern": {
+        "source": "\\bhashlib\\.sha1\\(|\\bhashlib\\.new\\(\\s*['\"]sha1['\"]|\\bSHA1?\\.new\\(|\\bhashes\\.SHA1\\(\\)|\\bhmac\\.new\\([^)]*\\b(?:hashlib\\.)?sha1\\b",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "SHA-1"
+      },
+      "context": "security",
+      "description": "SHA-1 digest",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8, note 4"
+      }
+    },
+    {
+      "id": "py-weak-cipher",
+      "surface": "py",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "legacy-cipher",
+      "pattern": {
+        "source": "\\b(DES3|DES|ARC4)\\.new\\(|\\balgorithms\\.(TripleDES|ARC4)\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "capture",
+        "group": 1,
+        "cases": [
+          [
+            "3|triple",
+            "3DES"
+          ],
+          [
+            "arc4|rc4",
+            "RC4"
+          ]
+        ],
+        "default": "DES"
+      },
+      "description": "DES / 3DES / RC4 cipher",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "section": "Table 1"
+      }
+    },
+    {
+      "id": "py-ecb",
+      "surface": "py",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "ecb-mode",
+      "pattern": {
+        "source": "\\bMODE_ECB\\b|\\bmodes\\.ECB\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "AES-ECB"
+      },
+      "description": "ECB mode",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Section 6.1"
+      }
+    },
+    {
+      "id": "py-static-iv",
+      "surface": "py",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "static-iv",
+      "pattern": {
+        "source": "\\b(?:iv|IV|nonce)\\s*=\\s*(?:b['\"]|bytes\\(\\s*(?:\\[|\\d)|bytearray\\(\\s*(?:\\[|\\d)|['\"][0-9a-fA-F]{8,}['\"])|\\bmodes\\.(?:CBC|GCM|CTR|CFB|OFB)\\(\\s*b['\"]",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "IV"
+      },
+      "description": "IV/nonce from a literal",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Sections 6.2 and 6.5"
+      }
+    },
+    {
+      "id": "py-aes128",
+      "surface": "py",
+      "kind": "call-site",
+      "severity": "yellow",
+      "weakness": "aes-128",
+      "pattern": {
+        "source": "\\bAES(?:GCM|CCM|SIV)?\\.generate_key\\(\\s*(?:bit_length\\s*=\\s*)?128\\b|\\balgorithms\\.AES128\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "AES-128"
+      },
+      "description": "AES-128",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "edition": "unknown",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm",
+        "section": "Symmetric requirements"
+      }
+    },
+    {
+      "id": "py-sha256-kdf",
+      "surface": "py",
+      "kind": "call-site",
+      "severity": "yellow",
+      "weakness": "sha256-in-kdf",
+      "pattern": {
+        "source": "\\b(?:PBKDF2HMAC|HKDF|ConcatKDFHash|X963KDF)\\(\\s*algorithm\\s*=\\s*hashes\\.SHA256\\(\\)|\\bpbkdf2_hmac\\(\\s*['\"]sha256['\"]",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "SHA-256"
+      },
+      "description": "SHA-256 in a KDF",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "edition": "unknown",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm",
+        "section": "KDF requirements"
+      }
+    },
+    {
+      "id": "py-primitive",
+      "surface": "py",
+      "kind": "call-site",
+      "severity": "info",
+      "pattern": {
+        "source": "\\bhashlib\\.\\w+\\(|\\bhmac\\.new\\(|\\b(?:Cipher|AESGCM|ChaCha20Poly1305|Fernet|PBKDF2HMAC|HKDF)\\(|\\b(?:AES|DES3?|ChaCha20|PKCS1_OAEP)\\.new\\(|\\b\\w+\\.generate_private_key\\(|\\.sign\\(\\s*[\\w.]+,\\s*(?:padding|ec)\\.",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "primitive"
+      },
+      "description": "direct crypto primitive call",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "SEC-13 agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    }
+  ]
+}

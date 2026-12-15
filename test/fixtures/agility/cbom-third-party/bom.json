@@ -1,0 +1,21 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:640f6b9a-2b8e-4c34-9d63-0f5a1c2d3e4f",
+  "version": 1,
+  "metadata": {
+    "tools": [{ "vendor": "other-tool", "name": "some-other-scanner" }],
+    "component": { "type": "application", "name": "fixture-app" }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048-signing-key",
+      "cryptoAssetProperties": {
+        "assetType": "key",
+        "primitive": "signature",
+        "parameterSetIdentifier": "2048"
+      }
+    }
+  ]
+}

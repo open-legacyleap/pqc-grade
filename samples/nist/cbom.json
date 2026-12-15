@@ -1,0 +1,419 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:eab1c7c5-e609-5fd7-85f5-3f9cae13bbc8",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T15:44:03.137Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "pqcgrade",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "subject",
+      "name": "/Users/achalaggarwal/Code/element5/pqcgrade/test/fixtures/e2e-target"
+    },
+    "properties": [
+      {
+        "name": "pqcgrade:rule-data-version",
+        "value": "pqcgrade-rules-2 (derived from upstream rule pack 1.3; pqcgrade extension: Go crypto/mldsa ML-DSA coverage)"
+      },
+      {
+        "name": "pqcgrade:covered-languages",
+        "value": "go,java,js,py"
+      },
+      {
+        "name": "pqcgrade:uncovered-languages",
+        "value": "cpp"
+      },
+      {
+        "name": "pqcgrade:not-examined",
+        "value": "runtime TLS negotiation; HSM- or CDN-terminated crypto; compiled binaries; transitive dependency code; database and message-queue stored data; browser and client-side crypto; container and cloud provider configuration"
+      },
+      {
+        "name": "pqcgrade:files-scanned",
+        "value": "9/9"
+      },
+      {
+        "name": "pqcgrade:truncated",
+        "value": "false"
+      },
+      {
+        "name": "pqcgrade:pqc-snapshot-version",
+        "value": "pqcgrade-pqc-2026.12-2"
+      },
+      {
+        "name": "pqcgrade:inventory-note",
+        "value": "Static analysis only: an empty or partial inventory is not evidence that no cryptography is used."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256",
+      "name": "AES-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/auth/token.ts",
+            "line": 22,
+            "additionalContext": "pqcgrade:path_class=core"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdh-kex",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx/site.conf",
+            "line": 4,
+            "additionalContext": "pqcgrade:path_class=non-core"
+          },
+          {
+            "location": "deploy/nginx/site.conf",
+            "line": 5,
+            "additionalContext": "pqcgrade:path_class=non-core"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go/internal/tls/server.go",
+            "line": 4,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "go/internal/tls/server.go",
+            "line": 13,
+            "additionalContext": "pqcgrade:path_class=core"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/iv-weak-static-iv",
+      "name": "IV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/auth/token.ts",
+            "line": 22,
+            "additionalContext": "pqcgrade:path_class=core"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcgrade:weakness",
+          "value": "static-iv"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-kem-768",
+      "name": "ML-KEM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/kem/pq.ts",
+            "line": 2,
+            "additionalContext": "pqcgrade:path_class=non-core"
+          },
+          {
+            "location": "src/kem/pq.ts",
+            "line": 4,
+            "additionalContext": "pqcgrade:path_class=non-core"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcgrade:std_class",
+          "value": "fips"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/p-256",
+      "name": "P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go/internal/tls/server.go",
+            "line": 13,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "go/internal/tls/server.go",
+            "line": 20,
+            "additionalContext": "pqcgrade:path_class=core"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go/internal/tls/server.go",
+            "line": 7,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "go/internal/tls/server.go",
+            "line": 12,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "infra/kms.tf",
+            "line": 2,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "java/src/main/java/com/acme/TokenSigner.java",
+            "line": 6,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "py/app/login.py",
+            "line": 10,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "src/auth/token.ts",
+            "line": 6,
+            "additionalContext": "pqcgrade:path_class=core"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-sig",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/src/main/java/com/acme/TokenSigner.java",
+            "line": 11,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "src/auth/token.ts",
+            "line": 10,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "src/auth/token.ts",
+            "line": 14,
+            "additionalContext": "pqcgrade:path_class=core"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-1-weak-weak-digest-security-use",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/src/main/java/com/acme/TokenSigner.java",
+            "line": 16,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "py/app/login.py",
+            "line": 6,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "src/auth/token.ts",
+            "line": 18,
+            "additionalContext": "pqcgrade:path_class=core"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcgrade:weakness",
+          "value": "weak-digest-security-use"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-256-weak-sha256-in-signature",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/src/main/java/com/acme/TokenSigner.java",
+            "line": 11,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "src/auth/token.ts",
+            "line": 10,
+            "additionalContext": "pqcgrade:path_class=core"
+          },
+          {
+            "location": "src/auth/token.ts",
+            "line": 14,
+            "additionalContext": "pqcgrade:path_class=core"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcgrade:weakness",
+          "value": "sha256-in-signature"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/deploy-nginx-site-conf",
+      "name": "TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "cryptoRefArray": [
+            "crypto/algorithm/ecdh-kex"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx/site.conf",
+            "line": 4,
+            "additionalContext": "pqcgrade:path_class=non-core"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/npm/crypto-js@4.2.0",
+      "name": "crypto-js",
+      "version": "4.2.0",
+      "purl": "pkg:npm/crypto-js@4.2.0",
+      "properties": [
+        {
+          "name": "pqcgrade:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "pqcgrade:pqc_path",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/npm/peculiar-webcrypto@1.5.0",
+      "name": "@peculiar/webcrypto",
+      "version": "1.5.0",
+      "purl": "pkg:npm/%40peculiar/webcrypto@1.5.0",
+      "properties": [
+        {
+          "name": "pqcgrade:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "pqcgrade:pqc_path",
+          "value": "unknown"
+        }
+      ]
+    }
+  ]
+}

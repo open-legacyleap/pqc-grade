@@ -1,0 +1,30 @@
+name: publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm provenance (attestation)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+      - name: Install
+        run: npm ci
+      - name: Full release gate
+        # Cited data, edition pins, fixtures, brand grep, schema validation,
+        # determinism and package contents. Fails the publish on any problem —
+        # including any pinned standards edition marked unverified.
+        run: node scripts/release-gate.mjs
+      - name: Publish with provenance
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

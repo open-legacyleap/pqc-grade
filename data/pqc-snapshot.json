@@ -1,0 +1,229 @@
+{
+  "version": "pqcgrade-pqc-2026.12-2",
+  "generated_at": "2026-12-15T12:19:41.047Z",
+  "data_date": "2026-12-15",
+  "source": "Re-derived from primary release notes on 2026-12-15; not copied from any upstream table. Selection rule: the first release that exposes ML-KEM, ML-DSA, SLH-DSA, or a hybrid ML-KEM key-exchange group through the public API; single-algorithm classical libraries are recorded with no PQC version (pqc_min_version null). Libraries absent from this table resolve to unknown, never to ready. VERIFICATION LOG (2026-12-15): node 24.7.0 — nodejs.org v24.7.0 release notes list ML-KEM and ML-DSA in node:crypto; @noble/post-quantum 0.1.0 — npm registry: first release of 'public-key post-quantum cryptography'; liboqs-python 0.10.0 — release notes, wrapping liboqs 0.10.0 whose notes list ML-KEM/ML-DSA; github.com/cloudflare/circl 1.5.0 — release notes (1.4.0 introduced ML-KEM, 1.5.0 ML-DSA); go-stdlib 1.24 — go.dev/doc/go1.24 (crypto/mlkem package, X25519MLKEM768). EXCLUDED as unverifiable from this environment on 2026-12-15 (they resolve to unknown): pyca/cryptography, org.bouncycastle:bcprov-jdk18on, org.bouncycastle:bcpkix-jdk18on, jdk runtime, golang.org/x/crypto. Classical-only ('none') entries reflect the projects' documented API surfaces as of the data date.",
+  "entries": [
+    {
+      "ecosystem": "npm",
+      "package": "node",
+      "kind": "runtime",
+      "pqc_min_version": "24.7.0",
+      "algorithms": [
+        "ML-KEM",
+        "ML-DSA"
+      ],
+      "source_url": "https://nodejs.org/en/blog/release/v24.7.0",
+      "verified": "2026-12-15"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@noble/post-quantum",
+      "kind": "library",
+      "pqc_min_version": "0.1.0",
+      "algorithms": [
+        "ML-KEM",
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "source_url": "https://registry.npmjs.org/@noble/post-quantum",
+      "verified": "2026-12-15",
+      "latest_seen": "0.8.0",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "tweetnacl",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/dchest/tweetnacl-js",
+      "note": "classical-only as of data date",
+      "latest_seen": "1.0.3",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "elliptic",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/indutny/elliptic",
+      "note": "classical-only as of data date",
+      "latest_seen": "6.6.1",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "node-rsa",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://registry.npmjs.org/node-rsa",
+      "note": "classical-only as of data date",
+      "latest_seen": "2.1.0",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "node-forge",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/digitalbazaar/forge",
+      "note": "classical-only as of data date",
+      "latest_seen": "1.4.5",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "jsonwebtoken",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/auth0/node-jsonwebtoken",
+      "note": "classical-only as of data date",
+      "latest_seen": "9.0.3",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "liboqs-python",
+      "kind": "library",
+      "pqc_min_version": "0.10.0",
+      "algorithms": [
+        "ML-KEM",
+        "ML-DSA"
+      ],
+      "source_url": "https://github.com/open-quantum-safe/liboqs-python/releases/tag/0.10.0",
+      "verified": "2026-12-15",
+      "note": "wraps liboqs 0.10.0; ML-KEM/ML-DSA verified in the liboqs 0.10.0 release notes",
+      "latest_seen": "0.17.0",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "pyjwt",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/jpadilla/pyjwt",
+      "note": "classical-only as of data date",
+      "latest_seen": "2.15.1",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "rsa",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/sybrenstuvel/python-rsa",
+      "note": "classical-only as of data date",
+      "latest_seen": "4.9.1",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "ecdsa",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/tlsfuzzer/python-ecdsa",
+      "note": "classical-only as of data date",
+      "latest_seen": "0.19.2",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "pycrypto",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/dlitz/pycrypto",
+      "note": "classical-only as of data date; project discontinued",
+      "latest_seen": "2.6.1",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "pycryptodome",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/Legrandin/pycryptodome",
+      "note": "classical-only as of data date",
+      "latest_seen": "4.8.0",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "maven",
+      "package": "io.jsonwebtoken:jjwt",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/jwtk/jjwt",
+      "note": "classical-only as of data date",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "maven",
+      "package": "io.jsonwebtoken:jjwt-api",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/jwtk/jjwt",
+      "note": "classical-only as of data date",
+      "latest_seen": "0.12.6",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "maven",
+      "package": "com.auth0:java-jwt",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/auth0/java-jwt",
+      "note": "classical-only as of data date",
+      "latest_seen": "4.5.0",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "maven",
+      "package": "org.bouncycastle:bcprov-jdk15on",
+      "kind": "library",
+      "pqc_min_version": null,
+      "algorithms": [],
+      "source_url": "https://github.com/bcgit/bc-java",
+      "note": "legacy Java 5 line, discontinued; classical-only as of data date",
+      "latest_seen": "1.70",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "ecosystem": "go",
+      "package": "go-stdlib",
+      "kind": "runtime",
+      "pqc_min_version": "1.24",
+      "algorithms": [
+        "ML-KEM",
+        "X25519MLKEM768"
+      ],
+      "source_url": "https://go.dev/doc/go1.24",
+      "verified": "2026-12-15"
+    },
+    {
+      "ecosystem": "go",
+      "package": "github.com/cloudflare/circl",
+      "kind": "library",
+      "pqc_min_version": "1.5.0",
+      "algorithms": [
+        "ML-KEM",
+        "ML-DSA"
+      ],
+      "source_url": "https://github.com/cloudflare/circl/releases",
+      "verified": "2026-12-15",
+      "latest_seen": "1.6.5",
+      "last_checked": "2026-12-15"
+    }
+  ]
+}

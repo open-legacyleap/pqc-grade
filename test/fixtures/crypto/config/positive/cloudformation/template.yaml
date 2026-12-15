@@ -1,0 +1,16 @@
+# CloudFormation KMS fixture (PQC Grade scanner test data)
+# Exercises the IaC key-spec rules at regex level (proposal: v1 surfaces).
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
+  SigningKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: signing key (test fixture)
+      KeySpec: ECC_NIST_P256
+      KeyUsage: SIGN_VERIFY
+  DataKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: data key (test fixture)
+      KeySpec: RSA_2048
+      KeyUsage: ENCRYPT_DECRYPT

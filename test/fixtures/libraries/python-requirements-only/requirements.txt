@@ -1,0 +1,5 @@
+# PQC-relevant and non-crypto dependencies
+liboqs-python==0.10.0
+PyJWT==2.8.0
+rsa==4.9
+requests==2.31.0

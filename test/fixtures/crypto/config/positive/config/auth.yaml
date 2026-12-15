@@ -1,0 +1,2 @@
+jwt:
+  algorithm: RS256

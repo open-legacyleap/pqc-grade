@@ -1,0 +1,5 @@
+# legacy bastion
+KexAlgorithms curve25519-sha256,diffie-hellman-group1-sha1
+HostKeyAlgorithms ssh-rsa,ssh-ed25519
+HostKey /etc/ssh/ssh_host_rsa_key
+Ciphers aes256-ctr,3des-cbc

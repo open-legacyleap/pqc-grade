@@ -1,0 +1,932 @@
+{
+  "tool": {
+    "name": "pqcgrade",
+    "version": "0.1.0"
+  },
+  "scanTime": "2026-12-15T15:44:03.137Z",
+  "target": "/Users/achalaggarwal/Code/element5/pqcgrade/test/fixtures/e2e-target",
+  "profile": "nist",
+  "standards": {
+    "version": "2026-12-15",
+    "editions": [
+      {
+        "id": "ir-8547",
+        "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",
+        "edition": "October 2026",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "note": "Final; approved by the NIST Editorial Review Board on 2026-10-21. PDF retrieved and checked on 2026-12-15. Resolves the proposal open question: IR 8547 is final and the upstream '2026-10' cite is correct."
+      },
+      {
+        "id": "fips-186-5",
+        "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+        "edition": "February 3, 2023",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.186-5",
+        "note": "Final; supersedes FIPS 186-4. Covers DSA, ECDSA, RSA and EdDSA. Does not cover ML-DSA or SLH-DSA (those are FIPS 204 and FIPS 205). PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "fips-203",
+        "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)",
+        "edition": "August 13, 2024",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.203",
+        "note": "Final. PDF cover checked on 2026-12-15."
+      },
+      {
+        "id": "fips-204",
+        "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)",
+        "edition": "August 13, 2024",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.204",
+        "note": "Final. PDF cover checked on 2026-12-15."
+      },
+      {
+        "id": "fips-205",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+        "edition": "August 13, 2024",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.205",
+        "note": "Final. PDF cover checked on 2026-12-15."
+      },
+      {
+        "id": "sp-800-208",
+        "title": "NIST SP 800-208: Recommendation for Stateful Hash-Based Signature Schemes",
+        "edition": "October 2020",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-208",
+        "note": "Final. Covers LMS/HSS and XMSS/XMSS-MT. PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "sp-800-131a-r2",
+        "title": "NIST SP 800-131A Rev. 2: Transitions, Recommendation for Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+        "edition": "March 2019",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "note": "Final. Table 1 (symmetric approval status), Table 2 (digital signature key lengths), SHA-1 provisions. PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "sp-800-38a",
+        "title": "NIST SP 800-38A: Recommendation for Block Cipher Modes of Operation",
+        "edition": "December 2001",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "note": "Section 6.1 (ECB should not be used where the fixed-block property is undesirable), Section 6.2 (CBC IV must be unpredictable), Section 6.5 (CTR counters must be distinct). PDF retrieved and checked on 2026-12-15."
+      },
+      {
+        "id": "rfc-6151",
+        "title": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
+        "edition": "March 2011",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc6151",
+        "note": "Informational; Turner and Chen. Updates RFC 1321 security considerations. Header checked on 2026-12-15."
+      },
+      {
+        "id": "rfc-7465",
+        "title": "RFC 7465: Prohibiting RC4 Cipher Suites",
+        "edition": "February 2015",
+        "verification": "verified",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc7465",
+        "note": "Standards Track; Popov. Section 2 changes TLS to prohibit RC4. Header checked on 2026-12-15."
+      },
+      {
+        "id": "cnsa-2-0",
+        "title": "NSA CNSA 2.0 advisory (Commercial National Security Algorithm Suite and Quantum Computing FAQ)",
+        "edition": "CNSA 2.0 FAQ v2.2 (October 2026)",
+        "verification": "unverified",
+        "retrieved": "2026-12-15",
+        "url": "https://media.defense.gov/",
+        "note": "Edition per secondary sourcing: the upstream reference's source note (1.1.0-nsa-source-note.md, 5 Dec 2026) attributes 'CNSA 2.0 FAQ v2.2 (Oct 2026)'. PRIMARY SOURCE NOT VERIFIED: media.defense.gov and www.nsa.gov return HTTP 403 from this environment (as they did for the upstream build environment), and the Internet Archive holds no snapshots. The release gate fails while this pin is unverified; verify against the primary FAQ before the first release. Do not treat the edition as confirmed."
+      }
+    ],
+    "snapshot": {
+      "version": "pqcgrade-pqc-2026.12-2",
+      "date": "2026-12-15",
+      "stale": false
+    }
+  },
+  "coverage": {
+    "filesTotal": 9,
+    "filesScanned": 9,
+    "skipped": [],
+    "scopeLimited": false,
+    "unreadCandidates": 0,
+    "detectedLanguages": [
+      {
+        "language": "cpp",
+        "fileCount": 1
+      },
+      {
+        "language": "go",
+        "fileCount": 1
+      },
+      {
+        "language": "java",
+        "fileCount": 1
+      },
+      {
+        "language": "js",
+        "fileCount": 3
+      },
+      {
+        "language": "py",
+        "fileCount": 1
+      }
+    ],
+    "uncoveredLanguages": [
+      {
+        "language": "cpp",
+        "fileCount": 1
+      }
+    ],
+    "notExamined": [
+      "runtime TLS negotiation",
+      "HSM- or CDN-terminated crypto",
+      "compiled binaries",
+      "transitive dependency code",
+      "database and message-queue stored data",
+      "browser and client-side crypto",
+      "container and cloud provider configuration"
+    ]
+  },
+  "findings": [
+    {
+      "id": "java-sha1|java/src/main/java/com/acme/TokenSigner.java|16|SHA-1",
+      "rule": "java-sha1",
+      "kind": "call-site",
+      "algorithm": "SHA-1",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "java/src/main/java/com/acme/TokenSigner.java",
+      "line": 16,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "red",
+      "weakness": "weak-digest-security-use",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8, note 4"
+      }
+    },
+    {
+      "id": "py-sha1|py/app/login.py|6|SHA-1",
+      "rule": "py-sha1",
+      "kind": "call-site",
+      "algorithm": "SHA-1",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "py/app/login.py",
+      "line": 6,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "red",
+      "weakness": "weak-digest-security-use",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8, note 4"
+      }
+    },
+    {
+      "id": "js-sha1|src/auth/token.ts|18|SHA-1",
+      "rule": "js-sha1",
+      "kind": "call-site",
+      "algorithm": "SHA-1",
+      "use": "unclassified",
+      "family": "hash",
+      "file": "src/auth/token.ts",
+      "line": 18,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "red",
+      "weakness": "weak-digest-security-use",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8, note 4"
+      }
+    },
+    {
+      "id": "js-static-iv|src/auth/token.ts|22|IV",
+      "rule": "js-static-iv",
+      "kind": "call-site",
+      "algorithm": "IV",
+      "use": "unclassified",
+      "family": "other",
+      "file": "src/auth/token.ts",
+      "line": 22,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "red",
+      "weakness": "static-iv",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Sections 6.2 and 6.5"
+      }
+    },
+    {
+      "id": "inv-aes-256|src/auth/token.ts|22|AES-256",
+      "rule": "inv-aes-256",
+      "kind": "inventory",
+      "algorithm": "AES-256",
+      "keySizeBits": 256,
+      "use": "unclassified",
+      "family": "block-cipher",
+      "file": "src/auth/token.ts",
+      "line": 22,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "severity": "info",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 6"
+      }
+    },
+    {
+      "id": "go-import-classical|go/internal/tls/server.go|4|ECDSA",
+      "rule": "go-import-classical",
+      "kind": "import",
+      "algorithm": "ECDSA",
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "file": "go/internal/tls/server.go",
+      "line": 4,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "go-import-classical|go/internal/tls/server.go|7|RSA",
+      "rule": "go-import-classical",
+      "kind": "import",
+      "algorithm": "RSA",
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "file": "go/internal/tls/server.go",
+      "line": 7,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "go-classical|go/internal/tls/server.go|12|RSA",
+      "rule": "go-classical",
+      "kind": "call-site",
+      "algorithm": "RSA",
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "file": "go/internal/tls/server.go",
+      "line": 12,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "go-classical|go/internal/tls/server.go|13|ECDSA",
+      "rule": "go-classical",
+      "kind": "call-site",
+      "algorithm": "ECDSA",
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "file": "go/internal/tls/server.go",
+      "line": 13,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "iac-key-spec|infra/kms.tf|2|RSA",
+      "rule": "iac-key-spec",
+      "kind": "iac-key-spec",
+      "algorithm": "RSA",
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "file": "infra/kms.tf",
+      "line": 2,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "java-keypair|java/src/main/java/com/acme/TokenSigner.java|6|RSA",
+      "rule": "java-keypair",
+      "kind": "call-site",
+      "algorithm": "RSA",
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "file": "java/src/main/java/com/acme/TokenSigner.java",
+      "line": 6,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "java-signature|java/src/main/java/com/acme/TokenSigner.java|11|RSA",
+      "rule": "java-signature",
+      "kind": "call-site",
+      "algorithm": "RSA",
+      "use": "signature",
+      "family": "classical-asymmetric",
+      "file": "java/src/main/java/com/acme/TokenSigner.java",
+      "line": 11,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2"
+      }
+    },
+    {
+      "id": "py-keypair|py/app/login.py|10|RSA",
+      "rule": "py-keypair",
+      "kind": "call-site",
+      "algorithm": "RSA",
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "file": "py/app/login.py",
+      "line": 10,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "js-keypair|src/auth/token.ts|6|RSA",
+      "rule": "js-keypair",
+      "kind": "call-site",
+      "algorithm": "RSA",
+      "use": "unclassified",
+      "family": "classical-asymmetric",
+      "file": "src/auth/token.ts",
+      "line": 6,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "jwt-asym-alg|src/auth/token.ts|10|RSA",
+      "rule": "jwt-asym-alg",
+      "kind": "jwt-alg",
+      "algorithm": "RSA",
+      "use": "signature",
+      "family": "classical-asymmetric",
+      "file": "src/auth/token.ts",
+      "line": 10,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2"
+      }
+    },
+    {
+      "id": "jwt-asym-alg|src/auth/token.ts|14|RSA",
+      "rule": "jwt-asym-alg",
+      "kind": "jwt-alg",
+      "algorithm": "RSA",
+      "use": "signature",
+      "family": "classical-asymmetric",
+      "file": "src/auth/token.ts",
+      "line": 14,
+      "pathClass": {
+        "value": "core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2"
+      }
+    },
+    {
+      "id": "tls-groups|deploy/nginx/site.conf|4|ECDH",
+      "rule": "tls-groups",
+      "kind": "tls-config",
+      "algorithm": "ECDH",
+      "use": "key-exchange",
+      "family": "classical-asymmetric",
+      "file": "deploy/nginx/site.conf",
+      "line": 4,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 4"
+      }
+    },
+    {
+      "id": "tls-ciphers-kex|deploy/nginx/site.conf|5|ECDH",
+      "rule": "tls-ciphers-kex",
+      "kind": "tls-config",
+      "algorithm": "ECDH",
+      "use": "key-exchange",
+      "family": "classical-asymmetric",
+      "file": "deploy/nginx/site.conf",
+      "line": 5,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 4"
+      }
+    },
+    {
+      "id": "js-pqc|src/kem/pq.ts|2|ML-KEM",
+      "rule": "js-pqc",
+      "kind": "pqc-use",
+      "algorithm": "ML-KEM",
+      "paramSet": "ML-KEM-768",
+      "token": "ml_kem768",
+      "stdClass": "fips",
+      "use": "unclassified",
+      "family": "pqc-kem",
+      "file": "src/kem/pq.ts",
+      "line": 2,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "js-pqc|src/kem/pq.ts|4|ML-KEM",
+      "rule": "js-pqc",
+      "kind": "pqc-use",
+      "algorithm": "ML-KEM",
+      "paramSet": "ML-KEM-768",
+      "token": "ml_kem768",
+      "stdClass": "fips",
+      "use": "unclassified",
+      "family": "pqc-kem",
+      "file": "src/kem/pq.ts",
+      "line": 4,
+      "pathClass": {
+        "value": "non-core",
+        "basis": "estimated"
+      },
+      "basis": "estimated",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    }
+  ],
+  "suppressed": {
+    "total": 0,
+    "matches": []
+  },
+  "hybridCredits": [],
+  "inventory": [
+    {
+      "algorithm": "RSA",
+      "family": "classical-asymmetric",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 3,
+        "unclassified": 6
+      },
+      "countsByPathClass": {
+        "core": 9,
+        "non-core": 0,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": true,
+      "status": {
+        "status": "Quantum-vulnerable. Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 2 and Table 4",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 186"
+    },
+    {
+      "algorithm": "SHA-1",
+      "family": "hash",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 3
+      },
+      "countsByPathClass": {
+        "core": 3,
+        "non-core": 0,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "status": {
+        "status": "Deprecated for all remaining technical applications; disallowed in FIPS-validated cryptographic modules after 2030.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 8, note 4",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 180"
+    },
+    {
+      "algorithm": "SHA-256",
+      "family": "hash",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 3
+      },
+      "countsByPathClass": {
+        "core": 3,
+        "non-core": 0,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "status": {
+        "status": "Approved. Collision category 2; preimage category 5.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 8",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 180 (SHA-2)"
+    },
+    {
+      "algorithm": "ECDH",
+      "family": "classical-asymmetric",
+      "countsByUse": {
+        "key-exchange": 2,
+        "signature": 0,
+        "unclassified": 0
+      },
+      "countsByPathClass": {
+        "core": 0,
+        "non-core": 2,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": true,
+      "status": {
+        "status": "Quantum-vulnerable. Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 4",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "SP 800-56A"
+    },
+    {
+      "algorithm": "ECDSA",
+      "family": "classical-asymmetric",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 2
+      },
+      "countsByPathClass": {
+        "core": 2,
+        "non-core": 0,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": true,
+      "status": {
+        "status": "Quantum-vulnerable. Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 2",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 186"
+    },
+    {
+      "algorithm": "ML-KEM",
+      "family": "pqc-kem",
+      "paramSet": "ML-KEM-768",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 2
+      },
+      "countsByPathClass": {
+        "core": 0,
+        "non-core": 2,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "status": {
+        "status": "Approved. ML-KEM-768 is the recommended default parameter set; ML-KEM-512 (category 1) and ML-KEM-1024 (category 5) are permitted.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 5",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 203"
+    },
+    {
+      "algorithm": "P-256",
+      "family": "classical-asymmetric",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 2
+      },
+      "countsByPathClass": {
+        "core": 2,
+        "non-core": 0,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": true,
+      "statusNote": "no status recorded for this algorithm under the profile"
+    },
+    {
+      "algorithm": "AES-256",
+      "family": "block-cipher",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 1
+      },
+      "countsByPathClass": {
+        "core": 1,
+        "non-core": 0,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "status": {
+        "status": "Approved. AES-128 is category 1, AES-192 category 3, AES-256 category 5.",
+        "citation": {
+          "document": "NIST IR 8547",
+          "section": "Table 6",
+          "edition": "October 2026",
+          "retrieved": "2026-12-15",
+          "url": "https://doi.org/10.6028/NIST.IR.8547"
+        }
+      },
+      "standardClass": "FIPS 197"
+    },
+    {
+      "algorithm": "IV",
+      "family": "other",
+      "countsByUse": {
+        "key-exchange": 0,
+        "signature": 0,
+        "unclassified": 1
+      },
+      "countsByPathClass": {
+        "core": 1,
+        "non-core": 0,
+        "test": 0,
+        "fixture": 0,
+        "vendored": 0,
+        "example": 0
+      },
+      "quantumVulnerable": false,
+      "statusNote": "no status recorded for this algorithm under the profile"
+    }
+  ],
+  "libraries": [
+    {
+      "ecosystem": "npm",
+      "name": "@peculiar/webcrypto",
+      "version": "1.5.0",
+      "crypto": true,
+      "kind": "library",
+      "pqcPath": "unknown"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "crypto-js",
+      "version": "4.2.0",
+      "crypto": true,
+      "kind": "library",
+      "pqcPath": "unknown"
+    }
+  ],
+  "agility": {
+    "callSiteFiles": 5,
+    "coreCallSiteFiles": 4,
+    "configSelectedAlgorithms": false,
+    "configEvidence": [],
+    "libraryPaths": [
+      {
+        "name": "@peculiar/webcrypto",
+        "pqcPath": "unknown"
+      },
+      {
+        "name": "crypto-js",
+        "pqcPath": "unknown"
+      }
+    ],
+    "cbomPresent": false,
+    "cbomFiles": []
+  },
+  "grades": {
+    "sec11Exposure": 1,
+    "sec12Strength": {
+      "red": 4,
+      "yellow": 0,
+      "grade": null
+    },
+    "sec13Agility": 1
+  },
+  "verdict": {
+    "verdict": "in-transition",
+    "ranked": true,
+    "reason": "coverage-gap; classical-remains",
+    "confidence": "low",
+    "basis": "estimated"
+  },
+  "score": {
+    "value": 33,
+    "capped": false,
+    "uncapped": 33,
+    "weights": {
+      "sec11": 1,
+      "sec12": 1,
+      "sec13": 1
+    },
+    "basis": "estimated"
+  }
+}

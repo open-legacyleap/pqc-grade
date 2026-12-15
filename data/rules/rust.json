@@ -1,0 +1,261 @@
+{
+  "description": "PQC Grade detection rules for the rust surface. Ported from the upstream rule pack 1.3 with citations added per row; patterns are unchanged except that the global flag is dropped (the engine matches per line). See THIRD_PARTY.md.",
+  "rules": [
+    {
+      "id": "rs-classical",
+      "surface": "rust",
+      "kind": "call-site",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\b(Rsa)(?:PrivateKey|PublicKey)::(?:new|from_pkcs\\d_\\w+)\\(|\\bsignature::(RSA|ECDSA|ED25519)_\\w+|\\bagreement::(X25519|ECDH_P256|ECDH_P384)\\b|\\b(Rsa|Ecdsa|Ed25519)KeyPair::",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "normalize": "asym"
+      },
+      "use": {
+        "from": "full-match",
+        "cases": [
+          [
+            "signature::",
+            "signature"
+          ],
+          [
+            "agreement::",
+            "key-exchange"
+          ]
+        ],
+        "default": "unclassified"
+      },
+      "description": "Rust classical asymmetric primitive (rsa / ring)",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "rs-import-classical",
+      "surface": "rust",
+      "kind": "import",
+      "severity": "quantum",
+      "pattern": {
+        "source": "^\\s*use\\s+(rsa|p256|p384|ed25519_dalek|x25519_dalek)::",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "capture",
+        "group": 1,
+        "map": {
+          "rsa": "RSA",
+          "p256": "ECDSA",
+          "p384": "ECDSA",
+          "ed25519_dalek": "Ed25519",
+          "x25519_dalek": "X25519"
+        },
+        "default": "EC"
+      },
+      "description": "single-algorithm classical crate import",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "rs-pqc",
+      "surface": "rust",
+      "kind": "pqc-use",
+      "severity": "pqc",
+      "pattern": {
+        "source": "^\\s*use\\s+(ml_kem|ml_dsa|slh_dsa|pqcrypto_\\w+)::|\\b(MlKem\\d+|MlDsa\\d+)\\b|\\boqs::(?:kem|sig)::Algorithm::(\\w+)",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "normalize": "pqc"
+      },
+      "description": "Rust post-quantum crate",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "rs-short-rsa",
+      "surface": "rust",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "short-rsa",
+      "pattern": {
+        "source": "\\bRsaPrivateKey::new\\([^,]+,\\s*((?:384|512|768|1024|1536))\\s*\\)",
+        "flags": ""
+      },
+      "algorithm": {
+        "prefix": "RSA-",
+        "from": "capture",
+        "group": 1
+      },
+      "description": "RSA key below 2048 bits",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "section": "Table 2"
+      }
+    },
+    {
+      "id": "rs-md5",
+      "surface": "rust",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "weak-digest-security-use",
+      "pattern": {
+        "source": "\\bmd5::compute\\(|\\bMd5::(?:new|digest)\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "MD5"
+      },
+      "context": "security",
+      "description": "MD5 digest",
+      "citation": {
+        "document": "RFC 6151",
+        "edition": "March 2011",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc6151",
+        "section": "Security considerations"
+      }
+    },
+    {
+      "id": "rs-sha1",
+      "surface": "rust",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "weak-digest-security-use",
+      "pattern": {
+        "source": "\\bSha1::(?:new|digest)\\(|\\bdigest::SHA1_FOR_LEGACY_USE_ONLY\\b",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "SHA-1"
+      },
+      "context": "security",
+      "description": "SHA-1 digest",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8, note 4"
+      }
+    },
+    {
+      "id": "rs-weak-cipher",
+      "surface": "rust",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "legacy-cipher",
+      "pattern": {
+        "source": "\\b(Des|TdesEde3|Rc4)::new",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "capture",
+        "group": 1,
+        "cases": [
+          [
+            "Tdes",
+            "3DES"
+          ],
+          [
+            "Rc4",
+            "RC4"
+          ]
+        ],
+        "default": "DES"
+      },
+      "description": "DES / 3DES / RC4 cipher",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "section": "Table 1"
+      }
+    },
+    {
+      "id": "rs-ecb",
+      "surface": "rust",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "ecb-mode",
+      "pattern": {
+        "source": "\\becb::(?:Encryptor|Decryptor)\\b",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "AES-ECB"
+      },
+      "description": "ECB mode",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Section 6.1"
+      }
+    },
+    {
+      "id": "rs-aes128",
+      "surface": "rust",
+      "kind": "call-site",
+      "severity": "yellow",
+      "weakness": "aes-128",
+      "pattern": {
+        "source": "\\bAes128(?:Gcm)?::new|\\baead::AES_128_GCM\\b",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "AES-128"
+      },
+      "description": "AES-128",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "edition": "unknown",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm",
+        "section": "Symmetric requirements"
+      }
+    },
+    {
+      "id": "rs-primitive",
+      "surface": "rust",
+      "kind": "call-site",
+      "severity": "info",
+      "pattern": {
+        "source": "\\b(?:Aes\\d+Gcm|ChaCha20Poly1305|Sha\\d+|Hmac::<\\w+>|RsaPrivateKey|SigningKey|EncodingKey)::\\w+|\\bring::(?:aead|digest|hmac|signature|agreement|pbkdf2)::",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "primitive"
+      },
+      "description": "direct crypto primitive call",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "SEC-13 agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    }
+  ]
+}

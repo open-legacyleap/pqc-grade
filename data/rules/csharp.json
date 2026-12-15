@@ -1,0 +1,284 @@
+{
+  "description": "PQC Grade detection rules for the csharp surface. Ported from the upstream rule pack 1.3 with citations added per row; patterns are unchanged except that the global flag is dropped (the engine matches per line). See THIRD_PARTY.md.",
+  "rules": [
+    {
+      "id": "cs-classical",
+      "surface": "csharp",
+      "kind": "call-site",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\b(RSA|ECDsa|ECDiffieHellman|DSA)\\.Create\\(|\\bnew\\s+(RSA|DSA|ECDsa|ECDiffieHellman)(?:CryptoServiceProvider|Cng|OpenSsl)\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "normalize": "asym"
+      },
+      "use": {
+        "from": "full-match",
+        "cases": [
+          [
+            "ECDiffieHellman",
+            "key-exchange"
+          ],
+          [
+            "ECDsa|DSA",
+            "signature"
+          ]
+        ],
+        "default": "unclassified"
+      },
+      "description": ".NET classical asymmetric primitive",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "cs-jwt",
+      "surface": "csharp",
+      "kind": "jwt-alg",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\bSecurityAlgorithms\\.(RsaSha\\d+|RsaSsaPssSha\\d+|EcdsaSha\\d+)\\b",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "capture",
+        "group": 1,
+        "cases": [
+          [
+            "ecdsa",
+            "ECDSA"
+          ]
+        ],
+        "default": "RSA"
+      },
+      "use": {
+        "literal": "signature"
+      },
+      "description": "Microsoft.IdentityModel signing algorithm",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2"
+      }
+    },
+    {
+      "id": "cs-pqc",
+      "surface": "csharp",
+      "kind": "pqc-use",
+      "severity": "pqc",
+      "pattern": {
+        "source": "\\b(MLKem|MLDsa|SlhDsa|CompositeMLDsa)\\.\\w+\\(|\\b(MLKem|MLDsa|SlhDsa)Algorithm\\.\\w+",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "normalize": "pqc"
+      },
+      "description": ".NET 10 post-quantum primitive",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "cs-short-rsa",
+      "surface": "csharp",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "short-rsa",
+      "pattern": {
+        "source": "\\b(?:RSA\\.Create|new\\s+RSACryptoServiceProvider)\\(\\s*((?:384|512|768|1024|1536))\\s*\\)|\\bKeySize\\s*=\\s*((?:384|512|768|1024|1536))\\b",
+        "flags": ""
+      },
+      "algorithm": {
+        "prefix": "RSA-",
+        "from": "first-capture"
+      },
+      "description": "RSA key below 2048 bits",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "section": "Table 2"
+      }
+    },
+    {
+      "id": "cs-md5",
+      "surface": "csharp",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "weak-digest-security-use",
+      "pattern": {
+        "source": "\\bMD5\\.(?:Create|HashData)\\(|\\bnew\\s+MD5CryptoServiceProvider\\(|\\bHashAlgorithmName\\.MD5\\b",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "MD5"
+      },
+      "context": "security",
+      "description": "MD5 digest",
+      "citation": {
+        "document": "RFC 6151",
+        "edition": "March 2011",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc6151",
+        "section": "Security considerations"
+      }
+    },
+    {
+      "id": "cs-sha1",
+      "surface": "csharp",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "weak-digest-security-use",
+      "pattern": {
+        "source": "\\bSHA1\\.(?:Create|HashData)\\(|\\bnew\\s+SHA1(?:Managed|CryptoServiceProvider)\\(|\\bHashAlgorithmName\\.SHA1\\b|\\bnew\\s+HMACSHA1\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "SHA-1"
+      },
+      "context": "security",
+      "description": "SHA-1 digest",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8, note 4"
+      }
+    },
+    {
+      "id": "cs-weak-cipher",
+      "surface": "csharp",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "legacy-cipher",
+      "pattern": {
+        "source": "\\b(TripleDES|DES|RC2)\\.Create\\(|\\bnew\\s+(TripleDES|DES|RC2)CryptoServiceProvider\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "capture",
+        "group": 1,
+        "cases": [
+          [
+            "triple",
+            "3DES"
+          ],
+          [
+            "rc2",
+            "RC2"
+          ]
+        ],
+        "default": "DES"
+      },
+      "description": "DES / 3DES / RC2 cipher",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "section": "Table 1"
+      }
+    },
+    {
+      "id": "cs-ecb",
+      "surface": "csharp",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "ecb-mode",
+      "pattern": {
+        "source": "\\bCipherMode\\.ECB\\b|\\.EncryptEcb\\(|\\.DecryptEcb\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "AES-ECB"
+      },
+      "description": "ECB mode",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Section 6.1"
+      }
+    },
+    {
+      "id": "cs-static-iv",
+      "surface": "csharp",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "static-iv",
+      "pattern": {
+        "source": "\\.IV\\s*=\\s*(?:new\\s+byte\\s*\\[\\s*\\d*\\s*\\]\\s*\\{|Encoding\\.\\w+\\.GetBytes\\(\\s*\")|\\b(?:iv|IV|nonce)\\s*=\\s*(?:new\\s+byte\\s*\\[\\s*\\]\\s*\\{|Encoding\\.\\w+\\.GetBytes\\(\\s*\")",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "IV"
+      },
+      "description": "IV/nonce from a literal",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Sections 6.2 and 6.5"
+      }
+    },
+    {
+      "id": "cs-aes128",
+      "surface": "csharp",
+      "kind": "call-site",
+      "severity": "yellow",
+      "weakness": "aes-128",
+      "pattern": {
+        "source": "\\b(?:aes|Aes|rijndael|Rijndael)\\w*\\.KeySize\\s*=\\s*128\\b",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "AES-128"
+      },
+      "description": "AES-128",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "edition": "unknown",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm",
+        "section": "Symmetric requirements"
+      }
+    },
+    {
+      "id": "cs-primitive",
+      "surface": "csharp",
+      "kind": "call-site",
+      "severity": "info",
+      "pattern": {
+        "source": "\\b(?:Aes|AesGcm|RSA|ECDsa|ECDiffieHellman|SHA256|SHA384|SHA512|HMACSHA256|Rijndael|TripleDES|MD5|SHA1|MLKem|MLDsa)\\.Create\\(|\\bnew\\s+(?:AesManaged|AesGcm|RijndaelManaged|HMACSHA\\d+|SHA\\d+Managed|Rfc2898DeriveBytes|RSACryptoServiceProvider)\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "primitive"
+      },
+      "description": "direct crypto primitive call",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "SEC-13 agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    }
+  ]
+}

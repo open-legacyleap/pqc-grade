@@ -1,0 +1,31 @@
+{
+  "version": "pqcgrade-language-gates-1",
+  "checkedAt": "2026-12-15",
+  "fixtureCorpus": "test/fixtures/crypto (ported upstream fixtures; key fixtures regenerated)",
+  "languages": {
+    "csharp": {
+      "passed": true,
+      "details": "positive fixture yielded 3 classical findings; negative fixture clean"
+    },
+    "go": {
+      "passed": true,
+      "details": "positive fixture yielded 5 classical findings; negative fixture clean"
+    },
+    "java": {
+      "passed": true,
+      "details": "positive fixture yielded 3 classical findings; negative fixture clean"
+    },
+    "js": {
+      "passed": true,
+      "details": "positive fixture yielded 4 classical findings; negative fixture clean"
+    },
+    "py": {
+      "passed": true,
+      "details": "positive fixture yielded 3 classical findings; negative fixture clean"
+    },
+    "rust": {
+      "passed": true,
+      "details": "positive fixture yielded 2 classical findings; negative fixture clean"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="346" height="20" role="img" aria-labelledby="badge-title badge-desc">
+  <title id="badge-title">PQC Grade: in-transition (CNSA 2.0) — December 2026</title>
+  <desc id="badge-desc">Verdict in-transition under the CNSA 2.0 profile, scanned December 2026. coverage is limited to scanned source (9 of 9 candidate files scanned); uncovered languages: cpp. This verdict is for scanned source only.</desc>
+  <rect width="76" height="20" fill="#444d56"/>
+  <rect x="76" width="101" height="20" fill="#f9a825"/>
+  <rect x="177" width="169" height="20" fill="#444d56"/>
+  <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11">
+    <text x="38" y="14">PQC grade</text>
+    <text x="126.5" y="14">in-transition</text>
+    <text x="261.5" y="14">CNSA 2.0 · December 2026</text>
+  </g>
+</svg>

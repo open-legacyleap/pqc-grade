@@ -1,0 +1,46 @@
+{
+  "name": "pqcgrade",
+  "version": "0.1.0",
+  "description": "Static, offline PQC-readiness scanner: inventories cryptography in a codebase and states a readiness verdict with evidence.",
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "cryptography",
+    "security",
+    "static-analysis",
+    "cyclonedx",
+    "cbom"
+  ],
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "pqcgrade": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "types": "./dist/cli.d.ts",
+  "files": [
+    "dist",
+    "data",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "THIRD_PARTY.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "build:test": "tsc -p tsconfig.test.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "pretest": "npm run build:test",
+    "test": "node scripts/run-tests.mjs dist-test/test",
+    "release-check": "node scripts/release-check.mjs",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "typescript": "^7.0.2"
+  }
+}

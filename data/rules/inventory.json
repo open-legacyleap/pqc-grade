@@ -1,0 +1,209 @@
+{
+  "description": "Inventory-only rules: strong primitives the pack does not grade. A match feeds the inventory and the CBOM; it never enters a SEC-11/12/13 count, grade, status, suppression or evidence ordering.",
+  "rules": [
+    {
+      "id": "inv-aes-256",
+      "algorithm": "AES-256",
+      "primitive": "block-cipher",
+      "key_bits": 256,
+      "pattern": {
+        "source": "\\bAES[-_ ]?256\\b|\\baes-?256-(?:gcm|cbc|ctr|ccm)\\b|\\bAes256\\w*",
+        "flags": "i"
+      },
+      "description": "inventory-only: AES-256",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 6"
+      }
+    },
+    {
+      "id": "inv-aes-192",
+      "algorithm": "AES-192",
+      "primitive": "block-cipher",
+      "key_bits": 192,
+      "pattern": {
+        "source": "\\bAES[-_ ]?192\\b|\\baes-?192-(?:gcm|cbc|ctr|ccm)\\b|\\bAes192\\w*",
+        "flags": "i"
+      },
+      "description": "inventory-only: AES-192",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 6"
+      }
+    },
+    {
+      "id": "inv-chacha20-poly1305",
+      "algorithm": "ChaCha20-Poly1305",
+      "primitive": "ae",
+      "pattern": {
+        "source": "chacha20[-_]?poly1305",
+        "flags": "i"
+      },
+      "description": "inventory-only: ChaCha20-Poly1305",
+      "citation": {
+        "document": "RFC 8439",
+        "section": "Section 2",
+        "edition": "June 2018",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc8439"
+      }
+    },
+    {
+      "id": "inv-sha-384",
+      "algorithm": "SHA-384",
+      "primitive": "hash",
+      "pattern": {
+        "source": "\\bSHA[-_]?384\\b",
+        "flags": "i"
+      },
+      "description": "inventory-only: SHA-384",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha-512",
+      "algorithm": "SHA-512",
+      "primitive": "hash",
+      "pattern": {
+        "source": "\\bSHA[-_]?512\\b",
+        "flags": "i"
+      },
+      "description": "inventory-only: SHA-512",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-sha3",
+      "algorithm": "SHA-3",
+      "primitive": "hash",
+      "pattern": {
+        "source": "\\bSHA[-_]?3(?:[-_]?(?:224|256|384|512))?\\b",
+        "flags": "i"
+      },
+      "description": "inventory-only: SHA-3",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8"
+      }
+    },
+    {
+      "id": "inv-hmac",
+      "algorithm": "HMAC",
+      "primitive": "mac",
+      "pattern": {
+        "source": "\\b(?:createHmac|hash_hmac)\\b|\\bhmac\\.(?:new|New)\\(|\\bHmac[A-Z]\\w*|\\bHMAC(?:SHA\\d+)?\\b",
+        "flags": ""
+      },
+      "description": "inventory-only: HMAC",
+      "citation": {
+        "document": "RFC 2104",
+        "section": "Section 1",
+        "edition": "February 1997",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc2104"
+      }
+    },
+    {
+      "id": "inv-hkdf",
+      "algorithm": "HKDF",
+      "primitive": "kdf",
+      "pattern": {
+        "source": "\\bhkdf\\w*",
+        "flags": "i"
+      },
+      "description": "inventory-only: HKDF",
+      "citation": {
+        "document": "RFC 5869",
+        "section": "Section 2",
+        "edition": "May 2010",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc5869"
+      }
+    },
+    {
+      "id": "inv-pbkdf2",
+      "algorithm": "PBKDF2",
+      "primitive": "kdf",
+      "pattern": {
+        "source": "\\bpbkdf2\\w*",
+        "flags": "i"
+      },
+      "description": "inventory-only: PBKDF2",
+      "citation": {
+        "document": "RFC 8018",
+        "section": "Section 5.2",
+        "edition": "January 2017",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc8018"
+      }
+    },
+    {
+      "id": "inv-argon2",
+      "algorithm": "Argon2",
+      "primitive": "kdf",
+      "pattern": {
+        "source": "(?<![A-Za-z0-9])argon2(?:id|i|d)?(?![A-Za-z0-9])",
+        "flags": "i"
+      },
+      "description": "inventory-only: Argon2",
+      "citation": {
+        "document": "RFC 9106",
+        "section": "Section 4",
+        "edition": "September 2021",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc9106"
+      }
+    },
+    {
+      "id": "inv-scrypt",
+      "algorithm": "scrypt",
+      "primitive": "kdf",
+      "pattern": {
+        "source": "(?<![A-Za-z0-9])scrypt(?:Sync)?(?![A-Za-z0-9])",
+        "flags": "i"
+      },
+      "description": "inventory-only: scrypt",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "SEC-13 agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    },
+    {
+      "id": "inv-bcrypt",
+      "algorithm": "bcrypt",
+      "primitive": "kdf",
+      "pattern": {
+        "source": "(?<![A-Za-z0-9])bcrypt(?![A-Za-z0-9])",
+        "flags": "i"
+      },
+      "description": "inventory-only: bcrypt",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "SEC-13 agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# OpenSSL configuration fixture (PQC Grade test data)
+[ req ]
+default_bits = 2048
+distinguished_name = req_distinguished_name
+
+[ ssl ]
+CipherString = ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305
+ssl_ecdh_curve = X448:secp384r1:ffdhe2048

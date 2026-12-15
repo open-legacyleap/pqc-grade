@@ -1,0 +1,54 @@
+{
+  "description": "File-surface and language map (ported from the upstream reference's familyOf). Maps paths to the rule family that applies and the language used for uncovered-language disclosure. Patterns are data; the loader in src/lib/languages.ts applies them.",
+  "sourceLanguages": {
+    "java": { "extensions": ["java", "kt", "kts", "scala", "groovy"], "rulesAvailable": true },
+    "js": { "extensions": ["js", "mjs", "cjs", "jsx", "ts", "tsx", "mts", "cts"], "rulesAvailable": true },
+    "py": { "extensions": ["py", "pyw"], "rulesAvailable": true },
+    "go": { "extensions": ["go"], "rulesAvailable": true },
+    "csharp": { "extensions": ["cs", "vb", "fs"], "rulesAvailable": true, "stretch": true },
+    "rust": { "extensions": ["rs"], "rulesAvailable": true, "stretch": true },
+    "ruby": { "extensions": ["rb", "rake"], "rulesAvailable": false },
+    "php": { "extensions": ["php", "phtml"], "rulesAvailable": false }
+  },
+  "uncoveredLanguages": {
+    "c": ["c", "h"],
+    "cpp": ["cc", "cpp", "cxx", "hpp", "hh"],
+    "swift": ["swift"],
+    "objc": ["m", "mm"],
+    "perl": ["pl", "pm"],
+    "dart": ["dart"],
+    "elixir": ["ex", "exs"],
+    "erlang": ["erl"],
+    "lua": ["lua"],
+    "cobol": ["cbl", "cob"],
+    "vb6": ["bas", "cls", "frm"],
+    "delphi": ["pas", "dpr"],
+    "haskell": ["hs"],
+    "clojure": ["clj"],
+    "r": ["r"],
+    "julia": ["jl"]
+  },
+  "surfacePatterns": {
+    "ssh-config": {
+      "baseName": "(^|[._-])sshd?_config(\\.d)?$|^sshd?_config|/ssh/[^/]*config",
+      "path": "(^|/)(sshd_config|ssh_config)(\\.d/[^/]+)?$"
+    },
+    "tls-config": {
+      "baseName": "\\.(conf|cnf|cfg)$|^(nginx|httpd|apache2?|haproxy|openssl|stunnel|envoy|caddy)[^/]*$|^\\.htaccess$",
+      "path": "(^|/)(nginx|apache2?|httpd|haproxy|sites-(?:available|enabled)|conf\\.d)/"
+    },
+    "iac": {
+      "baseName": "\\.(tf|tfvars|hcl|bicep)$|(cloudformation|template)\\.(ya?ml|json)$",
+      "path": "(^|/)(terraform|cloudformation|cdk|pulumi|infra|iac|k8s|kubernetes|helm|charts)/",
+      "pathExtensions": ["yaml", "yml", "json"]
+    }
+  },
+  "configExtensions": ["yaml", "yml", "json", "toml", "ini", "properties", "env", "xml", "config"],
+  "configBaseNames": [".env"],
+  "skipSourcePatterns": ["\\.min\\.js$", "\\.d\\.ts$"],
+  "nonCodeExtensions": ["md", "markdown", "rst", "txt", "adoc", "html", "htm", "csv", "log"],
+  "binaryExtensions": ["png", "jpg", "jpeg", "gif", "webp", "svg", "ico", "pdf", "zip", "gz", "tgz", "bz2", "xz", "7z", "jar", "war", "ear", "woff", "woff2", "ttf", "eot", "mp3", "mp4", "mov", "avi", "so", "dylib", "dll", "exe", "bin", "class", "o", "a", "lib", "pyc", "wasm", "map", "lock"],
+  "lockfileNames": ["package-lock.json", "yarn.lock", "pnpm-lock.yaml", "Cargo.lock", "Gemfile.lock", "poetry.lock", "composer.lock", "go.sum", "packages.lock.json", "npm-shrinkwrap.json"],
+  "keyMaterialExtensions": ["pem", "crt", "cer", "der", "key", "pub", "csr"],
+  "keystoreExtensions": ["jks", "jceks", "keystore", "p12", "pfx", "bks"]
+}

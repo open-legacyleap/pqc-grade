@@ -1,0 +1,358 @@
+{
+  "description": "PQC Grade detection rules for the js-ts surface. Ported from the upstream rule pack 1.3 with citations added per row; patterns are unchanged except that the global flag is dropped (the engine matches per line). See THIRD_PARTY.md.",
+  "rules": [
+    {
+      "id": "js-keypair",
+      "surface": "js",
+      "kind": "call-site",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\bgenerateKeyPair(?:Sync)?\\(\\s*['\"`](rsa|rsa-pss|ec|dsa|dh|ed25519|ed448|x25519|x448)['\"`]",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "normalize": "asym"
+      },
+      "description": "node:crypto generateKeyPair with a classical type",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "js-ecdh",
+      "surface": "js",
+      "kind": "call-site",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\b(createECDH|createDiffieHellman(?:Group)?|getDiffieHellman)\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "capture",
+        "group": 1,
+        "cases": [
+          [
+            "ecdh",
+            "ECDH"
+          ]
+        ],
+        "default": "DH"
+      },
+      "use": {
+        "literal": "key-exchange"
+      },
+      "description": "node:crypto ECDH / DH",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 4"
+      }
+    },
+    {
+      "id": "js-rsa-encrypt",
+      "surface": "js",
+      "kind": "call-site",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\b(?:publicEncrypt|privateDecrypt|privateEncrypt|publicDecrypt)\\(|\\bnew\\s+NodeRSA\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "RSA"
+      },
+      "description": "RSA encryption (node:crypto / node-rsa)",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "js-webcrypto",
+      "surface": "js",
+      "kind": "call-site",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\bname\\s*:\\s*['\"`](RSA-OAEP|RSASSA-PKCS1-v1_5|RSA-PSS|ECDSA|ECDH|Ed25519|X25519)['\"`]",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "normalize": "asym"
+      },
+      "use": {
+        "from": "full-match",
+        "cases": [
+          [
+            "ECDH|X25519",
+            "key-exchange"
+          ],
+          [
+            "RSA-OAEP",
+            "unclassified"
+          ]
+        ],
+        "default": "signature"
+      },
+      "description": "WebCrypto classical algorithm",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "js-elliptic",
+      "surface": "js",
+      "kind": "call-site",
+      "severity": "quantum",
+      "pattern": {
+        "source": "\\bnew\\s+(?:EC|elliptic\\.ec)\\(\\s*['\"](?:p256|p384|p521|secp256k1|curve25519|ed25519)['\"]",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "EC"
+      },
+      "description": "elliptic EC context",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "js-import-classical",
+      "surface": "js",
+      "kind": "import",
+      "severity": "quantum",
+      "pattern": {
+        "source": "(?:from\\s+|require\\(\\s*)['\"](node-rsa|elliptic|tweetnacl)['\"]",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "capture",
+        "group": 1,
+        "cases": [
+          [
+            "rsa",
+            "RSA"
+          ],
+          [
+            "tweetnacl",
+            "X25519"
+          ]
+        ],
+        "default": "EC"
+      },
+      "description": "single-algorithm classical library import",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 2 and Table 4"
+      }
+    },
+    {
+      "id": "js-pqc",
+      "surface": "js",
+      "kind": "pqc-use",
+      "severity": "pqc",
+      "pattern": {
+        "source": "\\bgenerateKeyPair(?:Sync)?\\(\\s*['\"`](ml-kem-\\d+|ml-dsa-\\d+|slh-dsa[\\w-]*)['\"`]|\\b(?:crypto\\.)?(encapsulate)\\(|['\"](@noble\\/post-quantum)[\\w/.-]*['\"]|\\b(ml_kem\\d+|ml_dsa\\d+|slh_dsa\\w*)\\b|\\bname\\s*:\\s*['\"`](ML-KEM-\\d+|ML-DSA-\\d+)['\"`]",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "first-capture",
+        "normalize": "pqc"
+      },
+      "description": "post-quantum primitive (node:crypto, WebCrypto, noble)",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 3 and Table 5"
+      }
+    },
+    {
+      "id": "js-md5",
+      "surface": "js",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "weak-digest-security-use",
+      "pattern": {
+        "source": "\\bcreateHash\\(\\s*['\"`]md5['\"`]|\\bCryptoJS\\.MD5\\(|\\bmd5\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "MD5"
+      },
+      "context": "security",
+      "description": "MD5 digest",
+      "citation": {
+        "document": "RFC 6151",
+        "edition": "March 2011",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc6151",
+        "section": "Security considerations"
+      }
+    },
+    {
+      "id": "js-sha1",
+      "surface": "js",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "weak-digest-security-use",
+      "pattern": {
+        "source": "\\bcreate(?:Hash|Hmac)\\(\\s*['\"`]sha1['\"`]|\\bCryptoJS\\.SHA1\\(|\\bsha1\\(",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "SHA-1"
+      },
+      "context": "security",
+      "description": "SHA-1 digest",
+      "citation": {
+        "document": "NIST IR 8547",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547",
+        "section": "Table 8, note 4"
+      }
+    },
+    {
+      "id": "js-weak-cipher",
+      "surface": "js",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "legacy-cipher",
+      "pattern": {
+        "source": "\\bcreate(?:Cipher|Decipher)(?:iv)?\\(\\s*['\"`](des[\\w-]*|des-ede3[\\w-]*|rc4[\\w-]*)['\"`]|\\bCryptoJS\\.(DES|TripleDES|RC4)\\.",
+        "flags": ""
+      },
+      "algorithm": {
+        "from": "capture",
+        "group": 1,
+        "cases": [
+          [
+            "rc4",
+            "RC4"
+          ],
+          [
+            "ede|3des",
+            "3DES"
+          ]
+        ],
+        "default": "DES"
+      },
+      "description": "DES / 3DES / RC4 cipher",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+        "section": "Table 1"
+      }
+    },
+    {
+      "id": "js-ecb",
+      "surface": "js",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "ecb-mode",
+      "pattern": {
+        "source": "['\"`]aes-\\d{3}-ecb['\"`]|\\bmode\\s*:\\s*CryptoJS\\.mode\\.ECB\\b",
+        "flags": "i"
+      },
+      "algorithm": {
+        "literal": "AES-ECB"
+      },
+      "description": "ECB mode",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Section 6.1"
+      }
+    },
+    {
+      "id": "js-static-iv",
+      "surface": "js",
+      "kind": "call-site",
+      "severity": "red",
+      "weakness": "static-iv",
+      "pattern": {
+        "source": "\\bcreate(?:Cipher|Decipher)iv\\(\\s*[^,]+,\\s*[^,]+,\\s*(?:Buffer\\.(?:from\\(\\s*['\"`[]|alloc\\(\\s*\\d)|['\"`])|\\b(?:iv|IV|nonce)\\s*(?::\\s*[\\w<>[\\]]+\\s*)?=\\s*(?:Buffer\\.(?:from\\(\\s*['\"`[]|alloc\\(\\s*\\d)|new\\s+Uint8Array\\(\\s*\\[|['\"`][0-9a-fA-F]{8,}['\"`])",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "IV"
+      },
+      "description": "IV/nonce from a literal or zero buffer",
+      "citation": {
+        "document": "NIST SP 800-38A",
+        "edition": "December 2001",
+        "retrieved": "2026-12-15",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "section": "Sections 6.2 and 6.5"
+      }
+    },
+    {
+      "id": "js-aes128",
+      "surface": "js",
+      "kind": "call-site",
+      "severity": "yellow",
+      "weakness": "aes-128",
+      "pattern": {
+        "source": "['\"`]aes-?128(?:-[a-z]+)?['\"`]|\\blength\\s*:\\s*128\\b[^\\n]{0,40}AES|AES[^\\n]{0,40}\\blength\\s*:\\s*128\\b",
+        "flags": "i"
+      },
+      "algorithm": {
+        "literal": "AES-128"
+      },
+      "description": "AES-128",
+      "citation": {
+        "document": "NSA CNSA 2.0 advisory",
+        "edition": "unknown",
+        "retrieved": "2026-12-15",
+        "url": "https://www.iad.gov/niyte/CNSA/default.cfm",
+        "section": "Symmetric requirements"
+      }
+    },
+    {
+      "id": "js-primitive",
+      "surface": "js",
+      "kind": "call-site",
+      "severity": "info",
+      "pattern": {
+        "source": "\\b(?:createCipheriv|createDecipheriv|createHash|createHmac|createSign|createVerify|generateKeyPair(?:Sync)?|publicEncrypt|privateDecrypt|createECDH|pbkdf2(?:Sync)?|scrypt(?:Sync)?|hkdf(?:Sync)?)\\(|\\bsubtle\\.(?:encrypt|decrypt|sign|verify|generateKey|deriveKey|deriveBits|importKey|digest)\\(|\\bCryptoJS\\.\\w+",
+        "flags": ""
+      },
+      "algorithm": {
+        "literal": "primitive"
+      },
+      "description": "direct crypto primitive call",
+      "citation": {
+        "document": "PQC Grade specification: pqc-readiness-verdict",
+        "section": "SEC-13 agility and readiness grade",
+        "edition": "pqcgrade-v1",
+        "retrieved": "2026-12-15"
+      }
+    }
+  ]
+}

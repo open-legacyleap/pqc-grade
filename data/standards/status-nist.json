@@ -1,0 +1,384 @@
+{
+  "profile": "nist",
+  "description": "Algorithm status table for the NIST profile (default). Every row cites document, section, edition and retrieval date. Statuses derive from NIST IR 8547 (October 2026) Tables 2-8, FIPS 186-5, SP 800-131A Rev. 2, SP 800-38A, RFC 6151 and RFC 7465.",
+  "rows": [
+    {
+      "algorithm": "RSA",
+      "family": "classical-asymmetric",
+      "quantumVulnerable": true,
+      "standardClass": "FIPS 186",
+      "status": "Quantum-vulnerable. Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "family": "classical-asymmetric",
+      "quantumVulnerable": true,
+      "standardClass": "FIPS 186",
+      "status": "Quantum-vulnerable. Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "Ed25519",
+      "family": "classical-asymmetric",
+      "quantumVulnerable": true,
+      "standardClass": "FIPS 186 (EdDSA)",
+      "status": "Quantum-vulnerable (EdDSA family). Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "Ed448",
+      "family": "classical-asymmetric",
+      "quantumVulnerable": true,
+      "standardClass": "FIPS 186 (EdDSA)",
+      "status": "Quantum-vulnerable (EdDSA family). Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "family": "classical-asymmetric",
+      "quantumVulnerable": true,
+      "standardClass": "SP 800-56A (ECDH)",
+      "status": "Quantum-vulnerable (elliptic-curve key establishment). Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "X448",
+      "family": "classical-asymmetric",
+      "quantumVulnerable": true,
+      "standardClass": "SP 800-56A (ECDH)",
+      "status": "Quantum-vulnerable (elliptic-curve key establishment). Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "ECDH",
+      "family": "classical-asymmetric",
+      "quantumVulnerable": true,
+      "standardClass": "SP 800-56A",
+      "status": "Quantum-vulnerable. Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "DH",
+      "family": "classical-asymmetric",
+      "quantumVulnerable": true,
+      "standardClass": "SP 800-56A",
+      "status": "Quantum-vulnerable (finite-field key establishment). Deprecated after 2030 and disallowed after 2035 under NIST standards and guidelines.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "DSA",
+      "family": "classical-asymmetric",
+      "quantumVulnerable": true,
+      "standardClass": "FIPS 186",
+      "status": "Approved for digital signatures; quantum-vulnerable. Not listed among the IR 8547 transition tables.",
+      "citation": {
+        "document": "FIPS 186-5",
+        "section": "Section 5",
+        "edition": "February 3, 2023",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.FIPS.186-5"
+      }
+    },
+    {
+      "algorithm": "EC",
+      "family": "classical-asymmetric",
+      "quantumVulnerable": true,
+      "standardClass": "FIPS 186 / SP 800-56A",
+      "status": "Elliptic-curve use without a specific curve named; treated as quantum-vulnerable (see the ECDSA and ECDH rows).",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 2 and Table 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "family": "pqc-kem",
+      "quantumVulnerable": false,
+      "standardClass": "FIPS 203",
+      "status": "Approved. ML-KEM-768 is the recommended default parameter set; ML-KEM-512 (category 1) and ML-KEM-1024 (category 5) are permitted.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 5",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "ML-DSA",
+      "family": "pqc-signature",
+      "quantumVulnerable": false,
+      "standardClass": "FIPS 204",
+      "status": "Approved. Parameter sets: ML-DSA-44 (category 2), ML-DSA-65 (category 3), ML-DSA-87 (category 5).",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 3",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "SLH-DSA",
+      "family": "pqc-signature",
+      "quantumVulnerable": false,
+      "standardClass": "FIPS 205",
+      "status": "Approved. Parameter sets 128, 192 and 256 (SHA-2 or SHAKE, small or fast variants): categories 1, 3 and 5.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 3",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "LMS",
+      "family": "pqc-signature",
+      "quantumVulnerable": false,
+      "standardClass": "SP 800-208",
+      "status": "Approved (stateful hash-based; also known as HSS). With SHA-256/192 or SHAKE256/192: category 3. With SHA-256 or SHAKE256: category 5.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 3",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "XMSS",
+      "family": "pqc-signature",
+      "quantumVulnerable": false,
+      "standardClass": "SP 800-208",
+      "status": "Approved (stateful hash-based; includes XMSS-MT). With SHA-256/192 or SHAKE256/192: category 3. With SHA-256 or SHAKE256: category 5.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 3",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "HQC",
+      "family": "pqc-kem",
+      "quantumVulnerable": false,
+      "standardClass": "selected, FIPS under development",
+      "status": "Selected for standardization as an alternative to ML-KEM; the HQC-KEM FIPS is under development and is not yet approved.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Section 2.1.2",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "hybrid",
+      "family": "hybrid",
+      "quantumVulnerable": false,
+      "standardClass": "IR 8547 hybrid guidance",
+      "status": "A composite (hybrid) key-establishment technique can be FIPS 140-validated when at least one of its inputs comes from an approved scheme, even if other inputs are disallowed.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Section 4.1.2",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "AES",
+      "family": "block-cipher",
+      "quantumVulnerable": false,
+      "standardClass": "FIPS 197",
+      "status": "Approved. AES-128 is category 1, AES-192 category 3, AES-256 category 5.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 6",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "SHA-1",
+      "family": "hash",
+      "quantumVulnerable": false,
+      "standardClass": "FIPS 180",
+      "status": "Deprecated for all remaining technical applications; disallowed in FIPS-validated cryptographic modules after 2030.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 8, note 4",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "SHA-256",
+      "family": "hash",
+      "quantumVulnerable": false,
+      "standardClass": "FIPS 180 (SHA-2)",
+      "status": "Approved. Collision category 2; preimage category 5.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 8",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "SHA-384",
+      "family": "hash",
+      "quantumVulnerable": false,
+      "standardClass": "FIPS 180 (SHA-2)",
+      "status": "Approved. Collision category 4; preimage category 5.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 8",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "SHA-512",
+      "family": "hash",
+      "quantumVulnerable": false,
+      "standardClass": "FIPS 180 (SHA-2)",
+      "status": "Approved. Collision category 5; preimage category 5.",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 8",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "SHA-3",
+      "family": "hash",
+      "quantumVulnerable": false,
+      "standardClass": "FIPS 202",
+      "status": "Approved (FIPS 202 family).",
+      "citation": {
+        "document": "NIST IR 8547",
+        "section": "Table 8",
+        "edition": "October 2026",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.IR.8547"
+      }
+    },
+    {
+      "algorithm": "MD5",
+      "family": "hash",
+      "quantumVulnerable": false,
+      "standardClass": "not NIST-approved",
+      "status": "Not a NIST-approved hash function; practical collision attacks are documented. Do not use in security contexts.",
+      "citation": {
+        "document": "RFC 6151",
+        "section": "Security considerations",
+        "edition": "March 2011",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc6151"
+      }
+    },
+    {
+      "algorithm": "DES",
+      "family": "block-cipher",
+      "quantumVulnerable": false,
+      "standardClass": "not NIST-approved",
+      "status": "Legacy cipher; not an approved NIST block cipher. SP 800-131A Rev. 2 lists only TDEA, SKIPJACK and AES among block-cipher algorithms, with TDEA restricted.",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "section": "Section 2, Table 1",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2"
+      }
+    },
+    {
+      "algorithm": "3DES",
+      "family": "block-cipher",
+      "quantumVulnerable": false,
+      "standardClass": "SP 800-67 (TDEA)",
+      "status": "Deprecated through 2023; disallowed for encryption after December 31, 2023 unless specifically allowed by other NIST guidance. Decryption allowed for legacy use.",
+      "citation": {
+        "document": "NIST SP 800-131A Rev. 2",
+        "section": "Table 1",
+        "edition": "March 2019",
+        "retrieved": "2026-12-15",
+        "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2"
+      }
+    },
+    {
+      "algorithm": "RC4",
+      "family": "stream-cipher",
+      "quantumVulnerable": false,
+      "standardClass": "not NIST-approved",
+      "status": "Prohibited in TLS by RFC 7465; not a NIST-approved cipher.",
+      "citation": {
+        "document": "RFC 7465",
+        "section": "Section 2",
+        "edition": "February 2015",
+        "retrieved": "2026-12-15",
+        "url": "https://www.rfc-editor.org/rfc/rfc7465"
+      }
+    }
+  ]
+}

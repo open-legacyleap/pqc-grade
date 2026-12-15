@@ -1,0 +1,12 @@
+{
+  "name": "fixture-app",
+  "version": "1.0.0",
+  "engines": { "node": ">=24.7.0" },
+  "dependencies": {
+    "@noble/post-quantum": "^0.1.0",
+    "tweetnacl": "^1.0.3"
+  },
+  "devDependencies": {
+    "jsonwebtoken": "^9.0.0"
+  }
+}

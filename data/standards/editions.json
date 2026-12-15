@@ -1,0 +1,104 @@
+{
+  "version": "2026-12-15",
+  "editions": [
+    {
+      "id": "ir-8547",
+      "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",
+      "edition": "October 2026",
+      "verification": "verified",
+      "retrieved": "2026-12-15",
+      "url": "https://doi.org/10.6028/NIST.IR.8547",
+      "note": "Final; approved by the NIST Editorial Review Board on 2026-10-21. PDF retrieved and checked on 2026-12-15. Resolves the proposal open question: IR 8547 is final and the upstream '2026-10' cite is correct."
+    },
+    {
+      "id": "fips-186-5",
+      "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+      "edition": "February 3, 2023",
+      "verification": "verified",
+      "retrieved": "2026-12-15",
+      "url": "https://doi.org/10.6028/NIST.FIPS.186-5",
+      "note": "Final; supersedes FIPS 186-4. Covers DSA, ECDSA, RSA and EdDSA. Does not cover ML-DSA or SLH-DSA (those are FIPS 204 and FIPS 205). PDF retrieved and checked on 2026-12-15."
+    },
+    {
+      "id": "fips-203",
+      "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)",
+      "edition": "August 13, 2024",
+      "verification": "verified",
+      "retrieved": "2026-12-15",
+      "url": "https://doi.org/10.6028/NIST.FIPS.203",
+      "note": "Final. PDF cover checked on 2026-12-15."
+    },
+    {
+      "id": "fips-204",
+      "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)",
+      "edition": "August 13, 2024",
+      "verification": "verified",
+      "retrieved": "2026-12-15",
+      "url": "https://doi.org/10.6028/NIST.FIPS.204",
+      "note": "Final. PDF cover checked on 2026-12-15."
+    },
+    {
+      "id": "fips-205",
+      "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+      "edition": "August 13, 2024",
+      "verification": "verified",
+      "retrieved": "2026-12-15",
+      "url": "https://doi.org/10.6028/NIST.FIPS.205",
+      "note": "Final. PDF cover checked on 2026-12-15."
+    },
+    {
+      "id": "sp-800-208",
+      "title": "NIST SP 800-208: Recommendation for Stateful Hash-Based Signature Schemes",
+      "edition": "October 2020",
+      "verification": "verified",
+      "retrieved": "2026-12-15",
+      "url": "https://doi.org/10.6028/NIST.SP.800-208",
+      "note": "Final. Covers LMS/HSS and XMSS/XMSS-MT. PDF retrieved and checked on 2026-12-15."
+    },
+    {
+      "id": "sp-800-131a-r2",
+      "title": "NIST SP 800-131A Rev. 2: Transitions, Recommendation for Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+      "edition": "March 2019",
+      "verification": "verified",
+      "retrieved": "2026-12-15",
+      "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+      "note": "Final. Table 1 (symmetric approval status), Table 2 (digital signature key lengths), SHA-1 provisions. PDF retrieved and checked on 2026-12-15."
+    },
+    {
+      "id": "sp-800-38a",
+      "title": "NIST SP 800-38A: Recommendation for Block Cipher Modes of Operation",
+      "edition": "December 2001",
+      "verification": "verified",
+      "retrieved": "2026-12-15",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+      "note": "Section 6.1 (ECB should not be used where the fixed-block property is undesirable), Section 6.2 (CBC IV must be unpredictable), Section 6.5 (CTR counters must be distinct). PDF retrieved and checked on 2026-12-15."
+    },
+    {
+      "id": "rfc-6151",
+      "title": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
+      "edition": "March 2011",
+      "verification": "verified",
+      "retrieved": "2026-12-15",
+      "url": "https://www.rfc-editor.org/rfc/rfc6151",
+      "note": "Informational; Turner and Chen. Updates RFC 1321 security considerations. Header checked on 2026-12-15."
+    },
+    {
+      "id": "rfc-7465",
+      "title": "RFC 7465: Prohibiting RC4 Cipher Suites",
+      "edition": "February 2015",
+      "verification": "verified",
+      "retrieved": "2026-12-15",
+      "url": "https://www.rfc-editor.org/rfc/rfc7465",
+      "note": "Standards Track; Popov. Section 2 changes TLS to prohibit RC4. Header checked on 2026-12-15."
+    },
+    {
+      "id": "cnsa-2-0",
+      "title": "NSA CNSA 2.0 advisory (Commercial National Security Algorithm Suite and Quantum Computing FAQ)",
+      "edition": "CNSA 2.0 FAQ v2.2 (October 2026)",
+      "verification": "unverified",
+      "retrieved": "2026-12-15",
+      "url": "https://media.defense.gov/",
+      "note": "Edition per secondary sourcing: the upstream reference's source note (1.1.0-nsa-source-note.md, 5 Dec 2026) attributes 'CNSA 2.0 FAQ v2.2 (Oct 2026)'. PRIMARY SOURCE NOT VERIFIED: media.defense.gov and www.nsa.gov return HTTP 403 from this environment (as they did for the upstream build environment), and the Internet Archive holds no snapshots. The release gate fails while this pin is unverified; verify against the primary FAQ before the first release. Do not treat the edition as confirmed."
+    }
+  ]
+}
