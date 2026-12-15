@@ -50,7 +50,11 @@ to serve build output correctly.
 The site SHALL provide a root marketing route whose primary call to action
 is the local install-and-scan command, with the coverage statement and the
 privacy/no-network guarantee visible above the fold, and whose report teaser
-is a committed sample labelled illustrative.
+is a committed sample labelled illustrative. The route SHALL show the
+current release's coverage summary and link to the Rules and Standards
+routes. The only call to action that initiates a scan SHALL be the local
+command; an external assessment link in the shared header is not a scan
+surface and is permitted.
 
 #### Scenario: Visitor lands on the home route
 
@@ -59,13 +63,22 @@ is a committed sample labelled illustrative.
   guarantee are visible without scrolling, and the only scan-related call to
   action is the local command
 
+#### Scenario: Home links to reference material
+
+- **WHEN** a visitor loads the root route
+- **THEN** the page shows the release coverage summary and offers links to
+  the Rules and Standards routes alongside the sample teaser and method link
+
 ### Requirement: Sample gallery
 
 The site SHALL provide a gallery route listing every committed sealed sample
 envelope. Each row SHALL carry the illustrative label before any score or
 verdict, and SHALL show the sealed verdict or withheld-verdict reason with
-coverage. The set of samples SHALL grow by adding a committed envelope file;
-no sample list SHALL be hand-maintained separately from the committed files.
+coverage, including red/yellow tallies and detected languages. Where a sample
+has committed provenance metadata, the row SHALL show its repository and
+commit provenance. The set of samples SHALL grow by adding a committed
+envelope file; no sample list SHALL be hand-maintained separately from the
+committed files.
 
 #### Scenario: Gallery lists committed samples
 
@@ -80,25 +93,42 @@ no sample list SHALL be hand-maintained separately from the committed files.
 - **THEN** the next build includes it in the gallery without any manifest
   being edited by hand
 
+#### Scenario: Sample provenance is shown when committed
+
+- **WHEN** a sample has committed provenance metadata naming a repository
+  and commit
+- **THEN** its gallery row displays that provenance alongside the sealed
+  illustrative values
+
 ### Requirement: Sample detail route
 
 The site SHALL provide one pre-rendered detail route per committed sample,
-rendering the sealed result: verdict with profile and reason, SEC-11/SEC-12/
-SEC-13 grades, cryptographic inventory, findings, agility details, coverage
-and not-examined surfaces, and provenance. An unknown slug SHALL render the
-site's not-found document.
+rendering the full sealed result: verdict with profile and reason,
+SEC-11/SEC-12/SEC-13 grades, cryptographic inventory, findings, libraries,
+suppressed matches, hybrid credits, agility details, coverage including
+skipped and unread counts, standards provenance, optional estimated score,
+and provenance. Findings and inventory entries SHALL link to matching
+reference entries where the reference routes define them. An unknown slug
+SHALL render the site's not-found document.
 
 #### Scenario: Sealed sample renders its full report
 
 - **WHEN** a visitor opens a committed sample's detail route
 - **THEN** the page shows the sealed verdict, grades, inventory, findings,
-  agility, coverage, and provenance exactly as the sealed envelope states
+  libraries, suppressed matches, hybrid credits, agility, coverage,
+  standards provenance, and provenance exactly as the sealed envelope states
   them
 
 #### Scenario: Unknown slug
 
 - **WHEN** a visitor requests a sample slug that has no committed envelope
 - **THEN** the not-found document is served
+
+#### Scenario: Findings link to reference material
+
+- **WHEN** a sample detail page renders a finding whose rule or algorithm
+  status appears in the rules or standards routes
+- **THEN** the finding links to that rule or standards entry
 
 ### Requirement: Sealed results are never re-derived
 
@@ -135,13 +165,19 @@ the scanned project or a customer scan.
 
 The site SHALL provide a method route explaining the grading model: the
 profiles and their verdict dependencies, the standards the profiles cite,
-the SEC-11/SEC-12/SEC-13 indicators, and what is measured versus estimated.
+the SEC-11/SEC-12/SEC-13 grade tables, verdict derivation order and
+withholding rules, scoring conventions including weights, the exposure-zero
+cap and high-readiness threshold, worked examples, the measured-versus-
+estimated distinction, and the not-examined surfaces. It SHALL disclose the
+unverified CNSA 2.0 advisory pin and link to the Rules and Standards routes.
 
 #### Scenario: Visitor reads the method
 
 - **WHEN** a visitor loads the method route
 - **THEN** the page states both profiles, the standards each cites, the
-  three indicators, and the measured-versus-estimated distinction
+  three grade tables, verdict derivation, scoring conventions, the
+  measured-versus-estimated distinction, the unexamined surfaces, and the
+  unverified CNSA 2.0 advisory status
 
 ### Requirement: Not-found document
 
@@ -196,3 +232,98 @@ color alone, and SHALL meet readable contrast between text and background.
 
 - **WHEN** the site renders
 - **THEN** its accent, typography, and identity reflect PQC Grade, not IBM
+
+### Requirement: Rules route
+
+The site SHALL provide a rules route cataloguing the scanner's detection and
+inventory rules from the committed rule data: each rule's surface, kind,
+severity or classification, description, and standards citation. Raw
+detection patterns SHALL NOT be published. The route SHALL also present the
+language support and coverage matrix from the committed language-gate data.
+
+#### Scenario: Visitor browses the detector rules
+
+- **WHEN** a visitor loads the rules route
+- **THEN** every committed detection and inventory rule is listed with its
+  surface, kind, description, and citation, and no raw pattern source is
+  published
+
+#### Scenario: Language coverage is shown
+
+- **WHEN** a visitor loads the rules route
+- **THEN** the page states which source languages have enabled rules and
+  which languages are detected but uncovered
+
+### Requirement: Standards route
+
+The site SHALL provide a standards route listing the pinned standards
+editions with edition date, URL, and verification state; the algorithm
+status tables per profile with per-row citations; the SEC-12 red/yellow
+strength rules; and the PQC snapshot version, date, and staleness state.
+Unverified pins SHALL be labelled as unverified.
+
+#### Scenario: Visitor reads cited standards
+
+- **WHEN** a visitor loads the standards route
+- **THEN** every pinned edition appears with its edition date, URL, and
+  verification state, and every algorithm status row shows its citation
+
+#### Scenario: Unverified pin is disclosed
+
+- **WHEN** a pinned edition is marked unverified in the standards data
+- **THEN** the page labels that pin unverified rather than presenting it as
+  verified
+
+### Requirement: Outputs route
+
+The site SHALL provide an outputs route documenting the scan outputs: JSON,
+Markdown and HTML reports, the CycloneDX 1.6 CBOM, the badge, and a local CI
+workflow snippet. The route SHALL NOT accept a target and SHALL NOT execute
+a scan.
+
+#### Scenario: Visitor reads output documentation
+
+- **WHEN** a visitor loads the outputs route
+- **THEN** all supported output formats, the CBOM, the badge, and a CI
+  snippet are documented with no scan input on the page
+
+### Requirement: Shared navigation and assessment link
+
+The shared site header and footer SHALL link to the site's primary routes:
+home, Samples, Method, Rules, Standards, and Outputs. The header SHALL
+include an external **$0 Assessment** link to
+`https://www.legacyleap.ai/legacy-codebase-assessment` on every route, and
+a GitHub link once a canonical repository URL is configured.
+
+#### Scenario: Navigation reaches every primary route
+
+- **WHEN** a visitor views any site route
+- **THEN** the shared header and footer expose links to Samples, Method,
+  Rules, Standards, and Outputs
+
+#### Scenario: Assessment link is present
+
+- **WHEN** a visitor views any site route
+- **THEN** the header shows the **$0 Assessment** link pointing to
+  `https://www.legacyleap.ai/legacy-codebase-assessment` as an external link
+
+### Requirement: Sample provenance metadata
+
+The site SHALL allow a committed sample metadata sidecar to supply
+repository, commit, URL, and display label for a sealed envelope. The
+envelope SHALL remain unmodified scanner output. When no sidecar exists, the
+sample SHALL still appear using a stable display label and SHALL NOT expose
+an absolute local filesystem path.
+
+#### Scenario: Provenance sidecar enriches a sample
+
+- **WHEN** a committed sample has a metadata sidecar naming its repository,
+  commit, URL, and display label
+- **THEN** the gallery and detail views display that provenance and link to
+  the repository and commit
+
+#### Scenario: Absolute local path is not displayed
+
+- **WHEN** a sample envelope's sealed target is an absolute local filesystem
+  path and no sidecar overrides the display label
+- **THEN** the site displays a stable label rather than the absolute path

@@ -59,29 +59,103 @@ export interface SealedCitation {
 export interface SealedFinding {
   id: string;
   rule: string;
+  kind?: string;
   algorithm: string;
+  use?: string;
+  family?: string;
   file: string;
   line: number;
   pathClass: { value: string; basis: string };
   basis: "measured" | "estimated";
   severity?: Severity;
+  weakness?: string;
+  citation?: SealedCitation;
   [key: string]: unknown;
 }
 
 export interface SealedInventoryEntry {
   algorithm: string;
   family: string;
+  paramSet?: string;
   countsByUse: Record<string, number>;
   countsByPathClass: Record<string, number>;
   quantumVulnerable: boolean;
+  standardClass?: string;
   status?: { status: string; citation: SealedCitation };
   [key: string]: unknown;
+}
+
+export interface SealedSuppressedMatch {
+  rule: string;
+  file: string;
+  line: number;
+  reason: string;
+  source: string;
+}
+
+export interface SealedSuppressed {
+  total: number;
+  matches: SealedSuppressedMatch[];
+}
+
+export interface SealedHybridCredit {
+  id: string;
+  file: string;
+  line: number;
+  hybrid: string;
+  classicalComponent: string;
+  surface: string;
+  inNonTransportConfig: boolean;
+  basis: string;
+  reason: string;
+  [key: string]: unknown;
+}
+
+export interface SealedLibrary {
+  ecosystem: string;
+  name: string;
+  version?: string;
+  crypto: boolean;
+  kind: string;
+  pqcPath: string;
+  snapshotMinVersion?: string;
+  snapshotSourceUrl?: string;
+  [key: string]: unknown;
+}
+
+export interface SealedEdition {
+  id: string;
+  title: string;
+  edition: string;
+  verification: "verified" | "unverified";
+  retrieved: string;
+  url?: string;
+  note?: string;
+}
+
+export interface SealedStandards {
+  version: string;
+  editions: SealedEdition[];
+  snapshot: { version: string; date: string; stale: boolean };
+}
+
+export interface SealedScore {
+  value: number;
+  capped: boolean;
+  uncapped: number;
+  cap?: { constant: number; reason: string };
+  weights: Record<string, number>;
+  basis: string;
 }
 
 export interface SealedAgility {
   callSiteFiles: number;
   coreCallSiteFiles: number;
+  configSelectedAlgorithms?: boolean;
+  configEvidence?: { file: string; line: number }[];
+  libraryPaths?: { name: string; pqcPath: string }[];
   cbomPresent: boolean;
+  cbomFiles?: { file: string; excluded: boolean }[];
   [key: string]: unknown;
 }
 
@@ -96,17 +170,17 @@ export interface SealedSample {
   scanTime: string;
   target: string;
   profile: "nist" | "cnsa2";
-  standards: unknown;
+  standards: SealedStandards;
   coverage: SealedCoverage;
   findings: SealedFinding[];
-  suppressed: unknown;
-  hybridCredits: unknown[];
+  suppressed: SealedSuppressed;
+  hybridCredits: SealedHybridCredit[];
   inventory: SealedInventoryEntry[];
-  libraries: unknown[];
+  libraries: SealedLibrary[];
   agility: SealedAgility;
   grades: SealedGrades;
   verdict: SealedVerdict;
-  score?: unknown;
+  score?: SealedScore;
   baseline?: unknown;
 }
 
@@ -164,6 +238,9 @@ export function isSealedEnvelope(value: unknown): value is SealedSample {
 
   if (!Array.isArray(value.findings) || !Array.isArray(value.inventory)) return false;
   if (!isRecord(value.agility)) return false;
+  if (!Array.isArray(value.libraries) || !Array.isArray(value.hybridCredits)) return false;
+  if (!isRecord(value.suppressed) || !Array.isArray(value.suppressed.matches)) return false;
+  if (!isRecord(value.standards)) return false;
 
   return true;
 }

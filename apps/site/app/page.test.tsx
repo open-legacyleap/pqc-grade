@@ -47,4 +47,21 @@ describe("marketing route", () => {
     expect(link).toBeTruthy();
     expect(link?.textContent).toContain("illustrative");
   });
+
+  test("shows the release coverage summary", () => {
+    const { container } = render(<Home />);
+    const coverage = container.querySelector('[data-testid="release-coverage"]');
+    expect(coverage?.textContent).toContain("Coverage in this release");
+    expect(coverage?.textContent).toContain("detector rules");
+    expect(coverage?.textContent).toContain("gated languages");
+  });
+
+  test("links to the Rules and Standards routes", () => {
+    const { container } = render(<Home />);
+    const hrefs = Array.from(container.querySelectorAll("a")).map((a) =>
+      (a.getAttribute("href") ?? "").replace(/\/+$/, ""),
+    );
+    expect(hrefs).toContain("/rules");
+    expect(hrefs).toContain("/standards");
+  });
 });

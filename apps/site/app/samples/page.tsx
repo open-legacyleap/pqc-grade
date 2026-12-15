@@ -5,7 +5,7 @@ import { IllustrativeStamp } from "@/components/illustrative-stamp";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StatusChip } from "@/components/ui/status-chip";
-import { getSamples } from "@/lib/samples";
+import { getSamples, targetDisplayLabel } from "@/lib/samples";
 import { verdictStatus } from "@/lib/status";
 
 export const metadata: Metadata = {
@@ -15,9 +15,10 @@ export const metadata: Metadata = {
 };
 
 // The sample gallery (change pqcgrade-web-site, task 3.3;
-// restyle-site-tailwind, design D6): every committed sealed envelope, with
-// the illustrative label before any score or verdict on each row. The set
-// grows by adding a file under apps/site/samples/.
+// restyle-site-tailwind, design D6; expand-site-reference-and-samples,
+// design D5/D6): every committed sealed envelope, with the illustrative
+// label before any score or verdict on each row. The set grows by adding a
+// file under apps/site/samples/.
 export default function Samples() {
   const samples = getSamples();
   return (
@@ -39,33 +40,57 @@ export default function Samples() {
         </div>
         <ul className="sample-gallery mt-8 grid list-none grid-cols-1 gap-5 p-0 lg:grid-cols-2">
           {samples.map((sample) => {
-            const { envelope } = sample;
+            const { envelope, meta } = sample;
             const verdictText = envelope.verdict.ranked
               ? envelope.verdict.verdict
               : `verdict withheld (${envelope.verdict.reason ?? "unranked"})`;
+            const languages = envelope.coverage.detectedLanguages
+              .map((l) => `${l.language} (${l.fileCount})`)
+              .join(", ");
             return (
               <li
                 key={sample.slug}
                 className="sample-row min-w-0 rounded-card border border-ink-200 bg-white p-5 sm:p-6"
               >
-                <IllustrativeStamp envelope={envelope} />
+                <IllustrativeStamp envelope={envelope} label={targetDisplayLabel(sample)} />
                 <h2 className="mt-4 break-all text-xl">
                   <Link
                     href={`/samples/${sample.slug}/`}
                     className="text-ink-950 hover:text-accent-700 hover:underline"
                   >
-                    {envelope.target}
+                    {targetDisplayLabel(sample)}
                   </Link>
                 </h2>
+                {meta?.repository && meta?.url ? (
+                  <p className="sample-provenance mt-1 text-sm text-ink-600">
+                    <a
+                      href={meta.url}
+                      className="font-medium text-accent-700 hover:underline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {meta.repository}
+                    </a>
+                    {meta.commit ? (
+                      <>
+                        {" · "}
+                        <span className="font-mono text-xs">{meta.commit}</span>
+                      </>
+                    ) : null}
+                  </p>
+                ) : meta?.repository && meta?.commit ? (
+                  <p className="sample-provenance mt-1 text-sm text-ink-600">
+                    {meta.repository} ·{" "}
+                    <span className="font-mono text-xs">{meta.commit}</span>
+                  </p>
+                ) : null}
                 <p className="sample-row-summary mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-ink-600">
                   <span
                     className="sample-verdict inline-flex flex-wrap items-center gap-2"
                     data-testid="sample-verdict"
                   >
                     <span>Verdict:</span>
-                    <StatusChip
-                      token={verdictStatus(envelope.verdict.verdict)}
-                    >
+                    <StatusChip token={verdictStatus(envelope.verdict.verdict)}>
                       {verdictText}
                     </StatusChip>
                   </span>
@@ -84,6 +109,23 @@ export default function Samples() {
                       {envelope.coverage.filesTotal}
                     </span>{" "}
                     files
+                  </span>
+                </p>
+                <p
+                  className="sample-row-detail mt-2 text-sm text-ink-600"
+                  data-testid="sample-row-detail"
+                >
+                  red{" "}
+                  <span className="font-mono tabular-nums text-ink-900">
+                    {envelope.grades.sec12Strength.red}
+                  </span>{" "}
+                  · yellow{" "}
+                  <span className="font-mono tabular-nums text-ink-900">
+                    {envelope.grades.sec12Strength.yellow}
+                  </span>{" "}
+                  · languages{" "}
+                  <span className="font-mono text-ink-900">
+                    {languages || "none"}
                   </span>
                 </p>
               </li>

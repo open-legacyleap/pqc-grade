@@ -8,7 +8,9 @@ import { CommandBlock } from "@/components/ui/command-block";
 import { GradeTile } from "@/components/ui/grade-tile";
 import { VerdictCard } from "@/components/ui/verdict-card";
 import { SITE_BASE_PATH } from "@/lib/base-path";
-import { getSamples } from "@/lib/samples";
+import { getRulesData } from "@/lib/rules";
+import { getSamples, targetDisplayLabel } from "@/lib/samples";
+import { getStandardsData } from "@/lib/standards";
 
 const COMMAND = "npx pqcgrade scan . --out-dir pqcgrade-out";
 
@@ -21,6 +23,9 @@ const COMMAND = "npx pqcgrade scan . --out-dir pqcgrade-out";
 export default function Home() {
   const samples = getSamples();
   const teaser = samples[0];
+  const rules = getRulesData();
+  const standards = getStandardsData();
+  const gatedLanguages = rules.supported.filter((l) => l.passed).length;
   return (
     <>
       <SiteHeader />
@@ -49,6 +54,15 @@ export default function Home() {
               <CommandBlock command={COMMAND} className="mt-2 sm:mt-3" />
               <p className="hero-requirements mt-2 font-mono text-xs text-ink-500 sm:mt-3">
                 Node.js 20 or later.
+              </p>
+              <p
+                className="hero-coverage mt-2 font-mono text-xs text-ink-500 sm:mt-3"
+                data-testid="release-coverage"
+              >
+                Coverage in this release: {rules.rules.length} detector rules ·{" "}
+                {rules.inventoryRules.length} inventory rules ·{" "}
+                {gatedLanguages} gated languages · {standards.editions.length}{" "}
+                pinned standards editions.
               </p>
               <div className="mt-4 sm:mt-5">
                 {/* A raw anchor does not get next/link's basePath, so
@@ -98,7 +112,7 @@ export default function Home() {
                 All samples
               </Link>
             </div>
-            <IllustrativeStamp envelope={teaser.envelope} />
+            <IllustrativeStamp envelope={teaser.envelope} label={targetDisplayLabel(teaser)} />
             <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-[1.05fr_1fr]">
               <VerdictCard
                 verdict={teaser.envelope.verdict.verdict}
@@ -107,6 +121,11 @@ export default function Home() {
                 <p className="mt-4 text-sm text-ink-600">
                   {teaser.envelope.coverage.filesScanned}/
                   {teaser.envelope.coverage.filesTotal} files scanned
+                  {" · "}
+                  {teaser.envelope.grades.sec12Strength.red} red /{" "}
+                  {teaser.envelope.grades.sec12Strength.yellow} yellow ·{" "}
+                  {teaser.envelope.libraries.length} libraries ·{" "}
+                  {teaser.envelope.coverage.detectedLanguages.length} languages
                 </p>
                 <p className="mt-2 text-sm">
                   <Link
@@ -187,12 +206,26 @@ export default function Home() {
               CycloneDX 1.6 CBOM, and a badge — each carrying coverage and
               basis statements.
             </p>
-            <Link
-              href="/method/"
-              className="shrink-0 font-medium text-accent-700 hover:underline"
-            >
-              Read the method
-            </Link>
+            <span className="flex shrink-0 flex-wrap gap-4">
+              <Link
+                href="/method/"
+                className="font-medium text-accent-700 hover:underline"
+              >
+                Read the method
+              </Link>
+              <Link
+                href="/rules/"
+                className="font-medium text-accent-700 hover:underline"
+              >
+                Detection rules
+              </Link>
+              <Link
+                href="/standards/"
+                className="font-medium text-accent-700 hover:underline"
+              >
+                Standards
+              </Link>
+            </span>
           </div>
         </section>
       </main>

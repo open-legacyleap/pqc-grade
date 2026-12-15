@@ -1,28 +1,32 @@
 // SPDX-License-Identifier: Apache-2.0
 // Builds lib/generated/samples.ts from the committed sealed envelopes
-// under apps/site/samples/ (change pqcgrade-web-site, design D5). Build
-// tooling: filesystem access and ajv validation are allowed here — the
-// served graph never sees this module (site-boundary check).
+// under apps/site/samples/ and their optional provenance sidecars
+// (<slug>.meta.json) (change pqcgrade-web-site, design D5;
+// expand-site-reference-and-samples, design D5). Build tooling: filesystem
+// access and ajv validation are allowed here — the served graph never sees
+// this module (site-boundary check).
 //
 // Every envelope is validated against apps/cli/schemas/result.schema.json
-// before it is embedded; an invalid envelope fails the build.
+// before it is embedded; an invalid envelope or sidecar fails the build.
 
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Ajv } from "ajv";
 
-import { buildManifestSource, slugFromFileName } from "./samples-lib.mjs";
+import {
+  buildManifestSource,
+  isEnvelopeFileName,
+  metaFileNameForSlug,
+  slugFromFileName,
+  validateSampleMeta,
+} from "./samples-lib.mjs";
 
 const siteRoot = fileURLToPath(new URL("..", import.meta.url));
 const repoRoot = join(siteRoot, "..", "..");
 const samplesDir = join(siteRoot, "samples");
 const schemaPath = join(repoRoot, "apps", "cli", "schemas", "result.schema.json");
 const outPath = join(siteRoot, "lib", "generated", "samples.ts");
-
-const fileNames = existsSafe(samplesDir)
-  ? readdirSync(samplesDir).filter((name) => name.endsWith(".json")).sort()
-  : [];
 
 function existsSafe(dir) {
   try {
@@ -32,6 +36,9 @@ function existsSafe(dir) {
     return false;
   }
 }
+
+const allNames = existsSafe(samplesDir) ? readdirSync(samplesDir).sort() : [];
+const fileNames = allNames.filter(isEnvelopeFileName);
 
 if (fileNames.length === 0) {
   console.error(
@@ -61,7 +68,21 @@ for (const fileName of fileNames) {
     }
     process.exit(1);
   }
-  entries.push({ slug: slugFromFileName(fileName), fileName, envelope });
+  const slug = slugFromFileName(fileName);
+  const metaPath = join(samplesDir, metaFileNameForSlug(slug));
+  let meta;
+  if (existsSync(metaPath)) {
+    try {
+      meta = validateSampleMeta(
+        JSON.parse(readFileSync(metaPath, "utf8")),
+        metaFileNameForSlug(slug),
+      );
+    } catch (error) {
+      console.error(`build-samples-manifest: ${error.message}`);
+      process.exit(1);
+    }
+  }
+  entries.push({ slug, fileName, envelope, ...(meta ? { meta } : {}) });
 }
 
 // Deterministic order: sealed scan time descending, then slug. The site

@@ -62,4 +62,42 @@ describe("sample gallery", () => {
       );
     }
   });
+
+  test("rows show committed repository and commit provenance when present", () => {
+    const { container } = render(<Samples />);
+    const withMeta = getSamples().filter((s) => s.meta?.repository && s.meta?.commit);
+    expect(withMeta.length).toBeGreaterThan(0);
+    for (const sample of withMeta) {
+      const row = container.querySelector("li.sample-row");
+      const allText = container.textContent ?? "";
+      expect(allText).toContain(sample.meta!.repository!);
+      expect(allText).toContain(sample.meta!.commit!);
+      expect(row).toBeTruthy();
+      if (sample.meta!.url) {
+        const link = container.querySelector(
+          `a[href="${sample.meta!.url}"]`,
+        );
+        expect(link?.textContent).toContain(sample.meta!.repository!);
+      }
+    }
+    const text = container.textContent ?? "";
+    for (const sample of getSamples()) {
+      expect(text).not.toContain(sample.envelope.target);
+    }
+  });
+
+  test("rows show red/yellow tallies, detected languages, and no absolute path", () => {
+    const { container } = render(<Samples />);
+    const samples = getSamples();
+    const text = container.textContent ?? "";
+    for (const sample of samples) {
+      const { red, yellow } = sample.envelope.grades.sec12Strength;
+      expect(text).toContain(`red ${red}`);
+      expect(text).toContain(`yellow ${yellow}`);
+      for (const lang of sample.envelope.coverage.detectedLanguages) {
+        expect(text).toContain(`${lang.language} (${lang.fileCount})`);
+      }
+    }
+    expect(text).not.toMatch(/\/Users\/[^\s"<]*/);
+  });
 });

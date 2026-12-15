@@ -7,7 +7,11 @@
 // envelope values verbatim (web-site spec: sealed results are never
 // re-derived). Delivery-safe: no filesystem access.
 
-import { SEALED_ENTRIES, type SealedEntry } from "./generated/samples";
+import {
+  SEALED_ENTRIES,
+  type SealedEntry,
+  type SealedEntryMeta,
+} from "./generated/samples";
 import { isSealedEnvelope, type SealedSample } from "./envelope";
 
 /**
@@ -21,6 +25,21 @@ export interface Sample {
   slug: string;
   fileName: string;
   envelope: SealedSample;
+  meta?: SealedEntryMeta;
+}
+
+/**
+ * Stable display label for a sample's target. A committed sidecar label
+ * wins; otherwise the basename of the sealed target is used so an absolute
+ * local path is never rendered. Display labeling only — sealed verdict,
+ * grades, and counts still render verbatim.
+ */
+export function targetDisplayLabel(sample: Pick<Sample, "envelope" | "meta">): string {
+  if (sample.meta?.displayLabel) return sample.meta.displayLabel;
+  const target = sample.envelope.target.replace(/[\\/]+$/, "");
+  const parts = target.split(/[\\/]/);
+  const base = parts[parts.length - 1];
+  return base && base.length > 0 ? base : "scanned target";
 }
 
 /** Validates one manifest entry: structural guard, contract version, tool name. */
@@ -38,7 +57,12 @@ export function validateEntry(entry: SealedEntry): Sample {
   if (entry.envelope.tool.name !== "pqcgrade") {
     throw new Error(`samples: envelope "${entry.fileName}" is not a pqcgrade result`);
   }
-  return { slug: entry.slug, fileName: entry.fileName, envelope: entry.envelope };
+  return {
+    slug: entry.slug,
+    fileName: entry.fileName,
+    envelope: entry.envelope,
+    ...(entry.meta ? { meta: entry.meta } : {}),
+  };
 }
 
 /**

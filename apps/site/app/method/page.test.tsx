@@ -54,4 +54,36 @@ describe("method route", () => {
       expect(text).toContain(verdict);
     }
   });
+
+  test("states the grade tables and verdict derivation order", () => {
+    const { container } = render(<Method />);
+    const text = container.textContent ?? "";
+    expect(text).toContain("none on core paths");
+    expect(text).toContain("core-path use with no PQC adoption");
+    expect(text).toContain("Verdict derivation");
+    expect(text).toContain("quantum-safe is withheld unless all of");
+    expect(text).toContain("coverage-gap");
+    expect(text).toContain("Worked examples");
+    expect(text).toContain("E10");
+  });
+
+  test("states scoring conventions with weights, cap, and threshold", () => {
+    const { container } = render(<Method />);
+    const text = container.textContent ?? "";
+    expect(text).toContain("SEC-11 1");
+    expect(text).toContain("Exposure-zero cap");
+    expect(text).toContain("40");
+    expect(text).toContain("60");
+  });
+
+  test("discloses the unverified CNSA pin and links to reference routes", () => {
+    const { container } = render(<Method />);
+    const text = container.textContent ?? "";
+    expect(text).toContain("unverified");
+    const hrefs = Array.from(container.querySelectorAll("a")).map((a) =>
+      (a.getAttribute("href") ?? "").replace(/\/+$/, ""),
+    );
+    expect(hrefs).toContain("/rules");
+    expect(hrefs).toContain("/standards");
+  });
 });
