@@ -1,0 +1,15 @@
+PQC Grade
+Copyright 2026 achalaggarwal-leap
+
+This product includes software derived from the leapscore project,
+an open-source cryptographic inventory scanner licensed under the Apache
+License, Version 2.0. The following components of PQC Grade are derived
+from that project and were modified for this product: the DER/PEM key and
+certificate reader, the path classifier, the algorithm normalizers, and the
+detection rule tables. See THIRD_PARTY.md for the file-level ledger with
+SPDX identifiers and modification statements.
+
+The upstream project is credited factually by name. PQC Grade is not
+affiliated with, endorsed by, or connected to the upstream project's
+maintainers, and no upstream logo, marketing text, or link to any upstream
+assessment or call to action is used in this product.

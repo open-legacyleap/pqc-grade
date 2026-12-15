@@ -1,6 +1,8 @@
 node_modules/
 dist/
 dist-test/
+.next/
+out/
 *.tsbuildinfo
 npm-debug.log*
 .DS_Store
@@ -8,3 +10,4 @@ npm-debug.log*
 .scanner-compare/
 .bin/
 pqcgrade-out/
+.tmp-shots/

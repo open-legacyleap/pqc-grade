@@ -19,7 +19,7 @@ const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
 const CHECKS = [
   { name: "test suite (schema, determinism, citations, fixtures)", pre: "build:test", cmd: process.execPath, args: [join(repoRoot, "scripts", "run-tests.mjs"), "dist-test/test"] },
-  { name: "brand grep", cmd: process.execPath, args: [join(repoRoot, "scripts", "release-check.mjs")] },
+  { name: "brand grep + tarball parity", cmd: process.execPath, args: [join(repoRoot, "..", "scripts", "release-check.mjs")] },
   { name: "standards data (cited rows, edition pins)", pre: "build", cmd: process.execPath, args: [join(repoRoot, "scripts", "verify-standards.mjs")] },
   { name: "fixture gate", pre: "build", cmd: process.execPath, args: [join(repoRoot, "scripts", "run-fixture-gate.mjs"), "--check-only"] },
   { name: "package contents (npm pack --dry-run)", cmd: "npm", args: ["pack", "--dry-run"] },
