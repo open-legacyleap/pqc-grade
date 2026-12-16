@@ -3,9 +3,18 @@
 # Publishes the `pqcgrade` CLI from apps/cli. The page site is deployed
 # separately by pages.yml; this workflow only touches the npm registry.
 #
-# Set once in the repository: Settings -> Secrets and variables -> Actions ->
-# new repository secret NPM_TOKEN, a granular access token with read/write on
-# packages and 2FA bypass enabled.
+# Authentication: the first release bootstraps with the NPM_TOKEN repository
+# secret (a granular access token), because npm can only bind a trusted
+# publisher to a package that already exists. Once 0.1.0 is on the registry,
+# configure trusted publishing for this workflow —
+#
+#   npm trust github pqcgrade --file publish.yml \
+#     --repo open-legacyleap/pqc-grade --allow-publish
+#
+# — and delete NPM_TOKEN. From then on the id-token permission below is the
+# only credential needed, provenance is automatic, and no long-lived secret
+# exists. This matters: npm retires direct publishing with 2FA-bypass tokens
+# on 2027-02-28.
 name: publish
 
 on:
@@ -24,8 +33,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: 24
+          # No dependency cache in a release build: a poisoned cache is a
+          # supply-chain risk and buys little here.
+          package-manager-cache: false
           registry-url: https://registry.npmjs.org
       - name: Install workspaces
         run: npm ci

@@ -12,6 +12,15 @@
     "cbom"
   ],
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/open-legacyleap/pqc-grade.git",
+    "directory": "apps/cli"
+  },
+  "homepage": "https://open-legacyleap.github.io/pqc-grade/",
+  "bugs": {
+    "url": "https://github.com/open-legacyleap/pqc-grade/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=20"
