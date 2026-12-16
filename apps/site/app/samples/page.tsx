@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { IllustrativeStamp } from "@/components/illustrative-stamp";
+import {
+  IllustrativeMarker,
+  IllustrativeNotice,
+} from "@/components/illustrative-stamp";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StatusChip } from "@/components/ui/status-chip";
@@ -16,16 +19,18 @@ export const metadata: Metadata = {
 
 // The sample gallery (change pqcgrade-web-site, task 3.3;
 // restyle-site-tailwind, design D6; expand-site-reference-and-samples,
-// design D5/D6): every committed sealed envelope, with the illustrative
-// label before any score or verdict on each row. The set grows by adding a
-// file under apps/site/samples/.
+// design D5/D6; sample-gallery-illustrative-notice, design D1-D5): every
+// committed sealed envelope, ordered by sealed scan time. The gallery
+// presents more than one sample, so the illustrative statement is stated
+// once above the grid and each row carries a compact marker before its
+// verdict. The set grows by adding a file under apps/site/samples/.
 export default function Samples() {
   const samples = getSamples();
   return (
     <>
       <SiteHeader />
       <main className="mx-auto max-w-report px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <div className="max-w-prose">
+        <div className="sample-intro">
           <p className="font-mono text-xs font-medium uppercase tracking-widest text-accent-700">
             Committed sample reports
           </p>
@@ -36,6 +41,7 @@ export default function Samples() {
             site renders the sealed result verbatim — nothing is recomputed.
           </p>
         </div>
+        <IllustrativeNotice className="mt-6" />
         <ul className="sample-gallery mt-8 grid list-none grid-cols-1 gap-5 p-0 lg:grid-cols-2">
           {samples.map((sample) => {
             const { envelope, meta } = sample;
@@ -50,8 +56,8 @@ export default function Samples() {
                 key={sample.slug}
                 className="sample-row min-w-0 rounded-card border border-ink-200 bg-white p-5 sm:p-6"
               >
-                <IllustrativeStamp envelope={envelope} label={targetDisplayLabel(sample)} />
-                <h2 className="mt-4 break-all text-xl">
+                <IllustrativeMarker />
+                <h2 className="mt-1 break-all text-xl">
                   <Link
                     href={`/samples/${sample.slug}/`}
                     className="text-ink-950 hover:text-accent-700 hover:underline"
@@ -75,11 +81,19 @@ export default function Samples() {
                         <span className="font-mono text-xs">{meta.commit}</span>
                       </>
                     ) : null}
+                    {" · sealed "}
+                    <time dateTime={envelope.scanTime}>
+                      {envelope.scanTime.slice(0, 10)}
+                    </time>
                   </p>
                 ) : meta?.repository && meta?.commit ? (
                   <p className="sample-provenance mt-1 text-sm text-ink-600">
                     {meta.repository} ·{" "}
                     <span className="font-mono text-xs">{meta.commit}</span>
+                    {" · sealed "}
+                    <time dateTime={envelope.scanTime}>
+                      {envelope.scanTime.slice(0, 10)}
+                    </time>
                   </p>
                 ) : null}
                 <p className="sample-row-summary mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-ink-600">

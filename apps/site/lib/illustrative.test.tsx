@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 // @vitest-environment jsdom
-// Holds the illustrative-labeling rule (change pqcgrade-web-site, task
-// 3.5): the shared stamp appears on every view that presents a sample —
-// gallery row, detail page, and home teaser. Removing the stamp from any
-// view fails the matching assertion here.
+// Holds the illustrative-labeling rule (change pqcgrade-web-site, task 3.5;
+// sample-gallery-illustrative-notice): a view presenting exactly one sample
+// carries the full stamp with that sample (detail page, home showcase), and a
+// view presenting more than one states the statement once in a notice and
+// marks every sample before its score. Removing a label from any view fails
+// the matching assertion here.
 
 import { render } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
@@ -14,6 +16,8 @@ import SampleDetail from "../app/samples/[slug]/page";
 import { getSamples } from "./samples";
 
 const STAMP = '[data-testid="illustrative-stamp"]';
+const NOTICE = '[data-testid="illustrative-notice"]';
+const MARKER = '[data-testid="illustrative-marker"]';
 
 describe("illustrative labeling on every sample view", () => {
   test("the home showcase carries one stamp per presented sample", () => {
@@ -27,12 +31,17 @@ describe("illustrative labeling on every sample view", () => {
     }
   });
 
-  test("every gallery row carries the stamp", () => {
+  test("the gallery states the statement once and marks every row", () => {
     const { container } = render(<Samples />);
+    expect(container.querySelectorAll(NOTICE).length).toBe(1);
     const rows = container.querySelectorAll("li.sample-row");
     expect(rows.length).toBeGreaterThan(0);
     for (const row of rows) {
-      expect(row.querySelector(STAMP)).toBeTruthy();
+      expect(row.querySelector(MARKER), "every gallery row is marked").toBeTruthy();
+      expect(
+        row.querySelector(STAMP),
+        "the full stamp is not repeated per row",
+      ).toBeNull();
     }
   });
 
@@ -49,10 +58,10 @@ describe("illustrative labeling on every sample view", () => {
     }
   });
 
-  test("the stamp states what the sample is and is not", () => {
+  test("the shared notice states what the samples are and are not", () => {
     const { container } = render(<Samples />);
-    const stamp = container.querySelector(STAMP);
-    const text = stamp?.textContent ?? "";
+    const notice = container.querySelector(NOTICE);
+    const text = notice?.textContent ?? "";
     expect(text).toContain("Illustrative sample");
     expect(text).toContain("not a verdict on the project");
     expect(text).toContain("not a customer scan");

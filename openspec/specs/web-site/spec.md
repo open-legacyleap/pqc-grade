@@ -161,10 +161,12 @@ of the shipped scanner and committed to the repository.
 
 Every view that presents a sample — gallery row, detail page, and any
 teaser — SHALL state that the sample is illustrative and is not a verdict on
-the scanned project or a customer scan. The illustrative statement SHALL be
-carried once per presented sample within that view and SHALL NOT be repeated
-in page chrome or metadata such as headings, eyebrows, intro copy, or page
-titles.
+the scanned project or a customer scan. A view that presents one sample SHALL
+carry the statement with that sample. A view that presents more than one
+sample SHALL state the statement once for the view, in a dedicated notice
+outside page chrome, and SHALL mark each presented sample as illustrative
+before its score or verdict. The statement SHALL NOT be repeated in page
+chrome or metadata such as headings, eyebrows, intro copy, or page titles.
 
 #### Scenario: Label precedes the score
 
@@ -179,6 +181,20 @@ titles.
 - **THEN** the required illustrative statement appears on the sample view,
   while headings, eyebrows, intro copy, and page titles use neutral sample
   wording without repeating the illustrative qualifier
+
+#### Scenario: A multi-sample view states the statement once
+
+- **WHEN** a visitor loads a view that presents more than one sample
+- **THEN** the illustrative statement appears exactly once for that view in a
+  dedicated notice outside its headings, eyebrows, intro copy, and title, and
+  every presented sample carries an illustrative marker before its score or
+  verdict
+
+#### Scenario: A single-sample view carries the statement with its sample
+
+- **WHEN** a visitor loads a view that presents exactly one sample
+- **THEN** the illustrative statement appears once with that sample and
+  before its score or verdict
 
 ### Requirement: Method route
 

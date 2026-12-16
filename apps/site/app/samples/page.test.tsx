@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // @vitest-environment jsdom
-// Holds the sample gallery contract (change pqcgrade-web-site, task 3.3):
-// every committed envelope appears as a row, and the illustrative label
-// precedes any score or verdict on every row.
+// Holds the sample gallery contract (change pqcgrade-web-site, task 3.3;
+// sample-gallery-illustrative-notice, design D7): every committed envelope
+// appears as a row and is marked illustrative before any score or verdict,
+// while the view states the illustrative statement exactly once.
 
 import { render } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
@@ -24,18 +25,42 @@ describe("sample gallery", () => {
     const { container } = render(<Samples />);
     const rows = container.querySelectorAll("li.sample-row");
     for (const row of rows) {
-      const stamp = row.querySelector('[data-testid="illustrative-stamp"]');
+      const marker = row.querySelector('[data-testid="illustrative-marker"]');
       const verdict = row.querySelector('[data-testid="sample-verdict"]');
-      expect(stamp, "every row carries the illustrative stamp").toBeTruthy();
+      expect(marker, "every row carries the illustrative marker").toBeTruthy();
       expect(verdict, "every row states the sealed verdict").toBeTruthy();
-      // DOCUMENT_POSITION_FOLLOWING on the stamp means the verdict comes
+      // DOCUMENT_POSITION_FOLLOWING on the marker means the verdict comes
       // after it in document order.
-      const position = stamp!.compareDocumentPosition(verdict!);
+      const position = marker!.compareDocumentPosition(verdict!);
       expect(
         position & Node.DOCUMENT_POSITION_FOLLOWING,
         "the illustrative label must precede the score on every row",
       ).toBeTruthy();
     }
+  });
+
+  test("the view states the illustrative statement exactly once", () => {
+    const { container } = render(<Samples />);
+    const notices = container.querySelectorAll('[data-testid="illustrative-notice"]');
+    expect(notices.length).toBe(1);
+    const notice = notices[0];
+    const text = notice.textContent ?? "";
+    expect(text).toContain("Illustrative sample");
+    expect(text).toContain("not a verdict on the project");
+    expect(text).toContain("not a customer scan");
+    // The statement is a dedicated notice, not part of the page chrome.
+    const intro = container.querySelector("main .sample-intro");
+    expect(intro, "the gallery carries an intro block").toBeTruthy();
+    expect(intro!.contains(notice)).toBe(false);
+    // It precedes every presented score.
+    const firstVerdict = container.querySelector('[data-testid="sample-verdict"]');
+    expect(firstVerdict, "the gallery states a verdict").toBeTruthy();
+    expect(
+      notice.compareDocumentPosition(firstVerdict!) & Node.DOCUMENT_POSITION_FOLLOWING,
+      "the notice must precede the scores it qualifies",
+    ).toBeTruthy();
+    // The full stamp is reserved for single-sample views.
+    expect(container.querySelector('[data-testid="illustrative-stamp"]')).toBeNull();
   });
 
   test("each row links to its pre-rendered detail route", () => {
@@ -86,19 +111,43 @@ describe("sample gallery", () => {
     }
   });
 
-  test("page chrome stays neutral while each row carries the illustrative stamp", () => {
+  test("rows show the sealed scan date in their provenance line", () => {
+    const { container } = render(<Samples />);
+    const withProvenance = getSamples().filter(
+      (s) => s.meta?.repository && s.meta?.commit,
+    );
+    expect(withProvenance.length).toBeGreaterThan(0);
+    const dates = withProvenance.map((s) => s.envelope.scanTime.slice(0, 10));
+    const times = Array.from(container.querySelectorAll("li.sample-row time"));
+    expect(times.length).toBe(withProvenance.length);
+    for (const time of times) {
+      expect(time.getAttribute("datetime")).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+      expect(dates).toContain(time.textContent);
+    }
+    const text = container.textContent ?? "";
+    for (const date of dates) {
+      expect(text).toContain(`sealed ${date}`);
+    }
+  });
+
+  test("page chrome stays neutral while every row is marked illustrative", () => {
     const { container } = render(<Samples />);
     expect(metadata.title).toBe("Sample reports — PQC Grade");
     expect(String(metadata.title)).not.toMatch(/illustrative/i);
     expect(String(metadata.description)).not.toMatch(/illustrative/i);
     expect(container.querySelector("h1")?.textContent).toBe("Sample reports");
-    const intro = container.querySelector("main .max-w-prose");
+    const intro = container.querySelector("main .sample-intro");
     expect(intro?.textContent ?? "").not.toMatch(/illustrative/i);
+    const notice = container.querySelector('[data-testid="illustrative-notice"]');
+    expect(notice?.textContent).toContain("Illustrative samples");
+    expect(notice?.textContent).toContain("not a verdict on the project");
+    expect(notice?.textContent).toContain("not a customer scan");
+    for (const heading of Array.from(container.querySelectorAll("h1, h2, h3"))) {
+      expect(heading.textContent ?? "").not.toMatch(/illustrative/i);
+    }
     for (const row of Array.from(container.querySelectorAll("li.sample-row"))) {
-      const stamp = row.querySelector('[data-testid="illustrative-stamp"]');
-      expect(stamp?.textContent).toContain("Illustrative sample");
-      expect(stamp?.textContent).toContain("not a verdict on the project");
-      expect(stamp?.textContent).toContain("not a customer scan");
+      const marker = row.querySelector('[data-testid="illustrative-marker"]');
+      expect(marker?.textContent).toContain("Illustrative sample");
     }
   });
 
