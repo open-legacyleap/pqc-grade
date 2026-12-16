@@ -45,7 +45,21 @@ jobs:
       - name: Build the published dist
         # The gate compiles dist-test/, not dist/; the tarball ships dist/.
         run: npm run build -w pqcgrade
+      - name: Check whether this version is already on npm
+        # A version can be published here or triggered again by the release
+        # event. Republishing the same version is rejected by npm, so a repeat
+        # run is a no-op instead of a failure.
+        id: version
+        run: |
+          version=$(node -p "require('./apps/cli/package.json').version")
+          if npm view "pqcgrade@$version" version >/dev/null 2>&1; then
+            echo "pqcgrade@$version is already published; skipping."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Publish pqcgrade with provenance
+        if: steps.version.outputs.publish == 'true'
         run: npm publish -w pqcgrade --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
