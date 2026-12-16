@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // The single build-time deployment value (design D3). Flip SITE_BASE when
 // hosting is decided; every internal link, asset, and canonical URL follows.
-// The repository has no git remote yet, so this is the repo-path default.
+// Deployed as a GitHub Pages project site at open-legacyleap/pqc-grade.
 
-export const SITE_BASE = "https://element5.github.io/pqcgrade";
+export const SITE_BASE = "https://open-legacyleap.github.io/pqc-grade";
 
 const parsed = new URL(SITE_BASE);
 const pathname = parsed.pathname.replace(/\/+$/, "");
