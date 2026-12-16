@@ -34,9 +34,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          # No dependency cache in a release build: a poisoned cache is a
-          # supply-chain risk and buys little here.
-          package-manager-cache: false
+          # No dependency cache in a release build: it is a supply-chain risk
+          # and buys little on a job that runs once per release.
           registry-url: https://registry.npmjs.org
       - name: Install workspaces
         run: npm ci
