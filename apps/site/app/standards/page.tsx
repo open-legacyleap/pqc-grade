@@ -11,6 +11,8 @@ import {
 } from "@/lib/standards";
 import { severityStatus } from "@/lib/status";
 
+import { VerificationNotice } from "./verification-notice";
+
 export const metadata: Metadata = {
   title: "Standards — PQC Grade",
   description:
@@ -47,7 +49,6 @@ function CitationCell({ citation }: { citation: StandardsCitation }) {
 
 export default function Standards() {
   const data = getStandardsData();
-  const unverified = data.editions.filter((e) => e.verification !== "verified");
   const profiles = [data.profiles.nist, data.profiles.cnsa2] as const;
 
   return (
@@ -64,22 +65,7 @@ export default function Standards() {
             section, edition, and retrieval date. Pinned standards data
             version: <code className="font-mono text-ink-900">{data.version}</code>.
           </p>
-          {unverified.length > 0 ? (
-            <p className="mt-4 rounded-card border border-ink-200 bg-ink-50/60 p-4 text-sm leading-relaxed text-ink-700">
-              <StatusChip token="neutral">unverified</StatusChip>{" "}
-              {unverified.length === 1
-                ? `One pinned edition is not yet verified against its primary source: ${unverified[0].title} (${unverified[0].edition}).`
-                : `${unverified.length} pinned editions are not yet verified against their primary sources.`}{" "}
-              It is disclosed as unverified and the release gate blocks release
-              until its primary source is checked.
-            </p>
-          ) : (
-            <p className="mt-4 rounded-card border border-ink-200 bg-ink-50/60 p-4 text-sm leading-relaxed text-ink-700">
-              <StatusChip token="success">verified</StatusChip> All{" "}
-              {data.editions.length} pinned editions are verified against their
-              primary sources.
-            </p>
-          )}
+          <VerificationNotice editions={data.editions} />
         </div>
 
         <section className="mt-10" aria-labelledby="editions-heading">

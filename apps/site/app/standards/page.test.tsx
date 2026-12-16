@@ -5,11 +5,12 @@
 // snapshot, and the unverified-pin disclosure.
 
 import { render } from "@testing-library/react";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import { getStandardsData } from "@/lib/standards";
 
 import Standards from "./page";
+import { VerificationNotice } from "./verification-notice";
 
 describe("standards route", () => {
   test("lists every pinned edition with edition date, URL, and verification state", () => {
@@ -26,25 +27,34 @@ describe("standards route", () => {
     }
   });
 
-  test("discloses a planted unverified pin", async () => {
-    vi.resetModules();
-    const actual = await vi.importActual<typeof import("@/lib/standards")>(
-      "@/lib/standards",
+  test("discloses a planted unverified pin", () => {
+    const { container } = render(
+      <VerificationNotice
+        editions={[
+          { title: "Planted source", edition: "1999", verification: "unverified" },
+          { title: "Verified source", edition: "1999", verification: "verified" },
+        ]}
+      />,
     );
-    const planted = structuredClone(actual.getStandardsData());
-    planted.editions[0]!.verification = "unverified";
-    vi.doMock("@/lib/standards", () => ({
-      ...actual,
-      getStandardsData: () => planted,
-    }));
-    const { default: PlantedStandards } = await import("./page");
-    const { container, unmount } = render(<PlantedStandards />);
     const text = container.textContent ?? "";
     expect(text).toContain("unverified");
-    expect(text).toContain(planted.editions[0]!.title);
-    unmount();
-    vi.doUnmock("@/lib/standards");
-    vi.resetModules();
+    expect(text).toContain("Planted source");
+    expect(text).not.toContain("Verified source");
+  });
+
+  test("states that every pin is verified when none is unverified", () => {
+    const { container } = render(
+      <VerificationNotice
+        editions={[
+          { title: "One", edition: "1999", verification: "verified" },
+          { title: "Two", edition: "1999", verification: "verified" },
+        ]}
+      />,
+    );
+    const text = container.textContent ?? "";
+    expect(text).toContain("verified");
+    expect(text).toContain("All 2 pinned editions are verified");
+    expect(text).not.toContain("unverified");
   });
 
   test("renders both profile status tables with citations and anchors", () => {
