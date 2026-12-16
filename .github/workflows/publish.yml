@@ -3,18 +3,17 @@
 # Publishes the `pqcgrade` CLI from apps/cli. The page site is deployed
 # separately by pages.yml; this workflow only touches the npm registry.
 #
-# Authentication: the first release bootstraps with the NPM_TOKEN repository
-# secret (a granular access token), because npm can only bind a trusted
-# publisher to a package that already exists. Once 0.1.0 is on the registry,
-# configure trusted publishing for this workflow —
+# Authentication is trusted publishing (OIDC): npm trusts exactly this
+# workflow file in this repository, so the id-token permission below is the
+# only credential and there is no long-lived secret. Provenance is generated
+# automatically and recorded in the registry.
 #
-#   npm trust github pqcgrade --file publish.yml \
-#     --repo open-legacyleap/pqc-grade --allow-publish
+# 0.1.0 was bootstrapped with a granular token, because npm only lets you
+# bind a trusted publisher to a package that already exists. That token has
+# been deleted. If this job reports ENEEDAUTH, check that the trusted
+# publisher still names `publish.yml`:
 #
-# — and delete NPM_TOKEN. From then on the id-token permission below is the
-# only credential needed, provenance is automatic, and no long-lived secret
-# exists. This matters: npm retires direct publishing with 2FA-bypass tokens
-# on 2027-02-28.
+#   npm trust list pqcgrade
 name: publish
 
 on:
@@ -71,5 +70,3 @@ jobs:
       - name: Publish pqcgrade with provenance
         if: steps.version.outputs.publish == 'true'
         run: npm publish -w pqcgrade --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
