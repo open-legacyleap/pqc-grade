@@ -14,7 +14,8 @@ uncited rows (see `test/standards-data.test.ts`, `test/rules-data.test.ts`).
 
 ## Verification log
 
-All primary sources below were retrieved and inspected on 2026-12-15.
+All primary sources below were retrieved and inspected on 2026-12-15; the
+CNSA 2.0 advisory was verified on 2026-12-16.
 
 | Source | Edition | Verification |
 | --- | --- | --- |
@@ -33,7 +34,7 @@ All primary sources below were retrieved and inspected on 2026-12-15.
 | RFC 5869 (HKDF) | May 2010 | Header checked. |
 | RFC 8018 (PKCS #5 v2.0) | January 2017 | Header checked. |
 | RFC 9106 (Argon2) | September 2021 | Header checked. |
-| **NSA CNSA 2.0 advisory** | **CNSA 2.0 FAQ v2.2 (October 2026) — secondary-sourced** | **NOT VERIFIED.** The primary hosts (`media.defense.gov`, `www.nsa.gov`) return HTTP 403 from this environment — as they did for the upstream reference's build environment — and the Internet Archive holds no snapshots. The edition is recorded from secondary sourcing (the upstream reference's source note, 5 Dec 2026). **The release gate fails while this pin is unverified.** Verify against the primary FAQ before the first release. |
+| NSA CNSA 2.0 advisory, *CNSA Suite 2.0 and Quantum Computing FAQ* | CNSA 2.0 FAQ v2.2 (October 2026; U/OO/6072712-26, PP-26-3194) | Verified against the primary document on 2026-12-16: the header and page count (31) match the pin, and the §CNSA 2.0 algorithm table, §Timeframe, and the SLH-DSA and SHA-3/SHA-256 answers were read. `media.defense.gov` returned HTTP 403, so the text was obtained through a text-extraction proxy (`r.jina.ai`); verification rests on that extracted text, not on a PDF render. |
 
 The pinned editions live in `data/standards/editions.json`. Each entry records
 its verification state; `unverified` blocks release.
@@ -71,17 +72,27 @@ are enabled; C# and Rust are enabled only because their fixtures pass.
   requirement is therefore met by the agent's row-by-row verification plus the
   user's delegation; a human second reviewer should re-check the table before
   the first public release if desired.
-- **Outstanding:** the CNSA 2.0 rows remain unverified pending primary-source
-  access. Task 2.3 stays open until then.
+- **Outstanding:** none. The CNSA 2.0 rows were verified against the primary
+  advisory on 2026-12-16, closing task 2.3.
 
 ## Known suspects carried from the reference
 
-The design flags three reference rows as suspect; they are implemented per the
-PQC Grade specs and marked for re-check when the CNSA advisory is pinned:
+The design flags three reference rows as suspect. The CNSA 2.0 advisory is now
+verified against its primary document, and that document settles two of them;
+one remains a documented deviation:
 
-- the P-256 rule wording (implemented as a Yellow strength finding under
-  CNSA 2.0; the upstream excluded P-256 from its strength tally — documented
-  deviation in `docs/grading.md`);
-- the SLH-DSA row under CNSA 2.0 (the spec's Category 5 set does not include
-  SLH-DSA, so a PQC use of SLH-DSA does not count as standard under CNSA 2.0);
-- the SHA-256 KDF/signature rules (re-check against the advisory when pinned).
+- the P-256 rule wording stays a documented deviation. The advisory says only
+  that larger RSA or ECC sizes do not address the threat ("No. RSA and ECC are
+  the main algorithms that need to be replaced"), which does not settle whether
+  a P-256 use is a strength gap (Yellow) or simply a non-approved algorithm.
+  PQC Grade raises a Yellow strength finding; the reference implementation
+  excluded P-256 from its strength tally (documented deviation in
+  `docs/grading.md`).
+- the SLH-DSA row under CNSA 2.0 is confirmed: "While SLH-DSA is hash-based, it
+  is not part of CNSA and is not approved for any use in NSS." The Category 5
+  set does not include SLH-DSA, so a PQC use of SLH-DSA does not count as
+  standard under CNSA 2.0.
+- the SHA-256 KDF and signature rules are confirmed. On using SHA-256 for DRBGs
+  and KDFs the advisory answers "No ... these higher-level primitives should be
+  composed of CNSA 2.0 hashes or block ciphers"; the general-purpose hash is
+  SHA-384 or SHA-512, and signatures use ML-DSA-87.

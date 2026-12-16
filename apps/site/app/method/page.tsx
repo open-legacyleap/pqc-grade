@@ -147,7 +147,21 @@ export default function Method() {
               standards page discloses every unverified pin and the release gate
               blocks release until it is verified.
             </p>
-          ) : null}
+          ) : (
+            <div className="mt-4 rounded-card border border-ink-200 bg-ink-50/60 p-4 text-sm leading-relaxed text-ink-700">
+              <p>
+                <StatusChip token="success">verified</StatusChip> Pinned editions
+                the profiles cite, as committed in the standards data:
+              </p>
+              <ul className="mt-2 space-y-1">
+                {standards.editions.map((edition) => (
+                  <li key={edition.id}>
+                    {edition.title} · {edition.edition} · {edition.verification}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
 
         <section className="mt-10" aria-labelledby="indicators-heading">

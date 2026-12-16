@@ -73,7 +73,13 @@ export default function Standards() {
               It is disclosed as unverified and the release gate blocks release
               until its primary source is checked.
             </p>
-          ) : null}
+          ) : (
+            <p className="mt-4 rounded-card border border-ink-200 bg-ink-50/60 p-4 text-sm leading-relaxed text-ink-700">
+              <StatusChip token="success">verified</StatusChip> All{" "}
+              {data.editions.length} pinned editions are verified against their
+              primary sources.
+            </p>
+          )}
         </div>
 
         <section className="mt-10" aria-labelledby="editions-heading">

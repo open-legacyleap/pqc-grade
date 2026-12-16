@@ -367,7 +367,8 @@ export interface EditionPin {
   verification: "verified" | "unverified";
   /** Retrieval date (ISO 8601). */
   retrieved: string;
-  url?: string;
+  /** URL of the document relied on; a bare host is not acceptable. */
+  url: string;
   /** Free-form verification note. */
   note?: string;
 }

@@ -38,6 +38,7 @@ function representativeResult(): ScanResult {
           edition: "2026-10",
           verification: "verified",
           retrieved: "2026-12-15",
+          url: "https://doi.org/10.6028/NIST.IR.8547",
         },
       ],
       snapshot: { version: "2026-12-15", date: "2026-12-15", stale: false },

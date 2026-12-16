@@ -4,7 +4,7 @@
 
 export const STANDARDS_DATA = 
 {
-  "version": "2026-12-15",
+  "version": "2026-12-16",
   "editions": [
     {
       "id": "ir-8547",
@@ -100,10 +100,10 @@ export const STANDARDS_DATA =
       "id": "cnsa-2-0",
       "title": "NSA CNSA 2.0 advisory (Commercial National Security Algorithm Suite and Quantum Computing FAQ)",
       "edition": "CNSA 2.0 FAQ v2.2 (October 2026)",
-      "verification": "unverified",
-      "retrieved": "2026-12-15",
-      "url": "https://media.defense.gov/",
-      "note": "Edition per secondary sourcing: the upstream reference's source note (1.1.0-nsa-source-note.md, 5 Dec 2026) attributes 'CNSA 2.0 FAQ v2.2 (Oct 2026)'. PRIMARY SOURCE NOT VERIFIED: media.defense.gov and www.nsa.gov return HTTP 403 from this environment (as they did for the upstream build environment), and the Internet Archive holds no snapshots. The release gate fails while this pin is unverified; verify against the primary FAQ before the first release. Do not treat the edition as confirmed."
+      "verification": "verified",
+      "retrieved": "2026-12-16",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+      "note": "Verified against the primary document on 2026-12-16. Header: U/OO/6072712-26 | PP-26-3194 | October 2026 Ver. 2.2; 'NSA | CNSA Suite 2.0 and Quantum Computing FAQ'; 31 pages, matching the pinned edition. Read: the CNSA 2.0 algorithm table (AES-256, ML-KEM-1024, ML-DSA-87, SHA-384/512, LMS/XMSS, SHA3-384/512 hardware-only), the Timeframe answers, and the SLH-DSA and SHA-3/SHA-256 answers. Retrieval route: media.defense.gov returns HTTP 403 from this environment, so the document text was obtained through a text-extraction proxy (r.jina.ai) rather than a direct PDF fetch. Verification rests on that extracted text, not on a PDF render."
     }
   ],
   "profiles": {
@@ -493,7 +493,7 @@ export const STANDARDS_DATA =
     },
     "cnsa2": {
       "profile": "cnsa2",
-      "description": "Algorithm status table for the CNSA 2.0 profile. Same sources as the NIST table, plus the Category 5 requirement: a PQC use counts as standard only when a Category 5 parameter set is visible in source. The CNSA 2.0 advisory citation is UNVERIFIED: the edition (FAQ v2.2, October 2026) is per secondary sourcing, and the primary source (media.defense.gov / www.nsa.gov) returns HTTP 403 from this environment; the release gate fails until the primary source is verified.",
+      "description": "Algorithm status table for the CNSA 2.0 profile. Same sources as the NIST table, plus the Category 5 requirement: a PQC use counts as standard only when a Category 5 parameter set is visible in source. The CNSA 2.0 advisory edition (FAQ v2.2, October 2026) is verified against the primary document (PP-26-3194); see docs/verification.md for the retrieval route.",
       "category5": {
         "description": "Under CNSA 2.0, a PQC use counts as standard only when one of these Category 5 parameter sets is visible in source. Category levels are defined by NIST IR 8547 Table 1.",
         "parameterSets": [
@@ -1068,9 +1068,9 @@ export const STANDARDS_DATA =
       "citation": {
         "document": "NSA CNSA 2.0 advisory",
         "section": "Symmetric requirements",
-        "edition": "CNSA 2.0 FAQ v2.2 (October 2026, secondary-sourced; primary not verified)",
-        "retrieved": "2026-12-15",
-        "url": "https://www.iad.gov/niyte/CNSA/default.cfm"
+        "edition": "CNSA 2.0 FAQ v2.2 (October 2026)",
+        "retrieved": "2026-12-16",
+        "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF"
       }
     },
     {
@@ -1083,13 +1083,13 @@ export const STANDARDS_DATA =
       "profiles": [
         "cnsa2"
       ],
-      "note": "CNSA 2.0 strength gap: SHA-256 used in a signature context. Known suspect from the reference implementation: the SHA-256 KDF/signature rule wording must be re-checked against the advisory when it is pinned.",
+      "note": "CNSA 2.0 strength gap: SHA-256 used in a signature context. Settled against the primary advisory (PP-26-3194): the CNSA 2.0 general-purpose hash is SHA-384 or SHA-512, and digital signatures use ML-DSA-87; SHA-256 is not in the suite.",
       "citation": {
         "document": "NSA CNSA 2.0 advisory",
         "section": "Hash requirements",
-        "edition": "CNSA 2.0 FAQ v2.2 (October 2026, secondary-sourced; primary not verified)",
-        "retrieved": "2026-12-15",
-        "url": "https://www.iad.gov/niyte/CNSA/default.cfm"
+        "edition": "CNSA 2.0 FAQ v2.2 (October 2026)",
+        "retrieved": "2026-12-16",
+        "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF"
       }
     },
     {
@@ -1102,13 +1102,13 @@ export const STANDARDS_DATA =
       "profiles": [
         "cnsa2"
       ],
-      "note": "CNSA 2.0 strength gap: SHA-256 used as the digest of a key derivation function. Known suspect from the reference implementation; re-check against the advisory when pinned.",
+      "note": "CNSA 2.0 strength gap: SHA-256 used as the digest of a key derivation function. Settled against the primary advisory (PP-26-3194): asked whether SHA-3 or SHA-256 may be used for DRBGs and KDFs, it answers \"No ... these higher-level primitives should be composed of CNSA 2.0 hashes or block ciphers.\"",
       "citation": {
         "document": "NSA CNSA 2.0 advisory",
         "section": "KDF requirements",
-        "edition": "CNSA 2.0 FAQ v2.2 (October 2026, secondary-sourced; primary not verified)",
-        "retrieved": "2026-12-15",
-        "url": "https://www.iad.gov/niyte/CNSA/default.cfm"
+        "edition": "CNSA 2.0 FAQ v2.2 (October 2026)",
+        "retrieved": "2026-12-16",
+        "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF"
       }
     },
     {
@@ -1122,13 +1122,13 @@ export const STANDARDS_DATA =
       "profiles": [
         "cnsa2"
       ],
-      "note": "CNSA 2.0 strength gap for P-256. Known suspect from the reference implementation: the upstream P-256 rule wording is imprecise (design risks); the exact CNSA 2.0 boundary must be re-checked against the advisory when pinned.",
+      "note": "CNSA 2.0 strength gap for P-256. Known suspect, kept as a documented deviation: the primary advisory (PP-26-3194) says only that larger RSA or ECC sizes do not address the threat (\"No. RSA and ECC are the main algorithms that need to be replaced\") and does not settle whether a P-256 use is a strength gap (Yellow) or simply a non-approved algorithm. The reference implementation excluded P-256 from its strength tally; see docs/verification.md and docs/grading.md.",
       "citation": {
         "document": "NSA CNSA 2.0 advisory",
         "section": "Elliptic curve requirements",
-        "edition": "CNSA 2.0 FAQ v2.2 (October 2026, secondary-sourced; primary not verified)",
-        "retrieved": "2026-12-15",
-        "url": "https://www.iad.gov/niyte/CNSA/default.cfm"
+        "edition": "CNSA 2.0 FAQ v2.2 (October 2026)",
+        "retrieved": "2026-12-16",
+        "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF"
       }
     }
   ],

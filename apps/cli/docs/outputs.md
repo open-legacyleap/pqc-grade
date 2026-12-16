@@ -78,6 +78,10 @@ Both render the same content in the specified order:
 6. **Measured and estimated** — which results are measured (parsed structures)
    and which are estimated (pattern matches); the verdict, grades and agility
    are marked estimated unless derived solely from measured facts.
+7. **Standards sources** — the pinned standards editions the report relies on,
+   each with its edition, verification state, and retrieval date, plus the
+   standards data version. This is the same provenance the JSON report carries
+   in `standards.editions`.
 
 When the inventory is empty, both say so is not evidence that no cryptography
 is used, and the not-examined surfaces are listed on every run.

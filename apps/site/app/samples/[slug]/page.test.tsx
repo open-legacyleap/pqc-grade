@@ -143,6 +143,7 @@ describe("sample detail", () => {
       expect(standards?.textContent, sample.slug).toContain(env.standards.version);
       expect(standards?.textContent, sample.slug).toContain(env.standards.snapshot.version);
       expect(standards?.textContent, sample.slug).toContain(env.standards.snapshot.date);
+      expect(standards?.textContent, sample.slug).toContain("Sealed at scan time");
 
       unmount();
     }

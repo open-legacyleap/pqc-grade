@@ -602,6 +602,11 @@ export default async function SampleDetail({
               {standards.snapshot.version} ({standards.snapshot.date}
               {standards.snapshot.stale ? ", stale" : ", current"})
             </p>
+            <p className="mt-1 text-xs text-ink-500">
+              Sealed at scan time: the verification states below are the
+              standards data as this scan recorded them, not their current
+              state.
+            </p>
             <ul className="mt-3 space-y-1 text-ink-600">
               {standards.editions.map((edition) => {
                 const editionId = editionIdForDocument(edition.title) ?? edition.id;

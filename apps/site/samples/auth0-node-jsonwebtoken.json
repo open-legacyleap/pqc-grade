@@ -3,11 +3,11 @@
     "name": "pqcgrade",
     "version": "0.1.0"
   },
-  "scanTime": "2026-12-15T19:40:13.604Z",
+  "scanTime": "2026-12-16T04:01:29.970Z",
   "target": "/tmp/pqcgrade-samples/auth0-node-jsonwebtoken",
   "profile": "cnsa2",
   "standards": {
-    "version": "2026-12-15",
+    "version": "2026-12-16",
     "editions": [
       {
         "id": "ir-8547",
@@ -103,10 +103,10 @@
         "id": "cnsa-2-0",
         "title": "NSA CNSA 2.0 advisory (Commercial National Security Algorithm Suite and Quantum Computing FAQ)",
         "edition": "CNSA 2.0 FAQ v2.2 (October 2026)",
-        "verification": "unverified",
-        "retrieved": "2026-12-15",
-        "url": "https://media.defense.gov/",
-        "note": "Edition per secondary sourcing: the upstream reference's source note (1.1.0-nsa-source-note.md, 5 Dec 2026) attributes 'CNSA 2.0 FAQ v2.2 (Oct 2026)'. PRIMARY SOURCE NOT VERIFIED: media.defense.gov and www.nsa.gov return HTTP 403 from this environment (as they did for the upstream build environment), and the Internet Archive holds no snapshots. The release gate fails while this pin is unverified; verify against the primary FAQ before the first release. Do not treat the edition as confirmed."
+        "verification": "verified",
+        "retrieved": "2026-12-16",
+        "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+        "note": "Verified against the primary document on 2026-12-16. Header: U/OO/6072712-26 | PP-26-3194 | October 2026 Ver. 2.2; 'NSA | CNSA Suite 2.0 and Quantum Computing FAQ'; 31 pages, matching the pinned edition. Read: the CNSA 2.0 algorithm table (AES-256, ML-KEM-1024, ML-DSA-87, SHA-384/512, LMS/XMSS, SHA3-384/512 hardware-only), the Timeframe answers, and the SLH-DSA and SHA-3/SHA-256 answers. Retrieval route: media.defense.gov returns HTTP 403 from this environment, so the document text was obtained through a text-extraction proxy (r.jina.ai) rather than a direct PDF fetch. Verification rests on that extracted text, not on a PDF render."
       }
     ],
     "snapshot": {

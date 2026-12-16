@@ -66,9 +66,9 @@ describe("generated rules manifest", () => {
 
 describe("generated standards manifest", () => {
   const standardsDir = join(cliData, "standards");
-  const build = () =>
+  const build = (editionsOverride?: unknown) =>
     buildStandardsData({
-      editions: readJson(join(standardsDir, "editions.json")),
+      editions: editionsOverride ?? readJson(join(standardsDir, "editions.json")),
       statusNist: readJson(join(standardsDir, "status-nist.json")),
       statusCnsa2: readJson(join(standardsDir, "status-cnsa2.json")),
       strengthRules: readJson(join(standardsDir, "strength-rules.json")),
@@ -96,10 +96,33 @@ describe("generated standards manifest", () => {
     }
   });
 
-  test("marks the unverified CNSA advisory pin", () => {
+  test("committed standards data has no unverified pin", () => {
     const unverified = STANDARDS_DATA.editions.filter(
-      (e) => e.verification === "unverified",
+      (e) => e.verification !== "verified",
     );
-    expect(unverified.length).toBeGreaterThan(0);
+    expect(unverified).toEqual([]);
+  });
+
+  test("carries a planted unverified pin into the manifest", () => {
+    const editions = readJson(join(standardsDir, "editions.json"));
+    const planted = {
+      ...editions,
+      editions: [
+        ...editions.editions,
+        {
+          id: "planted-source",
+          title: "Planted source",
+          edition: "1999",
+          verification: "unverified",
+          retrieved: "2026-12-15",
+          url: "https://example.invalid/planted",
+        },
+      ],
+    };
+    const built = build(planted);
+    const unverified = built.editions.filter(
+      (e: { verification: string }) => e.verification === "unverified",
+    );
+    expect(unverified.map((e: { id: string }) => e.id)).toEqual(["planted-source"]);
   });
 });

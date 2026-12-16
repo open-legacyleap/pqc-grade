@@ -37,6 +37,23 @@ test("html report matches the golden file", () => {
   assert.equal(renderHtmlReport(scanFixture()), golden);
 });
 
+test("both human-readable formats state the pinned source editions", () => {
+  const result = scanFixture();
+  const md = renderMarkdownReport(result);
+  const html = renderHtmlReport(result);
+  assert.ok(md.includes("## Standards sources"), "markdown states its sources");
+  assert.ok(html.includes("<h2>Standards sources</h2>"), "html states its sources");
+  for (const edition of result.standards.editions) {
+    assert.ok(md.includes(edition.edition), `markdown lists ${edition.id}'s edition`);
+    assert.ok(md.includes(edition.verification), `markdown lists ${edition.id}'s state`);
+    assert.ok(html.includes(edition.edition), `html lists ${edition.id}'s edition`);
+    assert.ok(html.includes(edition.verification), `html lists ${edition.id}'s state`);
+  }
+  // The source list closes the report, after the measured-and-estimated section.
+  assert.ok(md.indexOf("## Standards sources") > md.indexOf("## Measured and estimated"));
+  assert.ok(html.indexOf("<h2>Standards sources</h2>") > html.indexOf("<h2>Measured and estimated</h2>"));
+});
+
 test("all three formats agree on verdict, counts and coverage", () => {
   const result = scanFixture();
   const json = JSON.parse(renderJsonReport(result));

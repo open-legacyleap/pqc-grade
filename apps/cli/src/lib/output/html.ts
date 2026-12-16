@@ -9,6 +9,7 @@
 
 import { writeFileSync } from "node:fs";
 import type { Finding, ScanResult } from "../../types.js";
+import { profileSourceCitation } from "../evaluate/profile.js";
 
 function esc(text: string): string {
   return text
@@ -254,6 +255,27 @@ ${rows}
   );
   parts.push("<li>Path classes are estimated (a naming heuristic).</li>");
   parts.push("</ul>");
+
+  // Pinned source editions, so a human reader sees the same provenance the
+  // JSON report carries.
+  parts.push("<h2>Standards sources</h2>");
+  parts.push(
+    `<p class="meta">Data version ${esc(result.standards.version)}. Pinned editions this report relies on:</p>`,
+  );
+  const sourceRows = profileSourceCitation(result.standards, result.profile)
+    .map((source) => {
+      const document = source.url
+        ? `<a href="${esc(source.url)}">${esc(source.document)}</a>`
+        : esc(source.document);
+      return `<tr><td>${document}</td><td>${esc(source.edition)}</td><td>${esc(source.verification)}</td><td>${esc(source.retrieved)}</td></tr>`;
+    })
+    .join("\n");
+  parts.push(`<table>
+<thead><tr><th>Document</th><th>Edition</th><th>Verification</th><th>Retrieved</th></tr></thead>
+<tbody>
+${sourceRows}
+</tbody>
+</table>`);
 
   parts.push("<hr>");
   parts.push(

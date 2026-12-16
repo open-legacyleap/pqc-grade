@@ -78,10 +78,11 @@ describe("method route", () => {
     expect(text).toContain("60");
   });
 
-  test("discloses the unverified CNSA pin and links to reference routes", () => {
+  test("states every pinned edition's verification state and links to reference routes", () => {
     const { container } = render(<Method />);
     const text = container.textContent ?? "";
-    expect(text).toContain("unverified");
+    expect(text).toContain("verified");
+    expect(text).toContain("NSA CNSA 2.0 advisory");
     const hrefs = Array.from(container.querySelectorAll("a")).map((a) =>
       (a.getAttribute("href") ?? "").replace(/\/+$/, ""),
     );

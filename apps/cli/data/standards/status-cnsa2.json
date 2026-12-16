@@ -1,6 +1,6 @@
 {
   "profile": "cnsa2",
-  "description": "Algorithm status table for the CNSA 2.0 profile. Same sources as the NIST table, plus the Category 5 requirement: a PQC use counts as standard only when a Category 5 parameter set is visible in source. The CNSA 2.0 advisory citation is UNVERIFIED: the edition (FAQ v2.2, October 2026) is per secondary sourcing, and the primary source (media.defense.gov / www.nsa.gov) returns HTTP 403 from this environment; the release gate fails until the primary source is verified.",
+  "description": "Algorithm status table for the CNSA 2.0 profile. Same sources as the NIST table, plus the Category 5 requirement: a PQC use counts as standard only when a Category 5 parameter set is visible in source. The CNSA 2.0 advisory edition (FAQ v2.2, October 2026) is verified against the primary document (PP-26-3194); see docs/verification.md for the retrieval route.",
   "category5": {
     "description": "Under CNSA 2.0, a PQC use counts as standard only when one of these Category 5 parameter sets is visible in source. Category levels are defined by NIST IR 8547 Table 1.",
     "parameterSets": [
@@ -19,9 +19,9 @@
     "profileCitation": {
       "document": "NSA CNSA 2.0 advisory",
       "section": "Post-quantum requirements",
-      "edition": "CNSA 2.0 FAQ v2.2 (October 2026, secondary-sourced; primary not verified)",
-      "retrieved": "2026-12-15",
-      "url": "https://www.iad.gov/niyte/CNSA/default.cfm"
+      "edition": "CNSA 2.0 FAQ v2.2 (October 2026)",
+      "retrieved": "2026-12-16",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF"
     }
   },
   "rows": [

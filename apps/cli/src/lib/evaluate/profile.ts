@@ -5,6 +5,7 @@
 
 import {
   type Citation,
+  type EditionPin,
   type Finding,
   type InventoryEntry,
   type Profile,
@@ -100,14 +101,28 @@ export function buildInventory(
   );
 }
 
-/** The citation printed for a profile's source list (reports state editions). */
-export function profileSourceCitation(standards: StandardsData, profile: Profile): Citation[] {
+/** A pinned edition as printed in a report's sources list. */
+export interface SourceEditionCitation extends Citation {
+  verification: EditionPin["verification"];
+}
+
+/**
+ * The pinned editions a profile's report relies on. Both profiles draw on the
+ * same pinned dataset — the status rows, strength rules and PQC parameter sets
+ * all cite into it — so the full pin list is returned; the profile is carried
+ * for call-site symmetry.
+ */
+export function profileSourceCitation(
+  standards: { editions: EditionPin[] },
+  profile: Profile,
+): SourceEditionCitation[] {
   void profile;
   return standards.editions.map((pin) => ({
     document: pin.title,
     section: "Pinned edition",
     edition: pin.edition,
     retrieved: pin.retrieved,
-    ...(pin.url ? { url: pin.url } : {}),
+    url: pin.url,
+    verification: pin.verification,
   }));
 }

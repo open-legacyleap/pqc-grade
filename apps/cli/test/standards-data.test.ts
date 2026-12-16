@@ -19,7 +19,7 @@ import {
   strengthRulesForProfile,
   statusRowFor,
 } from "../src/lib/standards.js";
-import type { StatusRow, StrengthRule, WeaknessKind } from "../src/types.js";
+import type { EditionPin, StatusRow, StrengthRule, WeaknessKind } from "../src/types.js";
 import { rootPath } from "../src/lib/pkg-root.js";
 
 const dataDir = rootPath("data", "standards");
@@ -77,6 +77,25 @@ test("standards: citation validator rejects empty fields and bad dates", () => {
   assert.ok(problems.some((p) => p.includes("citation.edition")));
   assert.ok(problems.some((p) => p.includes("YYYY-MM-DD")));
   assert.deepEqual(citationProblems(undefined, "row Y"), ["row Y: missing citation"]);
+});
+
+test("standards: planted edition pin without a document URL fails validation", () => {
+  const data = loadStandards();
+  data.editions.push({
+    id: "planted-no-url",
+    title: "Planted source",
+    edition: "1999",
+    verification: "verified",
+    retrieved: "2026-12-15",
+    // url deliberately missing: a pin must name the document relied on.
+  } as unknown as EditionPin);
+  const problems = standardsProblems(data);
+  assert.ok(
+    problems.some(
+      (p) => p.includes("planted-no-url") && p.includes("document URL"),
+    ),
+    `problem must name the planted pin and its missing URL: ${JSON.stringify(problems)}`,
+  );
 });
 
 test("standards: key algorithms have status rows under both profiles", () => {
@@ -150,24 +169,25 @@ test("release gate: unverified edition blocks release (planted data)", () => {
     edition: "1999",
     verification: "unverified",
     retrieved: "2026-12-15",
+    url: "https://example.invalid/planted",
   });
   writeFileSync(editionsPath, JSON.stringify(editions, null, 2));
 
   const data = loadStandardsFrom(dir);
   const unverified = unverifiedEditions(data);
-  assert.equal(unverified.length, 2, "cnsa-2-0 (real) and planted-source must both block");
-  assert.ok(unverified.some((p) => p.id === "planted-source"));
+  assert.equal(unverified.length, 1, "only the planted pin is unverified");
+  assert.equal(unverified[0]?.id, "planted-source");
 });
 
-test("release gate: real data currently blocks on the CNSA 2.0 pin", () => {
-  // Honest state as of 2026-12-15: the CNSA 2.0 advisory could not be
-  // retrieved, so its pin is unverified and the release gate fails. This
-  // test documents that state; it must be updated (and the gate unblocked)
-  // once the advisory is pinned — see task 2.3.
+test("release gate: bundled data has no unverified pin", () => {
+  // The CNSA 2.0 advisory was verified against its primary document on
+  // 2026-12-16 (PP-26-3194), so the bundled data no longer blocks release.
+  // The planted-unverified test above still proves the gate fails when a
+  // pin is unverified.
   const data = loadStandards();
-  const unverified = unverifiedEditions(data);
-  assert.ok(
-    unverified.some((p) => p.id === "cnsa-2-0"),
-    "expected the CNSA 2.0 pin to be unverified until verified against the advisory",
+  assert.deepEqual(
+    unverifiedEditions(data),
+    [],
+    "every bundled pin must be verified before release",
   );
 });

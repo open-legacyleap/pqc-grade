@@ -490,7 +490,7 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "title", "edition", "verification", "retrieved"],
+            "required": ["id", "title", "edition", "verification", "retrieved", "url"],
             "properties": {
               "id": { "type": "string" },
               "title": { "type": "string" },

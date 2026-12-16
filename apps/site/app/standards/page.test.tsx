@@ -5,7 +5,7 @@
 // snapshot, and the unverified-pin disclosure.
 
 import { render } from "@testing-library/react";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import { getStandardsData } from "@/lib/standards";
 
@@ -26,14 +26,25 @@ describe("standards route", () => {
     }
   });
 
-  test("discloses an unverified pin", () => {
-    const data = getStandardsData();
-    const unverified = data.editions.filter((e) => e.verification !== "verified");
-    expect(unverified.length).toBeGreaterThan(0);
-    const { container } = render(<Standards />);
+  test("discloses a planted unverified pin", async () => {
+    vi.resetModules();
+    const actual = await vi.importActual<typeof import("@/lib/standards")>(
+      "@/lib/standards",
+    );
+    const planted = structuredClone(actual.getStandardsData());
+    planted.editions[0]!.verification = "unverified";
+    vi.doMock("@/lib/standards", () => ({
+      ...actual,
+      getStandardsData: () => planted,
+    }));
+    const { default: PlantedStandards } = await import("./page");
+    const { container, unmount } = render(<PlantedStandards />);
     const text = container.textContent ?? "";
     expect(text).toContain("unverified");
-    expect(text).toContain(unverified[0].title);
+    expect(text).toContain(planted.editions[0]!.title);
+    unmount();
+    vi.doUnmock("@/lib/standards");
+    vi.resetModules();
   });
 
   test("renders both profile status tables with citations and anchors", () => {

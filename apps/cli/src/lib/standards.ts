@@ -90,6 +90,9 @@ export function standardsProblems(data: StandardsData): string[] {
     if (typeof edition.edition !== "string" || edition.edition.trim() === "") {
       problems.push(`editions: pin ${edition.id ?? "?"} without a pinned edition`);
     }
+    if (typeof edition.url !== "string" || edition.url.trim() === "") {
+      problems.push(`editions: pin ${edition.id ?? "?"} without a document URL`);
+    }
     if (edition.verification !== "verified" && edition.verification !== "unverified") {
       problems.push(`editions: pin ${edition.id ?? "?"} has invalid verification '${edition.verification}'`);
     }
