@@ -60,6 +60,7 @@ const USAGE = [
   "  pqcgrade scan <path> [options]",
   "  pqcgrade snapshot refresh",
   "  pqcgrade --version | --help",
+  "  pqcgrade scan --help | snapshot --help",
   "",
   "Scan options:",
   "  --profile <nist|cnsa2>  Evaluation profile (default: nist)",
@@ -83,6 +84,11 @@ const USAGE = [
 ].join("\n");
 
 class UsageError extends Error {}
+
+/** `--help`/`-h` anywhere in a subcommand's arguments asks for usage. */
+function wantsHelp(argv: string[]): boolean {
+  return argv.includes("--help") || argv.includes("-h");
+}
 
 function parseScanArgs(argv: string[]): ScanOptions {
   const opts: ScanOptions = {
@@ -240,6 +246,10 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
 
   if (command === "snapshot") {
     const [sub, ...subRest] = rest;
+    if (sub === "--help" || sub === "-h") {
+      io.stdout(USAGE);
+      return 0;
+    }
     if (sub !== "refresh") {
       io.stderr(`pqcgrade: unknown snapshot command '${sub ?? ""}'. Try 'pqcgrade snapshot refresh'.\n`);
       return 2;
@@ -267,6 +277,11 @@ async function runSnapshotRefresh(io: CliIo): Promise<number> {
 }
 
 function runScanCommand(argv: string[], io: CliIo): number {
+  if (wantsHelp(argv)) {
+    io.stdout(USAGE);
+    return 0;
+  }
+
   let opts: ScanOptions;
   try {
     opts = parseScanArgs(argv);

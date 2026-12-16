@@ -60,6 +60,16 @@ test("exit 0: --version and --help", async () => {
   assert.match(help.stdout, /Usage:/);
 });
 
+test("exit 0: help after a subcommand prints usage instead of failing", async () => {
+  for (const args of [["scan", "--help"], ["scan", "-h"], ["snapshot", "--help"]]) {
+    const { code, stdout, stderr } = await runCli(args);
+    assert.equal(code, 0, `${args.join(" ")} exits 0`);
+    assert.match(stdout, /Usage:/, `${args.join(" ")} prints usage`);
+    assert.match(stdout, /Scan options:/, `${args.join(" ")} prints the scan options`);
+    assert.equal(stderr, "", `${args.join(" ")} writes nothing to stderr`);
+  }
+});
+
 test("exit 0: insufficient-data exits 0 without strict", async () => {
   const dir = tempDir();
   try {

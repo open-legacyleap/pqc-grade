@@ -1,6 +1,6 @@
 {
   "name": "pqcgrade",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Static, offline PQC-readiness scanner: inventories cryptography in a codebase and states a readiness verdict with evidence.",
   "keywords": [
     "post-quantum",
