@@ -1,3 +1,11 @@
+# PQC Grade npm release.
+#
+# Publishes the `pqcgrade` CLI from apps/cli. The page site is deployed
+# separately by pages.yml; this workflow only touches the npm registry.
+#
+# Set once in the repository: Settings -> Secrets and variables -> Actions ->
+# new repository secret NPM_TOKEN, a granular access token with read/write on
+# packages and 2FA bypass enabled.
 name: publish
 
 on:
@@ -5,26 +13,39 @@ on:
     types: [published]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  id-token: write # npm provenance (attestation)
+
 jobs:
   publish:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write # npm provenance (attestation)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
           registry-url: https://registry.npmjs.org
-      - name: Install
+      - name: Install workspaces
         run: npm ci
+      - name: Release tag matches the package version
+        if: github.event_name == 'release'
+        run: |
+          pkg="v$(node -p "require('./apps/cli/package.json').version")"
+          if [ "$pkg" != "${{ github.event.release.tag_name }}" ]; then
+            echo "Tag ${{ github.event.release.tag_name }} does not match the package version $pkg." >&2
+            exit 1
+          fi
       - name: Full release gate
         # Cited data, edition pins, fixtures, brand grep, schema validation,
         # determinism and package contents. Fails the publish on any problem —
         # including any pinned standards edition marked unverified.
-        run: node scripts/release-gate.mjs
-      - name: Publish with provenance
-        run: npm publish --provenance --access public
+        run: node apps/cli/scripts/release-gate.mjs
+      - name: Build the published dist
+        # The gate compiles dist-test/, not dist/; the tarball ships dist/.
+        run: npm run build -w pqcgrade
+      - name: Publish pqcgrade with provenance
+        run: npm publish -w pqcgrade --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
