@@ -7,6 +7,7 @@
     "go": { "extensions": ["go"], "rulesAvailable": true },
     "csharp": { "extensions": ["cs", "vb", "fs"], "rulesAvailable": true, "stretch": true },
     "rust": { "extensions": ["rs"], "rulesAvailable": true, "stretch": true },
+    "delphi": { "extensions": ["pas", "dpr", "dpk", "inc"], "rulesAvailable": true, "stretch": true },
     "ruby": { "extensions": ["rb", "rake"], "rulesAvailable": false },
     "php": { "extensions": ["php", "phtml"], "rulesAvailable": false }
   },
@@ -22,7 +23,6 @@
     "lua": ["lua"],
     "cobol": ["cbl", "cob"],
     "vb6": ["bas", "cls", "frm"],
-    "delphi": ["pas", "dpr"],
     "haskell": ["hs"],
     "clojure": ["clj"],
     "r": ["r"],

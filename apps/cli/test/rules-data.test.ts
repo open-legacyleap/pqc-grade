@@ -62,7 +62,7 @@ test("rules: planted rule with a broken pattern fails validation", () => {
 test("rules: v1 languages present, stretch present, deferred absent", () => {
   const data = loadRules();
   const surfaces = new Set(data.rules.map((r) => r.surface));
-  for (const surface of ["java", "js", "py", "go", "csharp", "rust", "tls-config", "ssh-config", "iac", "any"]) {
+  for (const surface of ["java", "js", "py", "go", "csharp", "rust", "delphi", "tls-config", "ssh-config", "iac", "any"]) {
     assert.ok(surfaces.has(surface), `missing surface ${surface}`);
   }
   assert.equal(surfaces.has("ruby"), false, "ruby is deferred in v1");

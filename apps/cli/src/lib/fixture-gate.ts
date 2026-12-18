@@ -109,7 +109,7 @@ export function languagesWithRuleData(): string[] {
   const data = loadRules();
   const surfaces = new Set<string>();
   for (const rule of data.rules) {
-    if (["java", "js", "py", "go", "csharp", "rust"].includes(rule.surface)) {
+    if (["java", "js", "py", "go", "csharp", "rust", "delphi"].includes(rule.surface)) {
       surfaces.add(rule.surface);
     }
   }
