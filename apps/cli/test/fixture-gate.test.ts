@@ -101,7 +101,7 @@ test("gate: the recorded decision file agrees with the gate run", () => {
   assert.ok(enabled.has("js"));
   assert.ok(enabled.has("py"));
   assert.ok(enabled.has("go"));
-  for (const language of ["csharp", "rust"]) {
+  for (const language of ["csharp", "rust", "delphi"]) {
     const recorded: { passed: boolean; details: string } | undefined = gates.languages[language];
     assert.equal(enabled.has(language), recorded?.passed === true, `${language} enablement must follow the decision`);
   }
@@ -114,31 +114,35 @@ test("gate: stretch-language enablement is reflected in the coverage output (tas
   // enabled and must not appear as uncovered languages.
   assert.equal(decision.languages.csharp?.passed, true, "csharp gate decision");
   assert.equal(decision.languages.rust?.passed, true, "rust gate decision");
+  assert.equal(decision.languages.delphi?.passed, true, "delphi gate decision");
   const enabled = scanEnabledLanguages();
   const files = [
     { path: "src/Auth/Token.cs", sizeBytes: 10 },
     { path: "src/auth.rs", sizeBytes: 10 },
+    { path: "src/LicenseUnit.pas", sizeBytes: 10 },
   ];
   const coverage = buildCoverage({
     files,
     allFiles: files.map((f) => ({ path: f.path, candidate: true })),
     skipped: [],
-    totalCandidates: 2,
+    totalCandidates: 3,
     enabledLanguages: enabled,
   });
   const uncovered = coverage.uncoveredLanguages.map((u) => u.language);
   assert.equal(uncovered.includes("csharp"), false, "enabled csharp is not uncovered");
   assert.equal(uncovered.includes("rust"), false, "enabled rust is not uncovered");
+  assert.equal(uncovered.includes("delphi"), false, "enabled delphi is not uncovered");
 
   // Had the gate failed, the same files would be disclosed as uncovered.
   const gated = buildCoverage({
     files,
     allFiles: files.map((f) => ({ path: f.path, candidate: true })),
     skipped: [],
-    totalCandidates: 2,
+    totalCandidates: 3,
     enabledLanguages: new Set(["java", "js", "py", "go"]),
   });
   const gatedUncovered = gated.uncoveredLanguages.map((u) => u.language);
   assert.ok(gatedUncovered.includes("csharp"));
   assert.ok(gatedUncovered.includes("rust"));
+  assert.ok(gatedUncovered.includes("delphi"));
 });

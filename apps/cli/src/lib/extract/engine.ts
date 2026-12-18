@@ -115,7 +115,7 @@ export interface TextExtractionOutput {
   configSelectedLine: number | null;
 }
 
-const SOURCE_SURFACES = new Set(["java", "js", "py", "go", "csharp", "rust"]);
+const SOURCE_SURFACES = new Set(["java", "js", "py", "go", "csharp", "rust", "delphi"]);
 
 function isCommentLine(line: string, surface: string, engine: EngineConstants): boolean {
   const t = line.trimStart();

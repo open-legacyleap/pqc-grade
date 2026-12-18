@@ -113,6 +113,32 @@ for (const eco of ["js", "py", "go", "csharp", "rust"]) {
   });
 }
 
+// Delphi has no post-quantum library surface yet, so there is no PQC credit to
+// assert; the positive fixture must cover each classical and weak-crypto family.
+test("delphi positive: classical, weak-cipher, ECB and short-RSA findings", () => {
+  const { findings } = extractDir("delphi/positive");
+  const algs = new Set(quantum(findings).map((f) => f.algorithm));
+  assert.ok(algs.has("RSA"), "LockBox / CryptoAPI RSA");
+  assert.ok(algs.has("ECDH"), "OpenSSL ECDH via the Indy/ICS bindings");
+  const kinds = new Set(weak(findings).map((f) => f.weakness));
+  for (const kind of ["short-rsa", "legacy-cipher", "ecb-mode", "weak-digest-security-use"]) {
+    assert.ok(kinds.has(kind as never), `delphi: expected ${kind}`);
+  }
+});
+
+test("delphi negative: SHA-2 content hashing and Pascal comments are not findings", () => {
+  const { findings } = extractDir("delphi/negative");
+  assert.deepEqual(quantum(findings), []);
+  assert.deepEqual(weak(findings), []);
+});
+
+test("delphi comments in {...} and (*...*) never match", () => {
+  const { findings } = inline({
+    "src/A.pas": "{ TLbRSA.Create }\n(* RSA_sign(x) *)\n// TDCP_rc4\n",
+  });
+  assert.deepEqual(findings, []);
+});
+
 // ---------------------------------------------------------------------------
 // Comment skipping
 // ---------------------------------------------------------------------------

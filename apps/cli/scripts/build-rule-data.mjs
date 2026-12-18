@@ -403,6 +403,7 @@ const engine = {
     iac: ["#", "//", "/*", "*"],
     php: ["//", "#", "/*", "*"],
     csharp: ["//", "/*", "*", "'"],
+    delphi: ["//", "{", "(*"],
   },
 };
 writeFileSync(join(OUT, "engine.json"), JSON.stringify(engine, null, 2));

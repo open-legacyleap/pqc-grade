@@ -1,0 +1,239 @@
+{
+ "description": "PQC Grade detection rules for the delphi surface (Delphi/Object Pascal). Original rules, not ported: they cover the crypto surfaces Delphi code reaches in practice — LockBox, DCPcrypt, mORMot, TMS Cryptography Pack, System.Hash, Indy and ICS OpenSSL bindings, and Windows CryptoAPI/CNG constants. Every row carries a citation.",
+ "rules": [
+  {
+   "id": "dl-classical",
+   "surface": "delphi",
+   "kind": "call-site",
+   "severity": "quantum",
+   "pattern": {
+    "source": "\\bTLb(RSA|DSA)\\w*\\b|\\b(?:f_)?(RSA|DSA|DH|ECDSA|ECDH)_(?:new|generate_key(?:_ex)?|sign|verify|do_sign|do_verify|public_encrypt|private_decrypt|compute_key)\\b|\\bCALG_(RSA)_(?:SIGN|KEYX)\\b|\\bCALG_(DH)_(?:SF|EPHEM)\\b|\\bCALG_(ECDSA|ECDH)\\b|\\bBCRYPT_(RSA|ECDSA|ECDH|DH|DSA)(?:_P(?:256|384|521))?_ALGORITHM\\b|\\bPROV_(RSA)_(?:FULL|AES|SCHANNEL)\\b|\\bT(RSA|ECC)EncSign\\b",
+    "flags": ""
+   },
+   "algorithm": {
+    "from": "first-capture",
+    "normalize": "asym"
+   },
+   "use": {
+    "from": "full-match",
+    "cases": [
+     [
+      "(DH|ECDH|KEYX|SharedSecret|compute_key|_EPHEM|_SF\\b)",
+      "key-exchange"
+     ],
+     [
+      "(sign|verify|DSA|SSA)",
+      "signature"
+     ]
+    ],
+    "default": "unclassified"
+   },
+   "description": "Delphi classical asymmetric primitive (LockBox, OpenSSL bindings via Indy/ICS, Windows CryptoAPI/CNG, TMS Cryptography Pack)",
+   "citation": {
+    "document": "NIST IR 8547",
+    "edition": "October 2026",
+    "retrieved": "2026-12-18",
+    "url": "https://doi.org/10.6028/NIST.IR.8547",
+    "section": "Table 2 and Table 4"
+   }
+  },
+  {
+   "id": "dl-mormot-classical",
+   "surface": "delphi",
+   "kind": "call-site",
+   "severity": "quantum",
+   "pattern": {
+    "source": "\\b(Ecc(?:Sign|Verify|SharedSecret|MakeKey)\\w*|TEccCertificate\\w*|TEcdheProtocol\\w*|TRsa(?:Pss)?)\\b",
+    "flags": ""
+   },
+   "algorithm": {
+    "from": "first-capture",
+    "cases": [
+     [
+      "SharedSecret|Ecdhe",
+      "ECDH"
+     ],
+     [
+      "^ecc|^tecc",
+      "ECDSA"
+     ],
+     [
+      "rsa",
+      "RSA"
+     ]
+    ],
+    "default": "EC"
+   },
+   "use": {
+    "from": "first-capture",
+    "cases": [
+     [
+      "SharedSecret|Ecdhe",
+      "key-exchange"
+     ],
+     [
+      "Sign|Verify|Certificate",
+      "signature"
+     ]
+    ],
+    "default": "unclassified"
+   },
+   "description": "mORMot classical asymmetric primitive (secp256r1 ECC, RSA)",
+   "citation": {
+    "document": "NIST IR 8547",
+    "edition": "October 2026",
+    "retrieved": "2026-12-18",
+    "url": "https://doi.org/10.6028/NIST.IR.8547",
+    "section": "Table 2 and Table 4"
+   }
+  },
+  {
+   "id": "dl-short-rsa",
+   "surface": "delphi",
+   "kind": "call-site",
+   "severity": "red",
+   "weakness": "short-rsa",
+   "pattern": {
+    "source": "\\baks(128|256|512|768|1024)\\b|\\bRSA_generate_key(?:_ex)?\\s*\\(\\s*[^,()]*,\\s*(384|512|768|1024|1536)\\b|\\bTLbRSA\\w*\\.KeySize\\s*:=\\s*(384|512|768|1024|1536)\\b",
+    "flags": ""
+   },
+   "algorithm": {
+    "prefix": "RSA-",
+    "from": "first-capture"
+   },
+   "description": "RSA key below 2048 bits",
+   "citation": {
+    "document": "NIST SP 800-131A Rev. 2",
+    "edition": "March 2019",
+    "retrieved": "2026-12-18",
+    "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+    "section": "Table 2"
+   }
+  },
+  {
+   "id": "dl-md5",
+   "surface": "delphi",
+   "kind": "call-site",
+   "severity": "red",
+   "weakness": "weak-digest-security-use",
+   "pattern": {
+    "source": "\\bTHashMD5\\b|\\bTDCP_md5\\b|\\bTIdHashMessageDigest5\\b|\\bCALG_MD5\\b|\\bBCRYPT_MD5_ALGORITHM\\b|\\b(?:StrMD5|MD5DigestToStr|GetMD5|MD5String|MD5Init)\\s*\\(",
+    "flags": ""
+   },
+   "algorithm": {
+    "literal": "MD5"
+   },
+   "context": "security",
+   "description": "MD5 digest",
+   "citation": {
+    "document": "RFC 6151",
+    "edition": "March 2011",
+    "retrieved": "2026-12-18",
+    "url": "https://www.rfc-editor.org/rfc/rfc6151",
+    "section": "Section 2"
+   }
+  },
+  {
+   "id": "dl-sha1",
+   "surface": "delphi",
+   "kind": "call-site",
+   "severity": "red",
+   "weakness": "weak-digest-security-use",
+   "pattern": {
+    "source": "\\bTHashSHA1\\b|\\bTDCP_sha1\\b|\\bTIdHashSHA1\\b|\\bCALG_SHA1?\\b|\\bBCRYPT_SHA1_ALGORITHM\\b|\\bTLbSHA1\\b",
+    "flags": ""
+   },
+   "algorithm": {
+    "literal": "SHA-1"
+   },
+   "context": "security",
+   "description": "SHA-1 digest",
+   "citation": {
+    "document": "NIST IR 8547",
+    "edition": "October 2026",
+    "retrieved": "2026-12-18",
+    "url": "https://doi.org/10.6028/NIST.IR.8547",
+    "section": "Table 8, note 4"
+   }
+  },
+  {
+   "id": "dl-weak-cipher",
+   "surface": "delphi",
+   "kind": "call-site",
+   "severity": "red",
+   "weakness": "legacy-cipher",
+   "pattern": {
+    "source": "\\bTDCP_(3des|des|rc4|rc2)\\b|\\bTLb(3DES|DES)\\b|\\bCALG_(3DES(?:_112)?|DES|RC4|RC2)\\b|\\bBCRYPT_(3DES|DES|RC4|RC2)(?:_112)?_ALGORITHM\\b",
+    "flags": ""
+   },
+   "algorithm": {
+    "from": "first-capture",
+    "cases": [
+     [
+      "3des",
+      "3DES"
+     ],
+     [
+      "rc4",
+      "RC4"
+     ],
+     [
+      "rc2",
+      "RC2"
+     ]
+    ],
+    "default": "DES"
+   },
+   "description": "DES / 3DES / RC4 / RC2 cipher",
+   "citation": {
+    "document": "NIST SP 800-131A Rev. 2",
+    "edition": "March 2019",
+    "retrieved": "2026-12-18",
+    "url": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
+    "section": "Table 1"
+   }
+  },
+  {
+   "id": "dl-ecb",
+   "surface": "delphi",
+   "kind": "call-site",
+   "severity": "red",
+   "weakness": "ecb-mode",
+   "pattern": {
+    "source": "\\bcmECB\\b|\\.EncryptECB\\s*\\(|\\.DecryptECB\\s*\\(|\\bCRYPT_MODE_ECB\\b|\\bBCRYPT_CHAIN_MODE_ECB\\b",
+    "flags": ""
+   },
+   "algorithm": {
+    "literal": "AES-ECB"
+   },
+   "description": "ECB mode",
+   "citation": {
+    "document": "NIST SP 800-38A",
+    "edition": "December 2001",
+    "retrieved": "2026-12-18",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+    "section": "Section 6.1"
+   }
+  },
+  {
+   "id": "dl-primitive",
+   "surface": "delphi",
+   "kind": "call-site",
+   "severity": "info",
+   "pattern": {
+    "source": "\\bTDCP_\\w+\\b|\\bTLb\\w*(?:Cipher|RSA|DSA|DES|Rijndael|Blowfish|SHA1|MD5)\\w*\\b|\\bTHash(?:MD5|SHA1|SHA2|BobJenkins)?\\.\\w+|\\bCryptAcquireContext\\w*\\s*\\(|\\bBCryptOpenAlgorithmProvider\\s*\\(|\\bEVP_\\w+\\s*\\(|\\b(?:OverbyteIcs(?:LIBEAY|SSLEAY)|IdSSLOpenSSL(?:Headers)?)\\b|\\bhasp_(?:encrypt|decrypt)\\s*\\(",
+    "flags": ""
+   },
+   "algorithm": {
+    "literal": "primitive"
+   },
+   "description": "direct crypto primitive call or crypto-library binding",
+   "citation": {
+    "document": "PQC Grade specification: pqc-readiness-verdict",
+    "section": "Crypto agility and readiness grade",
+    "edition": "pqcgrade-v1",
+    "retrieved": "2026-12-18"
+   }
+  }
+ ]
+}
